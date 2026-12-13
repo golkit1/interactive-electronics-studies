@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>כדור קופץ · Maths</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* באותו סגנון כמו maths-dpo-event.html: לוח מודולים, צג ירקרק, כבלים צבעוניים */
+:root{color-scheme:light;--bg:light-dark(#e7e6e1,#141619);--panel:light-dark(#f4f3ef,#1d2024);--ink:light-dark(#17181a,#ecebe6);--mute:light-dark(#5d5f63,#9ea2a8);--line:light-dark(#c9c7bf,#33373d);--env:#e2553a;--trem:#6c5fd6;--vol:#169a78;--amb:#BA7517;--scr:#08110d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+a{color:var(--trem)}
+.band{padding:14px max(2vw,12px);max-width:1240px;margin:auto}
+h1{font-size:clamp(22px,3vw,32px);line-height:1.1;margin:0;font-weight:700}
+.lede{color:var(--mute);margin:2px 0 0;font-size:15px}
+.top{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:10px;margin-bottom:10px}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button.go{background:var(--env);border-color:var(--env);color:#fff;font-weight:500;min-width:9em}
+button.go:active{transform:translateY(1px)}
+button[aria-pressed=true]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+button:focus-visible,.knob:focus-visible{outline:3px solid var(--trem);outline-offset:2px}
+.mod{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px;position:relative}
+.mod h2{font-size:15px;font-weight:500;margin:0 0 6px;color:var(--mute)}
+.screw{position:absolute;width:9px;height:9px;border-radius:50%;background:var(--line);top:7px}
+.screw.a{left:7px}.screw.b{right:7px}
+.main{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:12px;margin-bottom:12px}
+.dia{display:flex;align-items:center}
+#patch{width:100%;height:auto;display:block;max-height:calc(100vh - 380px);min-height:260px}
+#patch text.l{fill:var(--mute);font-size:13px}
+#patch text.h{fill:var(--ink);font-size:14px;font-weight:500}
+#patch text.e{fill:var(--mute);font-size:12px}
+#patch .lk{cursor:pointer}#patch .lk:hover text.l{text-decoration:underline}
+.scope{background:var(--scr);border-radius:8px;position:relative;height:calc(100vh - 470px);min-height:220px;max-height:400px}
+.scope canvas{position:absolute;inset:0;width:100%;height:100%}
+.read{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:6px}
+.read div{background:var(--bg);border-radius:8px;padding:5px 10px}
+.read b{display:block;font-size:20px;font-weight:500;font-variant-numeric:tabular-nums}
+.read span{font-size:13px;color:var(--mute)}
+.rack{display:grid;grid-template-columns:1.25fr 1.5fr 1fr 1fr;gap:12px;margin-bottom:12px}
+.rack .mod h2{color:var(--ink);font-weight:700;font-size:15px;direction:ltr;text-align:left;margin-bottom:2px}
+.rack .mod h2 small{font-weight:400;color:var(--mute);font-size:12px}
+.knobs{display:flex;flex-wrap:wrap;gap:6px 12px;justify-content:space-around;direction:ltr}
+.kn{display:flex;flex-direction:column;align-items:center;width:84px;text-align:center}
+.kn .nm{font-size:13px;font-weight:500;direction:ltr}
+.kn .val{font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums;direction:ltr;white-space:nowrap;min-height:1.5em}
+.knob{width:58px;height:58px;touch-action:none;cursor:ns-resize;border-radius:50%}
+.knob svg{width:100%;height:100%;display:block}
+.knob .face{fill:var(--bg);stroke:var(--mute);stroke-width:1.5}
+.knob .trk{fill:none;stroke:var(--line);stroke-width:4;stroke-linecap:round}
+.knob .arc{fill:none;stroke:var(--env);stroke-width:4;stroke-linecap:round}
+.knob .ptr{stroke:var(--ink);stroke-width:3;stroke-linecap:round}
+.fixed{font-size:12px;color:var(--mute);direction:ltr;text-align:center;margin-top:2px}
+.seg{display:inline-grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:8px;overflow:hidden;direction:ltr;margin-top:6px}
+.seg button{border:0;border-radius:0;min-height:36px;padding:0 10px;font-size:13px}
+.hint{font-size:13px;color:var(--mute);margin:0 0 12px}
+.txt{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:12px}
+.txt h2{color:var(--ink);font-size:18px;font-weight:700;margin:2px 0 8px}
+.txt h3{font-size:16px;font-weight:500;margin:12px 0 4px}
+.txt ol,.txt ul{margin:0;padding-inline-start:1.3em}.txt li{margin-bottom:6px}
+.en{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+table{border-collapse:collapse;width:100%;font-size:14px}
+td,th{border-bottom:1px solid var(--line);padding:4px 6px;text-align:right;vertical-align:top}
+th{font-weight:500;color:var(--mute)}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+.pop{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;z-index:20;padding:16px}.pop[hidden]{display:none}
+.pop .card{background:var(--panel);border-radius:12px;padding:16px 18px;max-width:min(900px,96vw);max-height:94vh;overflow:auto;position:relative}
+.pop h3{margin:0 0 10px;font-size:18px;font-weight:500;padding-inline-end:40px;direction:ltr;text-align:right}
+.pop .imgs{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.pop img{height:min(55vh,420px);width:auto;max-width:100%;object-fit:contain;border-radius:6px;border:1px solid var(--line);background:#fff}
+.pop .x{position:absolute;top:10px;inset-inline-end:10px;min-height:36px;padding:0 12px}
+.pop .more{display:inline-block;margin-top:12px;margin-inline-end:16px;font-size:15px}
+@media(max-width:1000px){.rack{grid-template-columns:1fr 1fr}}
+@media(max-width:860px){.main,.txt{grid-template-columns:minmax(0,1fr)}.scope{height:260px}#patch{max-height:none}}
+@media(max-width:520px){.rack{grid-template-columns:minmax(0,1fr)}.read b{font-size:17px}}
+</style>
+</head>
+<body>
+<div class="band">
+<div class="top">
+<div>
+<h1>כדור קופץ</h1>
+<p class="lede">פאץ' מהמדריך של <a class="en" href="https://www.makenoisemusic.com/modules/maths" target="_blank" rel="noopener">Maths</a>: מקור צליל <a class="en" href="https://www.makenoisemusic.com/modules/dpo" target="_blank" rel="noopener">DPO</a>, מעטפת קופצת מ־<span class="en">Maths CH4</span>, ושער <a class="en" href="https://www.makenoisemusic.com/modules/optomix" target="_blank" rel="noopener">Optomix</a>.</p>
+</div>
+<div class="btns">
+<button class="go" id="trig" title="אפשר גם מקש רווח">טריגר ▸ CH1</button>
+<button id="snd" aria-pressed="true">צליל פועל</button>
+<button id="theme" aria-pressed="false">מצב כהה</button>
+</div>
+</div>
+
+<div class="main">
+<div class="mod dia"><span class="screw a"></span><span class="screw b"></span>
+<svg id="patch" direction="ltr" viewBox="0 0 680 420" role="img" aria-label="תרשים הפאץ': טריגר ל־Maths CH1, EOR ל־Cycle של CH4, Variable Out ל־Fall CV של CH4, CH4 ל־Optomix, DPO דרך Optomix ליציאה">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.6"/></marker></defs>
+<!-- trigger -->
+<path id="cTrig" d="M140 58H196" fill="none" stroke="var(--mute)" stroke-width="1.6" marker-end="url(#ar)"/>
+<text class="e" x="168" y="50" text-anchor="middle">Trig in</text>
+<g><rect id="trigBox" x="20" y="36" width="120" height="44" rx="5" fill="var(--bg)" stroke="var(--ink)"/>
+<text class="h" x="80" y="56" text-anchor="middle">טריגר / שער</text><text class="e" x="80" y="72" text-anchor="middle">Gate · Trigger</text></g>
+<!-- CH1 -->
+<g class="lk" data-part="m1"><title>תמונה מהמודול</title>
+<rect x="200" y="30" width="200" height="56" rx="5" fill="var(--env)"/>
+<rect id="bar1" x="200" y="82" width="0" height="4" fill="#fff" opacity=".85"/>
+<text x="300" y="54" text-anchor="middle" fill="#fff" font-size="15" font-weight="500">Maths CH1</text>
+<text x="300" y="72" text-anchor="middle" fill="#fff" font-size="12">האנרגיה · Fall 3:00</text>
+<circle cx="386" cy="42" r="7.5" fill="none" stroke="#fff" stroke-width="1.3"/><text x="386" y="46" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">?</text></g>
+<!-- EOR cable -->
+<path id="cEor" d="M245 86V196" fill="none" stroke="var(--trem)" stroke-width="2.4" marker-end="url(#ar)"/>
+<text x="238" y="125" text-anchor="end" fill="var(--trem)" font-size="12.5" font-weight="500">EOR</text>
+<text x="238" y="141" text-anchor="end" fill="var(--trem)" font-size="12">→ Cycle in</text>
+<text id="eorT" x="238" y="160" text-anchor="end" fill="var(--trem)" font-size="12">0V</text>
+<!-- Var out cable -->
+<path id="cVar" d="M355 86V196" fill="none" stroke="var(--env)" stroke-width="2.4" stroke-dasharray="6 4" marker-end="url(#ar)"/>
+<text x="363" y="125" fill="var(--env)" font-size="12.5" font-weight="500">Variable out</text>
+<text x="363" y="141" fill="var(--env)" font-size="12">→ Fall CV in</text>
+<text id="varT" x="363" y="160" fill="var(--env)" font-size="12">0.0V</text>
+<!-- CH4 -->
+<g class="lk" data-part="m4"><title>תמונה מהמודול</title>
+<rect x="200" y="200" width="200" height="56" rx="5" fill="var(--amb)"/>
+<rect id="bar4" x="200" y="252" width="0" height="4" fill="#fff" opacity=".85"/>
+<text x="300" y="224" text-anchor="middle" fill="#fff" font-size="15" font-weight="500">Maths CH4</text>
+<text id="ch4T" x="300" y="242" text-anchor="middle" fill="#fff" font-size="12">הכדור · Fall 11:00</text>
+<circle cx="386" cy="212" r="7.5" fill="none" stroke="#fff" stroke-width="1.3"/><text x="386" y="216" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">?</text></g>
+<!-- CH4 out to Optomix control -->
+<path id="cCh4" d="M400 228H560V292" fill="none" stroke="var(--amb)" stroke-width="2.4" marker-end="url(#ar)"/>
+<text x="480" y="220" text-anchor="middle" fill="var(--amb)" font-size="12.5" font-weight="500">CH4 out → Control in</text>
+<!-- DPO -->
+<g class="lk" data-part="dpo"><title>תמונה מהמודול</title>
+<circle cx="110" cy="330" r="40" fill="var(--bg)" stroke="var(--mute)"/>
+<text class="h" x="110" y="327" text-anchor="middle">DPO</text>
+<text class="e" id="dpoT" x="110" y="344" text-anchor="middle">Final · 220Hz</text>
+<circle cx="142" cy="300" r="7.5" fill="var(--bg)" stroke="var(--mute)" stroke-width="1.3"/><text x="142" y="304" text-anchor="middle" fill="var(--mute)" font-size="11" font-weight="700">?</text></g>
+<path d="M150 330H526" fill="none" stroke="var(--mute)" stroke-width="1.6" marker-end="url(#ar)"/>
+<text class="e" x="330" y="322" text-anchor="middle">Audio → Signal in</text>
+<!-- Optomix -->
+<g class="lk" data-part="opto"><title>תמונה מהמודול</title>
+<polygon id="lpg" points="530,296 530,364 592,330" fill="var(--vol)" stroke="var(--vol)"/>
+<text class="l" x="556" y="386" text-anchor="middle">Optomix · LPG</text>
+<circle cx="600" cy="300" r="7.5" fill="var(--bg)" stroke="var(--mute)" stroke-width="1.3"/><text x="600" y="304" text-anchor="middle" fill="var(--mute)" font-size="11" font-weight="700">?</text></g>
+<path d="M594 330H650" fill="none" stroke="var(--mute)" stroke-width="1.6" marker-end="url(#ar)"/>
+<text class="l" x="640" y="352" text-anchor="middle">Out</text>
+</svg>
+</div>
+<div class="mod"><span class="screw a"></span><span class="screw b"></span>
+<h2>צג – מה כל מעטפת עושה בזמן</h2>
+<div class="scope"><canvas id="scope"></canvas></div>
+<div class="read">
+<div><span>מספר קפיצות</span><b id="rN">0</b></div>
+<div><span>זמן Fall של CH4 עכשיו</span><b id="rF">–</b></div>
+<div><span>יציאת CH1</span><b id="r1">0.0V</b></div>
+</div>
+</div>
+</div>
+
+<div class="rack" id="rack">
+<div class="mod"><span class="screw a"></span><span class="screw b"></span><h2>Maths CH1 <small>· Linear</small></h2><div class="knobs" id="kCH1"></div></div>
+<div class="mod"><span class="screw a"></span><span class="screw b"></span><h2>Maths CH4 <small>· Cycle in ← EOR</small></h2><div class="knobs" id="kCH4"></div></div>
+<div class="mod"><span class="screw a"></span><span class="screw b"></span><h2>DPO <small>· VCO A</small></h2><div class="knobs" id="kDPO"></div>
+<div style="text-align:center"><div class="seg" role="group" aria-label="יציאה של DPO" id="wave">
+<button data-w="sine" aria-pressed="false">Sine</button><button data-w="tri" aria-pressed="false">Triangle</button><button data-w="square" aria-pressed="false">Square</button><button data-w="final" aria-pressed="true">Final</button></div></div></div>
+<div class="mod"><span class="screw a"></span><span class="screw b"></span><h2>Optomix <small>· CH1</small></h2><div class="knobs" id="kOPT"></div></div>
+</div>
+<p class="hint">גוררים כפתור למעלה או למטה (או גלגלת, או חיצים במקלדת). לחיצה כפולה מחזירה לערך מהמדריך.</p>
+
+<div class="txt">
+<div class="mod"><span class="screw a"></span><span class="screw b"></span>
+<h2>איך זה עובד</h2>
+<ol>
+<li><b>האנרגיה.</b> הטריגר מפעיל את <span class="en">Maths CH1</span>. ה־<span class="en">Rise</span> סגור לגמרי וה־<span class="en">Fall</span> על <span class="en">3:00</span>, אז היציאה קופצת מיד ל־<span class="en">10V</span> ויורדת לאט עד <span class="en">0V</span>. זו כמות האנרגיה שנשארה לכדור.</li>
+<li><b>מי מפעיל את הקפיצות.</b> יציאת <span class="en">EOR</span> (End of Rise) של <span class="en">CH1</span> עולה ל־<span class="en">10V</span> בסוף העלייה ונשארת גבוהה לאורך כל הירידה. היא מחוברת ל־<span class="en">Cycle in</span> של <span class="en">CH4</span>, ולכן <span class="en">CH4</span> חוזר על עצמו כל עוד <span class="en">CH1</span> יורד. כל מחזור של <span class="en">CH4</span> הוא קפיצה אחת.</li>
+<li><b>למה הקפיצות מואצות.</b> ה־<span class="en">Variable out</span> של <span class="en">CH1</span> נכנס ל־<span class="en">Fall CV in</span> של <span class="en">CH4</span>. לפי המדריך של <span class="en">Maths</span>, מתח חיובי בכניסה הזו מאריך את זמן הירידה, ומתח שלילי מקצר אותו. בהתחלה <span class="en">CH1</span> גבוה, אז הירידה של <span class="en">CH4</span> ארוכה. ככל ש־<span class="en">CH1</span> יורד, הירידה של <span class="en">CH4</span> מתקצרת, והקפיצות נהיות מהירות יותר.</li>
+<li><b>הכדור נח.</b> כש־<span class="en">CH1</span> מגיע ל־<span class="en">0V</span>, ה־<span class="en">EOR</span> יורד. <span class="en">CH4</span> מסיים את המחזור שהתחיל ונעצר.</li>
+<li><b>הצליל.</b> היציאה של <span class="en">CH4</span> נכנסת ל־<span class="en">Control in</span> של <span class="en">Optomix</span>. כל קפיצה פותחת את ה־<span class="en">LPG</span> לרגע ומשמיעה "טוק" מה־<span class="en">DPO</span>. הוואקטרול נסגר לאט, ולכן בקפיצות המהירות שבסוף הצלילים נמרחים זה לתוך זה.</li>
+</ol>
+<h3>נסו</h3>
+<ul>
+<li>סובבו את ה־<span class="en">Attenuverter</span> של <span class="en">CH1</span> לצד השלילי: המתח בכניסת ה־<span class="en">Fall CV</span> נהיה שלילי, והקפיצות מתחילות מהר ומאטות. ב־<span class="en">-100%</span> הן מתחילות כל כך מהר שהן נשמעות כזמזום.</li>
+<li>ב־<span class="en">0%</span> אין שליטה על ה־<span class="en">Fall</span>: כל הקפיצות שוות באורכן, כמו בגרסה הפשוטה של הפאץ'.</li>
+<li><span class="en">Fall</span> של <span class="en">CH1</span> קובע כמה זמן הכדור קופץ. <span class="en">Fall</span> של <span class="en">CH4</span> קובע את אורך הקפיצה הקצרה ביותר, בסוף.</li>
+<li><span class="en">Rise</span> של <span class="en">CH4</span> מעל אפס והכפתור <span class="en">Response</span> משנים את אופי הקפיצה: פחות "טוק", יותר "ווש".</li>
+<li>הגבירו את <span class="en">Damp</span> ב־<span class="en">Optomix</span> ושמעו איך הצליל נהיה כהה ושקט יותר.</li>
+</ul>
+</div>
+<div class="mod"><span class="screw a"></span><span class="screw b"></span>
+<h2>החיווט</h2>
+<table>
+<tr><th>מ־</th><th>אל</th></tr>
+<tr><td>שער או טריגר</td><td class="en">Maths CH1 Trig in</td></tr>
+<tr><td class="en">Maths CH1 EOR</td><td class="en">Maths CH4 Cycle in</td></tr>
+<tr><td class="en">Maths CH1 Variable out</td><td class="en">Maths CH4 Fall CV in</td></tr>
+<tr><td class="en">Maths CH4 Variable out</td><td class="en">Optomix CH1 Control in</td></tr>
+<tr><td class="en">DPO Final out</td><td class="en">Optomix CH1 Signal in</td></tr>
+<tr><td class="en">Optomix CH1 out</td><td>מיקסר / רמקולים</td></tr>
+</table>
+<h3>הגדרות התחלה</h3>
+<table>
+<tr><td class="en">CH1</td><td><span class="en">Rise</span> סגור לגמרי, <span class="en">Fall 3:00</span>, <span class="en">Linear</span></td></tr>
+<tr><td class="en">CH4</td><td><span class="en">Rise</span> סגור לגמרי, <span class="en">Fall 11:00</span>, <span class="en">Linear</span></td></tr>
+</table>
+<p class="note">הצליל והזמנים בדף הם מודל מפושט. הם לא מכוילים למודול האמיתי, אז על המערכת עצמה כדאי לכוון לפי האוזן.</p>
+<p class="note">מקור: <a href="https://www.manualsdir.com/manuals/698361/make-noise-maths.html?page=6" target="_blank" rel="noopener">המדריך של Maths</a> (תיאור הכניסות <span class="en">Fall CV</span> ו־<span class="en">Cycle</span> ויציאת <span class="en">EOR</span>).</p>
+</div>
+</div>
+</div>
+
+<div id="pop" class="pop" hidden><div class="card" role="dialog" aria-modal="true" aria-labelledby="popT"><button class="x" id="popX" aria-label="סגירה">✕</button><h3 id="popT"></h3><div class="imgs" id="popI"></div><a class="more" id="popP" target="_blank" rel="noopener">דף המוצר</a><a class="more" id="popL" target="_blank" rel="noopener">להסבר המלא</a></div></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+// ---------- parameters ----------
+const P={r1:0,p1:.8,att:1,r4:0,p4:.4,resp4:0,pitch:.5,wave:'final',ctrl:1,damp:.2};
+const T=p=>.001*Math.pow(10,4.3*Math.max(0,p));      // knob position (0..1) -> seconds, 1ms .. ~20s
+const CVK=.25;                                       // 10V on Fall CV in moves the Fall knob by this much
+const hz=v=>55*Math.pow(16,v);                       // DPO pitch knob -> Hz (55..880)
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+function clock(p){let h=7+10*p,H=Math.floor(h),M=Math.round((h-H)*12)*5;if(M===60){H++;M=0}H=((H-1)%12+12)%12+1;return H+':'+String(M).padStart(2,'0')}
+function secs(t){return t<1?Math.round(t*1000)+' ms':t.toFixed(2)+' s'}
+function shape(x,r){if(Math.abs(r)<.02)return x;const n=1+3*Math.abs(r);return r>0?Math.pow(x,n):1-Math.pow(1-x,n)}
+
+// ---------- Maths CH1 + CH4 model (shared by audio and preview) ----------
+function makeModel(){return{s1:0,v1:0,s4:0,ph:0,n:0,fallT:0,t:0,
+  trig(){this.s1=1;this.n=0},
+  step(dt){
+    if(this.s1===1){const r=T(P.r1);this.v1+=dt/r;if(this.v1>=1){this.v1=1;this.s1=2}}
+    else if(this.s1===2){this.v1-=dt/T(P.p1);if(this.v1<=0){this.v1=0;this.s1=0}}
+    const eor=this.s1===2, cv=P.att*this.v1;            // EOR high during CH1 fall; Variable out = CH1 x attenuverter
+    this.fallT=T(clamp(P.p4+CVK*cv,0,1));                // positive CV = longer fall (Maths manual)
+    if(this.s4===0&&eor)this.s4=1;                       // Cycle in high -> CH4 starts cycling
+    if(this.s4===1){this.ph+=dt/T(P.r4);if(this.ph>=1){this.ph=1;this.s4=2}}
+    else if(this.s4===2){this.ph-=dt/this.fallT;if(this.ph<=0){this.ph=0;this.n++;this.s4=eor?1:0}}
+    this.t+=dt;return eor}}}
+
+// ---------- audio ----------
+let ctx=null,node=null,master=null,sound=true,model=makeModel(),pend=false,t0=null,sweepW=4,hist=[];
+const A={ph:0,vac:0,l1:0,l2:0};
+function osc(ph,w){const tri=ph<.5?-1+4*ph:3-4*ph;
+  if(w==='sine')return Math.sin(2*Math.PI*ph);if(w==='tri')return tri;
+  if(w==='square')return Math.tanh(5*Math.sin(2*Math.PI*ph));
+  return Math.sin(Math.PI/2*3*tri)}                     // Final: folded triangle
+function process(e){const o=e.outputBuffer.getChannelData(0),sr=ctx.sampleRate,dt=1/sr,tb=e.playbackTime||ctx.currentTime;
+  if(pend){pend=false;model.trig();t0=tb;hist=[];sweepW=winLen()}
+  const f=hz(P.pitch),cA=1-Math.exp(-dt/.006),cR=1-Math.exp(-dt/.09),w=P.wave,dmp=P.damp;
+  for(let n=0;n<o.length;n++){const eor=model.step(dt),v4=shape(model.ph,P.resp4);
+    const c=v4*P.ctrl;A.vac+=(c-A.vac)*(c>A.vac?cA:cR);
+    A.ph=(A.ph+f*dt)%1;const y=osc(A.ph,w);
+    const fc=Math.min(sr*.45,60*Math.pow(2,7.5*A.vac)*Math.pow(2,-2.5*dmp)),a=1-Math.exp(-2*Math.PI*fc*dt);
+    A.l1+=a*(y-A.l1);A.l2+=a*(A.l1-A.l2);o[n]=A.l2*A.vac*(1-.5*dmp)*.4;
+    if((n&31)===0)hist.push({t:tb+n*dt,v1:model.v1,eor:eor?1:0,v4,vac:A.vac,n:model.n,fT:model.fallT,act:model.s1||model.s4})}
+  if(hist.length>40000)hist.splice(0,hist.length-40000)}
+function init(){if(ctx)return;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+  ctx=new AC();node=ctx.createScriptProcessor(1024,0,1);node.onaudioprocess=process;
+  master=ctx.createGain();master.gain.value=sound?1:0;node.connect(master);master.connect(ctx.destination)}
+function fire(){init();if(!ctx)return;ctx.resume().catch(()=>{});pend=true}
+$('trig').onclick=fire;
+addEventListener('keydown',e=>{if(e.code==='Space'&&!e.target.closest('button,.knob')){e.preventDefault();fire()}});
+$('snd').onclick=()=>{sound=!sound;$('snd').setAttribute('aria-pressed',sound);$('snd').textContent=sound?'צליל פועל':'צליל כבוי';if(master)master.gain.setTargetAtTime(sound?1:0,ctx.currentTime,.02)};
+
+// ---------- knobs ----------
+const KN=[
+ ['kCH1','r1','Rise',0,.6,0,v=>clock(v)],
+ ['kCH1','p1','Fall',.3,.95,.8,v=>clock(v)+' · '+secs(T(v))],
+ ['kCH1','att','Attenuverter',-1,1,1,v=>(v>0?'+':'')+Math.round(v*100)+'%',true],
+ ['kCH4','r4','Rise',0,.6,0,v=>clock(v)],
+ ['kCH4','p4','Fall',0,.75,.4,v=>clock(v)+' · '+secs(T(v))],
+ ['kCH4','resp4','Response',-1,1,0,v=>Math.abs(v)<.02?'Linear':v<0?'Log '+Math.round(-v*100)+'%':'Exp '+Math.round(v*100)+'%',true],
+ ['kDPO','pitch','Pitch',0,1,.5,v=>Math.round(hz(v))+' Hz'],
+ ['kOPT','ctrl','Control',0,1,1,v=>Math.round(v*100)+'%'],
+ ['kOPT','damp','Damp',0,1,.2,v=>Math.round(v*100)+'%']];
+const ARC=(a0,a1)=>{const p=a=>[29+22*Math.sin(a*Math.PI/180),29-22*Math.cos(a*Math.PI/180)];const[x0,y0]=p(a0),[x1,y1]=p(a1);return`M${x0} ${y0}A22 22 0 ${Math.abs(a1-a0)>180?1:0} ${a1>a0?1:0} ${x1} ${y1}`};
+const knobs={};
+for(const[box,k,name,min,max,def,fmt,bip]of KN){
+  const w=document.createElement('div');w.className='kn';
+  w.innerHTML=`<div class="nm">${name}</div><div class="knob" tabindex="0" role="slider" aria-label="${box.slice(1)} ${name}" aria-valuemin="${min}" aria-valuemax="${max}"><svg viewBox="0 0 58 58"><path class="trk" d="${ARC(-150,150)}"/><path class="arc"/><circle class="face" cx="29" cy="29" r="16"/><line class="ptr" x1="29" y1="29" x2="29" y2="15"/></svg></div><div class="val"></div>`;
+  $(box).appendChild(w);
+  const el=w.querySelector('.knob'),arc=w.querySelector('.arc'),ptr=w.querySelector('.ptr'),val=w.querySelector('.val');
+  const set=v=>{v=clamp(v,min,max);P[k]=v;const a=-150+300*(v-min)/(max-min),z=bip?0:-150;
+    ptr.setAttribute('transform',`rotate(${a} 29 29)`);arc.setAttribute('d',Math.abs(a-z)<.5?'':ARC(Math.min(a,z),Math.max(a,z)));
+    val.textContent=fmt(v);el.setAttribute('aria-valuenow',v.toFixed(3));el.setAttribute('aria-valuetext',fmt(v));onChange()};
+  knobs[k]=set;
+  let y0=null,v0=0;const span=max-min;
+  el.addEventListener('pointerdown',e=>{y0=e.clientY;v0=P[k];el.setPointerCapture(e.pointerId);e.preventDefault()});
+  el.addEventListener('pointermove',e=>{if(y0===null)return;set(v0+(y0-e.clientY)/(e.shiftKey?600:180)*span)});
+  el.addEventListener('pointerup',()=>{y0=null});el.addEventListener('pointercancel',()=>{y0=null});
+  el.addEventListener('wheel',e=>{e.preventDefault();set(P[k]-Math.sign(e.deltaY)*span*.02)},{passive:false});
+  el.addEventListener('dblclick',()=>set(def));
+  el.addEventListener('keydown',e=>{const s={ArrowUp:.01,ArrowRight:.01,ArrowDown:-.01,ArrowLeft:-.01,PageUp:.1,PageDown:-.1}[e.key];
+    if(s){e.preventDefault();set(P[k]+s*span)}else if(e.key==='Home'){e.preventDefault();set(min)}else if(e.key==='End'){e.preventDefault();set(max)}});
+  if(k==='r1'||k==='r4'){const f=document.createElement('div');f.className='fixed';f.textContent='בפאץ\': סגור לגמרי';f.style.direction='rtl';w.appendChild(f)}
+  P[k]=def;}
+for(const b of document.querySelectorAll('#wave button'))b.onclick=()=>{P.wave=b.dataset.w;for(const x of document.querySelectorAll('#wave button'))x.setAttribute('aria-pressed',x===b);onChange()};
+
+// ---------- scope ----------
+const cv=$('scope'),cx=cv.getContext('2d');
+function fit(){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;cx.setTransform(d,0,0,d,0,0)}
+new ResizeObserver(fit).observe(cv);
+function winLen(){return Math.min(14,Math.max(1.5,T(P.r1)+T(P.p1)+T(P.r4)+T(clamp(P.p4,0,1))+.35))}
+let preview=null;
+function makePreview(){const m=makeModel(),W=winLen(),sr=4000,dt=1/sr,out=[];m.trig();
+  for(let i=0,N=Math.ceil(W*sr);i<N;i++){const eor=m.step(dt);if(i%4===0)out.push({t:i*dt,v1:m.v1,eor:eor?1:0,v4:shape(m.ph,P.resp4)})}
+  let vac=0;const cA=1-Math.exp(-4*dt/.006),cR=1-Math.exp(-4*dt/.09);for(const p of out){const c=p.v4*P.ctrl;vac+=(c-vac)*(c>vac?cA:cR);p.vac=vac}
+  return{W,pts:out}}
+let dirty=true;function onChange(){dirty=true}
+const LANES=[['Maths CH1 · אנרגיה','v1','#e2553a','fill'],['CH1 EOR → Cycle','eor','#9b90ff','gate'],['Maths CH4 · הכדור','v4','#e0a43c','fill'],['Optomix · פתיחת השער','vac','#2fc79c','fill']];
+function draw(pts,W,ghost,now){const w=cv.clientWidth,H=cv.clientHeight;if(!w)return;cx.clearRect(0,0,w,H);
+  const lh=H/LANES.length;
+  // time grid
+  cx.strokeStyle='rgba(124,245,173,.08)';cx.lineWidth=1;const step=W>6?1:W>2.5?.5:.25;
+  cx.font='11px Rubik,sans-serif';cx.fillStyle='rgba(124,245,173,.45)';cx.textAlign='left';
+  for(let s=step;s<W;s+=step){const x=s/W*w;cx.beginPath();cx.moveTo(x,0);cx.lineTo(x,H);cx.stroke();cx.fillText(s.toFixed(step<1?2:0)+'s',x+3,H-4)}
+  cx.globalAlpha=ghost?.45:1;
+  LANES.forEach(([lab,k,col,kind],i)=>{const top=i*lh,bot=top+lh-5,hh=lh-22;
+    cx.strokeStyle='rgba(124,245,173,.14)';cx.beginPath();cx.moveTo(0,top+lh);cx.lineTo(w,top+lh);cx.stroke();
+    if(pts.length>1){const X=p=>p.t/W*w;                              // time runs left -> right, like a scope
+      cx.beginPath();cx.moveTo(X(pts[0]),bot);for(const p of pts)cx.lineTo(X(p),bot-p[k]*hh);cx.lineTo(X(pts[pts.length-1]),bot);cx.closePath();
+      cx.fillStyle=col+(kind==='gate'?'33':'55');cx.fill();
+      cx.strokeStyle=col;cx.lineWidth=1.7;cx.beginPath();pts.forEach((p,j)=>{const y=bot-p[k]*hh;j?cx.lineTo(X(p),y):cx.moveTo(X(p),y)});cx.stroke()}
+    cx.globalAlpha=1;cx.font='12px Rubik,sans-serif';const tw=cx.measureText(lab).width;cx.fillStyle='rgba(8,17,13,.85)';cx.fillRect(w-tw-14,top+2,tw+10,17);
+    cx.fillStyle=col;cx.textAlign='right';cx.fillText(lab,w-9,top+14);cx.globalAlpha=ghost?.45:1});
+  cx.globalAlpha=1;
+  if(ghost){cx.fillStyle='rgba(124,245,173,.85)';cx.font='13px Rubik,sans-serif';cx.textAlign='center';cx.fillText('תצוגה מקדימה – לחצו „טריגר”',w/2,H/2)}
+  else if(now!=null&&now<W){const x=now/W*w;cx.strokeStyle='rgba(124,245,173,.6)';cx.beginPath();cx.moveTo(x,0);cx.lineTo(x,H);cx.stroke()}}
+
+// ---------- loop ----------
+function tick(){
+  if(dirty){preview=makePreview();dirty=false;$('dpoT').textContent={sine:'Sine',tri:'Triangle',square:'Square',final:'Final'}[P.wave]+' · '+Math.round(hz(P.pitch))+'Hz';
+    $('ch4T').textContent='הכדור · Fall '+clock(P.p4)}
+  let cur=null;
+  if(ctx&&t0!==null){const now=ctx.currentTime;let i=hist.length-1;while(i>0&&hist[i].t>now)i--;cur=hist[i]||null;
+    const pts=[];for(const h of hist){if(h.t>now)break;if(h.t>=t0)pts.push({t:h.t-t0,v1:h.v1,eor:h.eor,v4:h.v4,vac:h.vac})}
+    draw(pts,sweepW,false,now-t0)}
+  else draw(preview.pts,preview.W,true);
+  const v1=cur?cur.v1:0,v4=cur?cur.v4:0,vac=cur?cur.vac:0,eor=cur?cur.eor:0;
+  $('bar1').setAttribute('width',200*v1);$('bar4').setAttribute('width',200*v4);
+  $('cEor').setAttribute('stroke-opacity',eor?1:.3);$('eorT').textContent=eor?'10V':'0V';
+  $('varT').textContent=(P.att*v1*10).toFixed(1)+'V';$('cVar').setAttribute('stroke-opacity',.3+.7*Math.abs(P.att)*v1);
+  $('cCh4').setAttribute('stroke-opacity',.3+.7*v4);$('lpg').setAttribute('fill-opacity',.15+.85*vac);
+  $('rN').textContent=cur?cur.n:0;$('rF').textContent=cur&&cur.act?secs(cur.fT):'–';$('r1').textContent=(v1*10).toFixed(1)+'V';
+  requestAnimationFrame(tick)}
+
+// ---------- module pictures ----------
+const MN='https://www.makenoisemusic.com/modules/',U='https://golkit1.github.io/interactive-electronics-studies/';
+const PARTS={m1:{t:'Maths · CH1',i:['img/maths_ch1.png'],p:MN+'maths'},m4:{t:'Maths · CH4',i:['img/maths_ch4.png'],p:MN+'maths'},
+ opto:{t:'Optomix · CH1',i:['img/optomix_ch1.png'],p:MN+'optomix'},dpo:{t:'DPO · VCO A',i:['img/dpo_vcoa_full.jpg'],p:MN+'dpo',l:U+'dpo-final-circuit.html'}};
+function openPart(k){const p=PARTS[k];if(!p)return;$('popT').textContent=p.t;const box=$('popI');box.innerHTML='';
+  for(const src of p.i){const im=new Image();im.src=src;im.alt=p.t;box.appendChild(im)}
+  $('popP').href=p.p;const L=$('popL');if(p.l){L.href=p.l;L.style.display=''}else L.style.display='none';$('pop').hidden=false;$('popX').focus()}
+function closePop(){$('pop').hidden=true}
+for(const el of document.querySelectorAll('#patch .lk'))el.addEventListener('click',()=>openPart(el.dataset.part));
+$('popX').onclick=closePop;$('pop').addEventListener('click',e=>{if(e.target.id==='pop')closePop()});addEventListener('keydown',e=>{if(e.key==='Escape')closePop()});
+
+// ---------- theme: light by default, even when the browser is dark ----------
+function applyTheme(t){document.documentElement.setAttribute('data-theme',t);const b=$('theme');b.setAttribute('aria-pressed',t==='dark');b.textContent=t==='dark'?'מצב בהיר':'מצב כהה';try{localStorage.setItem('theme',t)}catch(e){}}
+{let t='light';try{t=localStorage.getItem('theme')||'light'}catch(e){}applyTheme(t)}
+$('theme').onclick=()=>applyTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark');
+
+for(const[,k,,,,def]of KN)knobs[k](def);
+requestAnimationFrame(()=>{fit();tick()});
+}
+</script>
+</body>
+</html>
