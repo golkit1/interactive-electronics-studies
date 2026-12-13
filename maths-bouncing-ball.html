@@ -70,6 +70,7 @@ button:focus-visible,.knob:focus-visible{outline:3px solid var(--trem);outline-o
 .txt details[open]>summary::before{transform:rotate(-90deg)}
 .txt summary h2{margin:2px 0}.txt details[open]>summary{margin-bottom:8px}
 .txt{align-items:start}
+.txt details+details{margin-top:10px;padding-top:8px;border-top:1px solid var(--line)}
 .hint{font-size:13px;color:var(--mute);margin:0 0 12px}
 .txt{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:12px}
 .txt h2{color:var(--ink);font-size:18px;font-weight:700;margin:2px 0 8px}
@@ -193,7 +194,8 @@ th{font-weight:500;color:var(--mute)}
 <li><b>הכדור נח.</b> כש־<span class="en">CH1</span> מגיע ל־<span class="en">0V</span>, ה־<span class="en">EOR</span> יורד. <span class="en">CH4</span> מסיים את המחזור שהתחיל ונעצר.</li>
 <li><b>הצליל.</b> היציאה של <span class="en">CH4</span> נכנסת ל־<span class="en">Control in</span> של <span class="en">Optomix</span>. כל קפיצה פותחת את ה־<span class="en">LPG</span> לרגע ומשמיעה "טוק" מה־<span class="en">DPO</span>. הוואקטרול נסגר לאט, ולכן בקפיצות המהירות שבסוף הצלילים נמרחים זה לתוך זה.</li>
 </ol>
-<h3>נסו</h3>
+</details>
+<details><summary><h2>נסו</h2></summary>
 <ul>
 <li>סובבו את ה־<span class="en">Attenuverter</span> של <span class="en">CH1</span> לצד השלילי: המתח בכניסת ה־<span class="en">Fall CV</span> נהיה שלילי, והקפיצות מתחילות מהר ומאטות. ב־<span class="en">-100%</span> הן מתחילות כל כך מהר שהן נשמעות כזמזום.</li>
 <li>ב־<span class="en">0%</span> אין שליטה על ה־<span class="en">Fall</span>: כל הקפיצות שוות באורכן, כמו בגרסה הפשוטה של הפאץ'.</li>
