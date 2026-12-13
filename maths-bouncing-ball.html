@@ -59,7 +59,7 @@ button:focus-visible,.knob:focus-visible{outline:3px solid var(--trem);outline-o
 .fin-h{font-size:13px;font-weight:500;direction:ltr;text-align:left;margin-top:8px}.fin-h a{font-weight:400}
 #finWave{display:block;width:100%;height:44px;background:var(--bg);border-radius:6px;margin:4px 0}
 #finBox.off{opacity:.4}
-.rack{grid-template-columns:1.1fr 1.4fr 1.5fr 1fr}
+.rack{grid-template-columns:1.4fr 1.1fr 1.5fr 1fr}
 .rack{direction:ltr}.rack>.mod{direction:rtl}
 .kn.var .knob{box-shadow:0 0 0 2px var(--panel),0 0 0 4px #e02020}
 .vtag{font-size:11px;color:#e02020;border:1px solid #e02020;border-radius:3px;padding:0 4px;margin-top:2px}
@@ -165,14 +165,14 @@ th{font-weight:500;color:var(--mute)}
 </div>
 
 <div class="rack" id="rack">
-<div class="mod"><span class="screw a"></span><span class="screw b"></span><h2>Maths CH1 <small>· Linear</small></h2><div class="knobs" id="kCH1"></div></div>
-<div class="mod"><span class="screw a"></span><span class="screw b"></span><h2>Maths CH4 <small>· Cycle in ← EOR</small></h2><div class="knobs" id="kCH4"></div></div>
 <div class="mod"><span class="screw a"></span><span class="screw b"></span><h2>DPO <small>· VCO A</small></h2><div class="knobs" id="kDPO"></div>
 <div style="text-align:center"><div class="seg" role="group" aria-label="יציאה של DPO" id="wave">
 <button data-w="sine" aria-pressed="false">Sine</button><button data-w="tri" aria-pressed="false">Triangle</button><button data-w="square" aria-pressed="false">Square</button><button data-w="final" aria-pressed="true">Final</button></div></div>
 <div id="finBox"><div class="fin-h">Final circuit <a href="dpo-final-circuit.html" target="_blank" rel="noopener">(הסבר)</a></div>
 <svg id="finWave" viewBox="0 0 200 50" preserveAspectRatio="none" aria-label="צורת הגל של יציאת Final"><line x1="0" y1="25" x2="200" y2="25" stroke="var(--line)"/><path id="finPath" fill="none" stroke="var(--vol)" stroke-width="2"/></svg>
 <div class="knobs" id="kFIN"></div></div></div>
+<div class="mod"><span class="screw a"></span><span class="screw b"></span><h2>Maths CH1 <small>· Linear</small></h2><div class="knobs" id="kCH1"></div></div>
+<div class="mod"><span class="screw a"></span><span class="screw b"></span><h2>Maths CH4 <small>· Cycle in ← EOR</small></h2><div class="knobs" id="kCH4"></div></div>
 <div class="mod"><span class="screw a"></span><span class="screw b"></span><h2>Optomix <small>· CH1</small></h2><div class="knobs" id="kOPT"></div></div>
 </div>
 <p class="hint">גוררים כפתור למעלה או למטה (או גלגלת, או חיצים במקלדת). לחיצה כפולה מחזירה לערך מהמדריך.</p>
