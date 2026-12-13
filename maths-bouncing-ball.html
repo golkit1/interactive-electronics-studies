@@ -191,14 +191,12 @@ th{font-weight:500;color:var(--mute)}
 <li><b>האנרגיה.</b> הטריגר מפעיל את <span class="en">Maths CH1</span>. ה־<span class="en">Rise</span> סגור לגמרי וה־<span class="en">Fall</span> על <span class="en">3:00</span>, אז היציאה קופצת מיד ל־<span class="en">10V</span> ויורדת לאט עד <span class="en">0V</span>. זו כמות האנרגיה שנשארה לכדור.</li>
 <li><b>מי מפעיל את הקפיצות.</b> יציאת <span class="en">EOR</span> (End of Rise) של <span class="en">CH1</span> עולה ל־<span class="en">10V</span> בסוף העלייה ונשארת גבוהה לאורך כל הירידה. היא מחוברת ל־<span class="en">Cycle in</span> של <span class="en">CH4</span>, ולכן <span class="en">CH4</span> חוזר על עצמו כל עוד <span class="en">CH1</span> יורד. כל מחזור של <span class="en">CH4</span> הוא קפיצה אחת.</li>
 <li><b>למה הקפיצות מואצות.</b> ה־<span class="en">Variable out</span> של <span class="en">CH1</span> נכנס ל־<span class="en">Fall CV in</span> של <span class="en">CH4</span>. לפי המדריך של <span class="en">Maths</span>, מתח חיובי בכניסה הזו מאריך את זמן הירידה, ומתח שלילי מקצר אותו. בהתחלה <span class="en">CH1</span> גבוה, אז הירידה של <span class="en">CH4</span> ארוכה. ככל ש־<span class="en">CH1</span> יורד, הירידה של <span class="en">CH4</span> מתקצרת, והקפיצות נהיות מהירות יותר.</li>
-<li><b>הכדור נח.</b> כש־<span class="en">CH1</span> מגיע ל־<span class="en">0V</span>, ה־<span class="en">EOR</span> יורד. <span class="en">CH4</span> מסיים את המחזור שהתחיל ונעצר.</li>
-<li><b>הצליל.</b> היציאה של <span class="en">CH4</span> נכנסת ל־<span class="en">Control in</span> של <span class="en">Optomix</span>. כל קפיצה פותחת את ה־<span class="en">LPG</span> לרגע ומשמיעה "טוק" מה־<span class="en">DPO</span>. הוואקטרול נסגר לאט, ולכן בקפיצות המהירות שבסוף הצלילים נמרחים זה לתוך זה.</li>
 </ol>
 </details>
 <details><summary><h2>נסו</h2></summary>
 <ul>
 <li>סובבו את ה־<span class="en">Attenuverter</span> של <span class="en">CH1</span> לצד השלילי: המתח בכניסת ה־<span class="en">Fall CV</span> נהיה שלילי, והקפיצות מתחילות מהר ומאטות. ב־<span class="en">-100%</span> הן מתחילות כל כך מהר שהן נשמעות כזמזום.</li>
-<li>ב־<span class="en">0%</span> אין שליטה על ה־<span class="en">Fall</span>: כל הקפיצות שוות באורכן, כמו בגרסה הפשוטה של הפאץ'.</li>
+<li>כשה־<span class="en">Attenuverter</span> של <span class="en">CH1</span> באמצע (<span class="en">0%</span>), לא מגיע מתח לכניסת ה־<span class="en">Fall CV</span> של <span class="en">CH4</span>, ולכן כל הקפיצות באותו אורך.</li>
 <li><span class="en">Fall</span> של <span class="en">CH1</span> קובע כמה זמן הכדור קופץ. <span class="en">Fall</span> של <span class="en">CH4</span> קובע את אורך הקפיצה הקצרה ביותר, בסוף.</li>
 <li>ה־<span class="en">Attenuverter</span> של <span class="en">CH4</span> קובע כמה פתוח ה־<span class="en">Optomix</span> בכל קפיצה. בערך נמוך הכדור נשמע רחוק ועמום.</li>
 </ul>
