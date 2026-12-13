@@ -280,11 +280,11 @@ $('snd').onclick=()=>{sound=!sound;$('snd').setAttribute('aria-pressed',sound);$
 
 // ---------- knobs ----------
 const KN=[
- ['kCH1','r1','Rise',0,.6,0,v=>clock(v)],
- ['kCH1','p1','Fall',.3,.95,.8,v=>clock(v)+' · '+secs(T(v))],
+ ['kCH1','r1','Rise',0,.6,0,v=>''],
+ ['kCH1','p1','Fall',.3,.95,.8,v=>''],
  ['kCH1','att','Attenuverter',-1,1,1,v=>(v>0?'+':'')+Math.round(v*100)+'%',true],
- ['kCH4','r4','Rise',0,.6,0,v=>clock(v)],
- ['kCH4','p4','Fall',0,.75,.4,v=>clock(v)+' · '+secs(T(v))],
+ ['kCH4','r4','Rise',0,.6,0,v=>''],
+ ['kCH4','p4','Fall',0,.75,.4,v=>''],
  ['kCH4','att4','Attenuverter',-1,1,1,v=>(v>0?'+':'')+Math.round(v*100)+'%',true],
  ['kCH4','resp4','Response',-1,1,0,v=>Math.abs(v)<.02?'Linear':v<0?'Log '+Math.round(-v*100)+'%':'Exp '+Math.round(v*100)+'%',true],
  ['kDPO','pitch','Pitch',0,1,.5,v=>Math.round(hz(v))+' Hz'],
@@ -303,7 +303,7 @@ for(const[box,k,name,min,max,def,fmt,bip]of KN){
   const el=w.querySelector('.knob'),arc=w.querySelector('.arc'),ptr=w.querySelector('.ptr'),val=w.querySelector('.val');
   const set=v=>{v=clamp(v,min,max);P[k]=v;const a=-150+300*(v-min)/(max-min),z=bip?0:-150;
     ptr.setAttribute('transform',`rotate(${a} 29 29)`);arc.setAttribute('d',Math.abs(a-z)<.5?'':ARC(Math.min(a,z),Math.max(a,z)));
-    val.textContent=fmt(v);el.setAttribute('aria-valuenow',v.toFixed(3));el.setAttribute('aria-valuetext',fmt(v));onChange()};
+    val.textContent=fmt(v);el.setAttribute('aria-valuenow',v.toFixed(3));el.setAttribute('aria-valuetext',fmt(v)||Math.round(100*(v-min)/(max-min))+'%');onChange()};
   knobs[k]=set;KM[k]=[min,max];
   let y0=null,v0=0;const span=max-min;
   el.addEventListener('pointerdown',e=>{y0=e.clientY;v0=P[k];el.setPointerCapture(e.pointerId);e.preventDefault()});
