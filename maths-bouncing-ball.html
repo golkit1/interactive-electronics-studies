@@ -60,6 +60,9 @@ button:focus-visible,.knob:focus-visible{outline:3px solid var(--trem);outline-o
 #finWave{display:block;width:100%;height:44px;background:var(--bg);border-radius:6px;margin:4px 0}
 #finBox.off{opacity:.4}
 .rack{grid-template-columns:1.1fr 1.4fr 1.5fr 1fr}
+.kn.var .knob{box-shadow:0 0 0 2px var(--panel),0 0 0 4px #e02020}
+.vtag{font-size:11px;color:#e02020;border:1px solid #e02020;border-radius:3px;padding:0 4px;margin-top:2px}
+.dot{display:inline-block;width:14px;height:6px;border-radius:3px;vertical-align:middle}
 .hint{font-size:13px;color:var(--mute);margin:0 0 12px}
 .txt{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:12px}
 .txt h2{color:var(--ink);font-size:18px;font-weight:700;margin:2px 0 8px}
@@ -98,55 +101,55 @@ th{font-weight:500;color:var(--mute)}
 
 <div class="main">
 <div class="mod dia"><span class="screw a"></span><span class="screw b"></span>
-<svg id="patch" direction="ltr" viewBox="0 0 680 420" role="img" aria-label="תרשים הפאץ': טריגר ל־Maths CH1, EOR ל־Cycle של CH4, Variable Out ל־Fall CV של CH4, CH4 ל־Optomix, DPO דרך Optomix ליציאה">
+<svg id="patch" direction="ltr" viewBox="0 0 680 510" role="img" aria-label="תרשים הפאץ' לפי המדריך של Maths: ירוק משער ל־CH1 Trig ומיציאה 1 ל־CH4 Fall CV, צהוב מ־EOR ל־CH4 Cycle, אדום מיציאה 4 ל־Optomix">
 <defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.6"/></marker></defs>
-<!-- trigger -->
-<path id="cTrig" d="M140 58H196" fill="none" stroke="var(--mute)" stroke-width="1.6" marker-end="url(#ar)"/>
-<text class="e" x="168" y="50" text-anchor="middle">Trig in</text>
-<g><rect id="trigBox" x="20" y="36" width="120" height="44" rx="5" fill="var(--bg)" stroke="var(--ink)"/>
-<text class="h" x="80" y="56" text-anchor="middle">טריגר / שער</text><text class="e" x="80" y="72" text-anchor="middle">Gate · Trigger</text></g>
-<!-- CH1 -->
-<g class="lk" data-part="m1"><title>תמונה מהמודול</title>
-<rect x="200" y="30" width="200" height="56" rx="5" fill="var(--env)"/>
-<rect id="bar1" x="200" y="82" width="0" height="4" fill="#fff" opacity=".85"/>
-<text x="300" y="54" text-anchor="middle" fill="#fff" font-size="15" font-weight="500">Maths CH1</text>
-<text x="300" y="72" text-anchor="middle" fill="#fff" font-size="12">האנרגיה · Fall 3:00</text>
-<circle cx="386" cy="42" r="7.5" fill="none" stroke="#fff" stroke-width="1.3"/><text x="386" y="46" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">?</text></g>
-<!-- EOR cable -->
-<path id="cEor" d="M245 86V196" fill="none" stroke="var(--trem)" stroke-width="2.4" marker-end="url(#ar)"/>
-<text x="238" y="125" text-anchor="end" fill="var(--trem)" font-size="12.5" font-weight="500">EOR</text>
-<text x="238" y="141" text-anchor="end" fill="var(--trem)" font-size="12">→ Cycle in</text>
-<text id="eorT" x="238" y="160" text-anchor="end" fill="var(--trem)" font-size="12">0V</text>
-<!-- Var out cable -->
-<path id="cVar" d="M355 86V196" fill="none" stroke="var(--env)" stroke-width="2.4" stroke-dasharray="6 4" marker-end="url(#ar)"/>
-<text x="363" y="125" fill="var(--env)" font-size="12.5" font-weight="500">Variable out</text>
-<text x="363" y="141" fill="var(--env)" font-size="12">→ Fall CV in</text>
-<text id="varT" x="363" y="160" fill="var(--env)" font-size="12">0.0V</text>
-<!-- CH4 -->
-<g class="lk" data-part="m4"><title>תמונה מהמודול</title>
-<rect x="200" y="200" width="200" height="56" rx="5" fill="var(--amb)"/>
-<rect id="bar4" x="200" y="252" width="0" height="4" fill="#fff" opacity=".85"/>
-<text x="300" y="224" text-anchor="middle" fill="#fff" font-size="15" font-weight="500">Maths CH4</text>
-<text id="ch4T" x="300" y="242" text-anchor="middle" fill="#fff" font-size="12">הכדור · Fall 11:00</text>
-<circle cx="386" cy="212" r="7.5" fill="none" stroke="#fff" stroke-width="1.3"/><text x="386" y="216" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">?</text></g>
-<!-- CH4 out to Optomix control -->
-<path id="cCh4" d="M400 228H560V292" fill="none" stroke="var(--amb)" stroke-width="2.4" marker-end="url(#ar)"/>
-<text x="480" y="220" text-anchor="middle" fill="var(--amb)" font-size="12.5" font-weight="500">CH4 out → Control in</text>
-<!-- DPO -->
+<!-- Maths faceplate, jack and knob positions follow the manual's photo -->
+<g class="lk" data-part="maths"><title>תמונה מהמודול</title>
+<rect x="170" y="40" width="280" height="361" rx="4" fill="#dcdcd8" stroke="#9a9a95"/>
+<text x="310" y="68" text-anchor="middle" font-size="22" font-weight="700" fill="#2a2a2a" letter-spacing="2">MATHS</text>
+<g id="mFace"></g>
+<text x="221" y="69" text-anchor="middle" font-size="8" fill="#333">TRIG</text><text x="399" y="69" text-anchor="middle" font-size="8" fill="#333">TRIG</text>
+<text x="423" y="199" text-anchor="middle" font-size="7.5" fill="#333">FALL</text><text x="423" y="267" text-anchor="middle" font-size="7.5" fill="#333">CYCLE</text>
+<text x="188" y="377" text-anchor="middle" font-size="7.5" fill="#333">EOR</text><text x="427" y="377" text-anchor="middle" font-size="7.5" fill="#333">EOC</text>
+<text x="260" y="311" text-anchor="middle" font-size="9" font-weight="700" fill="#333">1</text><text x="358" y="311" text-anchor="middle" font-size="9" font-weight="700" fill="#333">4</text>
+<text x="252" y="296" text-anchor="middle" font-size="7.5" fill="#333">CH1</text><text x="367" y="296" text-anchor="middle" font-size="7.5" fill="#333">CH4</text>
+</g>
+<!-- variations, as marked in the manual -->
+<g fill="none" stroke="#e02020" stroke-width="1.6" stroke-dasharray="3 3">
+<circle cx="367" cy="133" r="19"/><circle cx="367" cy="196" r="19"/><circle cx="309" cy="269" r="17"/></g>
+<g fill="none" stroke="#e02020" stroke-width="1.3"><path d="M384 140C420 150 440 128 470 128"/><path d="M384 203C420 213 440 193 470 193"/><path d="M296 281C260 305 106 300 106 262"/></g>
+<g font-size="13" fill="var(--ink)"><rect x="470" y="114" width="92" height="28" rx="3" fill="var(--panel)" stroke="#e02020" stroke-width="1.6"/><text x="516" y="133" text-anchor="middle">variations</text>
+<rect x="470" y="179" width="92" height="28" rx="3" fill="var(--panel)" stroke="#e02020" stroke-width="1.6"/><text x="516" y="198" text-anchor="middle">variations</text>
+<rect x="60" y="234" width="92" height="28" rx="3" fill="var(--panel)" stroke="#e02020" stroke-width="1.6"/><text x="106" y="253" text-anchor="middle">variations</text></g>
+<text x="516" y="158" text-anchor="middle" font-size="11" fill="var(--mute)">CH4 Rise</text><text x="516" y="223" text-anchor="middle" font-size="11" fill="var(--mute)">CH4 Fall</text>
+<text x="106" y="228" text-anchor="middle" font-size="11" fill="var(--mute)">CH4 attenuverter</text>
+<!-- gate / trigger (click to fire) -->
+<g id="gateBtn" style="cursor:pointer"><title>לחצו לטריגר</title>
+<rect x="14" y="44" width="118" height="34" rx="6" fill="var(--bg)" stroke="var(--ink)"/>
+<text x="73" y="66" text-anchor="middle" font-size="14" fill="var(--ink)">gate / trigger</text></g>
+<!-- cables (colors as in the manual) -->
+<g fill="none" stroke-linecap="round" stroke-width="6">
+<path id="cGate" d="M132 61C175 58 190 62 205 72S216 80 221 85" stroke="#1fae4a"/>
+<path id="cVar" d="M260 326C258 290 300 285 360 265S420 240 423 214" stroke="#1fae4a"/>
+<path id="cEor" d="M188 360C200 392 300 386 390 380S424 330 423 282" stroke="#f2b705"/>
+<path id="cCh4" d="M358 326C358 300 420 296 470 300S524 340 522 436" stroke="#e5261e"/>
+</g>
+<g fill="#111"><circle cx="221" cy="85" r="3"/><circle cx="423" cy="214" r="3"/><circle cx="260" cy="326" r="3"/><circle cx="188" cy="360" r="3"/><circle cx="423" cy="282" r="3"/><circle cx="358" cy="326" r="3"/></g>
+<text id="varT" x="440" y="236" font-size="11" fill="#14823a" font-weight="500">0.0V</text>
+<text id="eorT" x="310" y="420" text-anchor="middle" font-size="11" fill="#a77c00" font-weight="500">EOR 0V</text>
+<!-- DPO -> Optomix -->
 <g class="lk" data-part="dpo"><title>תמונה מהמודול</title>
-<circle cx="110" cy="330" r="40" fill="var(--bg)" stroke="var(--mute)"/>
-<text class="h" x="110" y="327" text-anchor="middle">DPO</text>
-<text class="e" id="dpoT" x="110" y="344" text-anchor="middle">Final · 220Hz</text>
-<circle cx="142" cy="300" r="7.5" fill="var(--bg)" stroke="var(--mute)" stroke-width="1.3"/><text x="142" y="304" text-anchor="middle" fill="var(--mute)" font-size="11" font-weight="700">?</text></g>
-<path d="M150 330H526" fill="none" stroke="var(--mute)" stroke-width="1.6" marker-end="url(#ar)"/>
-<text class="e" x="330" y="322" text-anchor="middle">Audio → Signal in</text>
-<!-- Optomix -->
+<circle cx="80" cy="460" r="36" fill="var(--bg)" stroke="var(--mute)"/>
+<text class="h" x="80" y="457" text-anchor="middle">DPO</text>
+<text class="e" id="dpoT" x="80" y="474" text-anchor="middle">Final · 220Hz</text></g>
+<path d="M116 460H496" fill="none" stroke="var(--mute)" stroke-width="1.6" marker-end="url(#ar)"/>
+<text class="e" x="300" y="452" text-anchor="middle">Audio → Signal in</text>
 <g class="lk" data-part="opto"><title>תמונה מהמודול</title>
-<polygon id="lpg" points="530,296 530,364 592,330" fill="var(--vol)" stroke="var(--vol)"/>
-<text class="l" x="556" y="386" text-anchor="middle">Optomix · LPG</text>
-<circle cx="600" cy="300" r="7.5" fill="var(--bg)" stroke="var(--mute)" stroke-width="1.3"/><text x="600" y="304" text-anchor="middle" fill="var(--mute)" font-size="11" font-weight="700">?</text></g>
-<path d="M594 330H650" fill="none" stroke="var(--mute)" stroke-width="1.6" marker-end="url(#ar)"/>
-<text class="l" x="640" y="352" text-anchor="middle">Out</text>
+<polygon id="lpg" points="500,428 500,492 560,460" fill="var(--vol)" stroke="var(--vol)"/>
+<text class="l" x="600" y="430" text-anchor="middle">Optomix</text>
+<text class="e" x="600" y="446" text-anchor="middle">LPG control in</text></g>
+<path d="M562 460H640" fill="none" stroke="var(--mute)" stroke-width="1.6" marker-end="url(#ar)"/>
+<text class="l" x="630" y="482" text-anchor="middle">Out</text>
 </svg>
 </div>
 <div class="mod"><span class="screw a"></span><span class="screw b"></span>
@@ -188,29 +191,32 @@ th{font-weight:500;color:var(--mute)}
 <li>סובבו את ה־<span class="en">Attenuverter</span> של <span class="en">CH1</span> לצד השלילי: המתח בכניסת ה־<span class="en">Fall CV</span> נהיה שלילי, והקפיצות מתחילות מהר ומאטות. ב־<span class="en">-100%</span> הן מתחילות כל כך מהר שהן נשמעות כזמזום.</li>
 <li>ב־<span class="en">0%</span> אין שליטה על ה־<span class="en">Fall</span>: כל הקפיצות שוות באורכן, כמו בגרסה הפשוטה של הפאץ'.</li>
 <li><span class="en">Fall</span> של <span class="en">CH1</span> קובע כמה זמן הכדור קופץ. <span class="en">Fall</span> של <span class="en">CH4</span> קובע את אורך הקפיצה הקצרה ביותר, בסוף.</li>
+<li>ה־<span class="en">Attenuverter</span> של <span class="en">CH4</span> קובע כמה פתוח ה־<span class="en">Optomix</span> בכל קפיצה. בערך נמוך הכדור נשמע רחוק ועמום.</li>
 <li><span class="en">Rise</span> של <span class="en">CH4</span> מעל אפס והכפתור <span class="en">Response</span> משנים את אופי הקפיצה: פחות "טוק", יותר "ווש".</li>
 <li>שנו את <span class="en">Shape</span>, <span class="en">Angle</span> ו־<span class="en">Fold</span> במעגל ה־<span class="en">Final</span> של ה־<span class="en">DPO</span> ושמעו איך צבע ה"טוק" משתנה. ה־<span class="en">LPG</span> מכהה כל קפיצה, אז ההבדל נשמע בעיקר בקפיצות הראשונות.</li>
 <li>הגבירו את <span class="en">Damp</span> ב־<span class="en">Optomix</span> ושמעו איך הצליל נהיה כהה ושקט יותר.</li>
 </ul>
 </div>
 <div class="mod"><span class="screw a"></span><span class="screw b"></span>
-<h2>החיווט</h2>
+<h2>החיווט (כמו בציור במדריך)</h2>
 <table>
-<tr><th>מ־</th><th>אל</th></tr>
-<tr><td>שער או טריגר</td><td class="en">Maths CH1 Trig in</td></tr>
-<tr><td class="en">Maths CH1 EOR</td><td class="en">Maths CH4 Cycle in</td></tr>
-<tr><td class="en">Maths CH1 Variable out</td><td class="en">Maths CH4 Fall CV in</td></tr>
-<tr><td class="en">Maths CH4 Variable out</td><td class="en">Optomix CH1 Control in</td></tr>
-<tr><td class="en">DPO Final out</td><td class="en">Optomix CH1 Signal in</td></tr>
-<tr><td class="en">Optomix CH1 out</td><td>מיקסר / רמקולים</td></tr>
+<tr><th></th><th>מ־</th><th>אל</th></tr>
+<tr><td><i class="dot" style="background:#1fae4a"></i></td><td>שער או טריגר</td><td class="en">CH1 Trig in</td></tr>
+<tr><td><i class="dot" style="background:#f2b705"></i></td><td class="en">CH1 EOR</td><td class="en">CH4 Cycle in</td></tr>
+<tr><td><i class="dot" style="background:#1fae4a"></i></td><td class="en">CH1 out (1)</td><td class="en">CH4 Fall CV in</td></tr>
+<tr><td><i class="dot" style="background:#e5261e"></i></td><td class="en">CH4 out (4)</td><td class="en">Optomix Control in</td></tr>
+<tr><td><i class="dot" style="background:var(--mute)"></i></td><td class="en">DPO Final out</td><td class="en">Optomix Signal in</td></tr>
 </table>
 <h3>הגדרות התחלה</h3>
 <table>
 <tr><td class="en">CH1</td><td><span class="en">Rise</span> סגור לגמרי, <span class="en">Fall 3:00</span>, <span class="en">Linear</span></td></tr>
 <tr><td class="en">CH4</td><td><span class="en">Rise</span> סגור לגמרי, <span class="en">Fall 11:00</span>, <span class="en">Linear</span></td></tr>
 </table>
+<h3>variations</h3>
+<p style="margin:0">בציור במדריך מסומנים שלושה כפתורים לשינויים: <span class="en">Rise</span> ו־<span class="en">Fall</span> של <span class="en">CH4</span>, והכפתור הלבן התחתון. הכפתורים הלבנים בעמודה האמצעית הם ה־<span class="en">Attenuverters</span> של ערוצים 1 עד 4 מלמעלה למטה, אז הכפתור התחתון שייך ל־<span class="en">CH4</span>: הוא קובע כמה חזק הכבל האדום פותח את ה־<span class="en">Optomix</span>. ב־<span class="en">Attenuverter</span> של <span class="en">CH1</span> (הלבן העליון) אפשר לשחק גם, כי הוא קובע כמה מתח עובר בכבל הירוק ל־<span class="en">Fall CV</span>.</p>
+<p class="note">הטקסט במדריך לא מזכיר את הכבל הירוק מ־<span class="en">CH1</span> ל־<span class="en">Fall CV</span>, אבל הציור כולל אותו. בלי הכבל הזה כל הקפיצות שוות באורכן. בדף אפשר לשמוע את זה כשמסובבים את ה־<span class="en">Attenuverter</span> של <span class="en">CH1</span> ל־<span class="en">0%</span>.</p>
 <p class="note">הצליל והזמנים בדף הם מודל מפושט. הם לא מכוילים למודול האמיתי, אז על המערכת עצמה כדאי לכוון לפי האוזן.</p>
-<p class="note">מקור: <a href="https://www.manualsdir.com/manuals/698361/make-noise-maths.html?page=6" target="_blank" rel="noopener">המדריך של Maths</a> (תיאור הכניסות <span class="en">Fall CV</span> ו־<span class="en">Cycle</span> ויציאת <span class="en">EOR</span>).</p>
+<p class="note">מקור: המדריך של <span class="en">Maths</span> (2013), עמוד 09, <span class="en">Bouncing Ball, 2013 edition</span>. תיאור הכניסות <span class="en">Fall CV</span> ו־<span class="en">Cycle</span>: <a href="https://www.manualsdir.com/manuals/698361/make-noise-maths.html?page=6" target="_blank" rel="noopener">כאן</a>.</p>
 </div>
 </div>
 </div>
@@ -221,7 +227,7 @@ th{font-weight:500;color:var(--mute)}
 {
 const $=id=>document.getElementById(id);
 // ---------- parameters ----------
-const P={r1:0,p1:.8,att:1,r4:0,p4:.4,resp4:0,pitch:.5,wave:'final',sp:2,ap:0,fp:.3,ctrl:1,damp:.2};
+const P={r1:0,p1:.8,att:1,r4:0,p4:.4,resp4:0,pitch:.5,wave:'final',sp:2,ap:0,fp:.3,att4:1,ctrl:1,damp:.2};
 const T=p=>.001*Math.pow(10,4.3*Math.max(0,p));      // knob position (0..1) -> seconds, 1ms .. ~20s
 const CVK=.25;                                       // 10V on Fall CV in moves the Fall knob by this much
 const hz=v=>55*Math.pow(16,v);                       // DPO pitch knob -> Hz (55..880)
@@ -258,7 +264,7 @@ function process(e){const o=e.outputBuffer.getChannelData(0),sr=ctx.sampleRate,d
   if(pend){pend=false;model.trig();t0=tb;hist=[];sweepW=winLen()}
   const f=hz(P.pitch),cA=1-Math.exp(-dt/.006),cR=1-Math.exp(-dt/.09),w=P.wave,dmp=P.damp;
   for(let n=0;n<o.length;n++){const eor=model.step(dt),v4=shape(model.ph,P.resp4);
-    const c=v4*P.ctrl;A.vac+=(c-A.vac)*(c>A.vac?cA:cR);
+    const c=clamp(v4*P.att4,0,1)*P.ctrl;A.vac+=(c-A.vac)*(c>A.vac?cA:cR);
     A.ph=(A.ph+f*dt)%1;const y=osc(A.ph,w);
     const fc=Math.min(sr*.45,60*Math.pow(2,7.5*A.vac)*Math.pow(2,-2.5*dmp)),a=1-Math.exp(-2*Math.PI*fc*dt);
     A.l1+=a*(y-A.l1);A.l2+=a*(A.l1-A.l2);o[n]=A.l2*A.vac*(1-.5*dmp)*.4;
@@ -279,6 +285,7 @@ const KN=[
  ['kCH1','att','Attenuverter',-1,1,1,v=>(v>0?'+':'')+Math.round(v*100)+'%',true],
  ['kCH4','r4','Rise',0,.6,0,v=>clock(v)],
  ['kCH4','p4','Fall',0,.75,.4,v=>clock(v)+' · '+secs(T(v))],
+ ['kCH4','att4','Attenuverter',-1,1,1,v=>(v>0?'+':'')+Math.round(v*100)+'%',true],
  ['kCH4','resp4','Response',-1,1,0,v=>Math.abs(v)<.02?'Linear':v<0?'Log '+Math.round(-v*100)+'%':'Exp '+Math.round(v*100)+'%',true],
  ['kDPO','pitch','Pitch',0,1,.5,v=>Math.round(hz(v))+' Hz'],
  ['kFIN','sp','Shape',0,2,2,v=>v<.15?'Sine':v<.85?'→ Spike':v<1.15?'Spike':v<1.85?'→ Triangle':'Triangle'],
@@ -287,16 +294,17 @@ const KN=[
  ['kOPT','ctrl','Control',0,1,1,v=>Math.round(v*100)+'%'],
  ['kOPT','damp','Damp',0,1,.2,v=>Math.round(v*100)+'%']];
 const ARC=(a0,a1)=>{const p=a=>[29+22*Math.sin(a*Math.PI/180),29-22*Math.cos(a*Math.PI/180)];const[x0,y0]=p(a0),[x1,y1]=p(a1);return`M${x0} ${y0}A22 22 0 ${Math.abs(a1-a0)>180?1:0} ${a1>a0?1:0} ${x1} ${y1}`};
-const knobs={};
+const knobs={},VAR=new Set(['kCH4r4','kCH4p4','kCH4att4']),KM={};
 for(const[box,k,name,min,max,def,fmt,bip]of KN){
   const w=document.createElement('div');w.className='kn';
   w.innerHTML=`<div class="nm">${name}</div><div class="knob" tabindex="0" role="slider" aria-label="${box.slice(1)} ${name}" aria-valuemin="${min}" aria-valuemax="${max}"><svg viewBox="0 0 58 58"><path class="trk" d="${ARC(-150,150)}"/><path class="arc"/><circle class="face" cx="29" cy="29" r="16"/><line class="ptr" x1="29" y1="29" x2="29" y2="15"/></svg></div><div class="val"></div>`;
   $(box).appendChild(w);
+  if(VAR.has(box+k)){w.classList.add('var');w.insertAdjacentHTML('beforeend','<div class="vtag">variation</div>')}
   const el=w.querySelector('.knob'),arc=w.querySelector('.arc'),ptr=w.querySelector('.ptr'),val=w.querySelector('.val');
   const set=v=>{v=clamp(v,min,max);P[k]=v;const a=-150+300*(v-min)/(max-min),z=bip?0:-150;
     ptr.setAttribute('transform',`rotate(${a} 29 29)`);arc.setAttribute('d',Math.abs(a-z)<.5?'':ARC(Math.min(a,z),Math.max(a,z)));
     val.textContent=fmt(v);el.setAttribute('aria-valuenow',v.toFixed(3));el.setAttribute('aria-valuetext',fmt(v));onChange()};
-  knobs[k]=set;
+  knobs[k]=set;KM[k]=[min,max];
   let y0=null,v0=0;const span=max-min;
   el.addEventListener('pointerdown',e=>{y0=e.clientY;v0=P[k];el.setPointerCapture(e.pointerId);e.preventDefault()});
   el.addEventListener('pointermove',e=>{if(y0===null)return;set(v0+(y0-e.clientY)/(e.shiftKey?600:180)*span)});
@@ -317,9 +325,9 @@ function winLen(){return Math.min(14,Math.max(1.5,T(P.r1)+T(P.p1)+T(P.r4)+T(clam
 let preview=null;
 function makePreview(){const m=makeModel(),W=winLen(),sr=4000,dt=1/sr,out=[];m.trig();
   for(let i=0,N=Math.ceil(W*sr);i<N;i++){const eor=m.step(dt);if(i%4===0)out.push({t:i*dt,v1:m.v1,eor:eor?1:0,v4:shape(m.ph,P.resp4)})}
-  let vac=0;const cA=1-Math.exp(-4*dt/.006),cR=1-Math.exp(-4*dt/.09);for(const p of out){const c=p.v4*P.ctrl;vac+=(c-vac)*(c>vac?cA:cR);p.vac=vac}
+  let vac=0;const cA=1-Math.exp(-4*dt/.006),cR=1-Math.exp(-4*dt/.09);for(const p of out){const c=clamp(p.v4*P.att4,0,1)*P.ctrl;vac+=(c-vac)*(c>vac?cA:cR);p.vac=vac}
   return{W,pts:out}}
-let dirty=true;function onChange(){dirty=true}
+let dirty=true,faceDirty=true;function onChange(){dirty=true;faceDirty=true}
 const LANES=[['Maths CH1 · אנרגיה','v1','#e2553a','fill'],['CH1 EOR → Cycle','eor','#9b90ff','gate'],['Maths CH4 · הכדור','v4','#e0a43c','fill'],['Optomix · פתיחת השער','vac','#2fc79c','fill']];
 function draw(pts,W,ghost,now){const w=cv.clientWidth,H=cv.clientHeight;if(!w)return;cx.clearRect(0,0,w,H);
   const lh=H/LANES.length;
@@ -343,7 +351,6 @@ function draw(pts,W,ghost,now){const w=cv.clientWidth,H=cv.clientHeight;if(!w)re
 // ---------- loop ----------
 function tick(){
   if(dirty){preview=makePreview();dirty=false;$('dpoT').textContent={sine:'Sine',tri:'Triangle',square:'Square',final:'Final'}[P.wave]+' · '+Math.round(hz(P.pitch))+'Hz';
-    $('ch4T').textContent='הכדור · Fall '+clock(P.p4);
     let d='';for(let i=0;i<=200;i++){const y=osc((i/100)%1,P.wave);d+=(i?'L':'M')+i+' '+(25-y*21).toFixed(1)}$('finPath').setAttribute('d',d)}
   let cur=null;
   if(ctx&&t0!==null){const now=ctx.currentTime;let i=hist.length-1;while(i>0&&hist[i].t>now)i--;cur=hist[i]||null;
@@ -351,16 +358,18 @@ function tick(){
     draw(pts,sweepW,false,now-t0)}
   else draw(preview.pts,preview.W,true);
   const v1=cur?cur.v1:0,v4=cur?cur.v4:0,vac=cur?cur.vac:0,eor=cur?cur.eor:0;
-  $('bar1').setAttribute('width',200*v1);$('bar4').setAttribute('width',200*v4);
-  $('cEor').setAttribute('stroke-opacity',eor?1:.3);$('eorT').textContent=eor?'10V':'0V';
-  $('varT').textContent=(P.att*v1*10).toFixed(1)+'V';$('cVar').setAttribute('stroke-opacity',.3+.7*Math.abs(P.att)*v1);
-  $('cCh4').setAttribute('stroke-opacity',.3+.7*v4);$('lpg').setAttribute('fill-opacity',.15+.85*vac);
+  $('cEor').setAttribute('stroke-opacity',eor?1:.45);$('eorT').textContent='EOR '+(eor?'10V':'0V');$('ledEor').setAttribute('fill-opacity',eor?1:.15);
+  $('varT').textContent=(P.att*v1*10).toFixed(1)+'V';$('cVar').setAttribute('stroke-opacity',.45+.55*Math.abs(P.att)*v1);
+  $('cCh4').setAttribute('stroke-opacity',.45+.55*v4);$('lpg').setAttribute('fill-opacity',.15+.85*vac);
+  $('led1').setAttribute('fill-opacity',.15+.85*v1);$('led4').setAttribute('fill-opacity',.15+.85*v4);
+  $('cGate').setAttribute('stroke-opacity',cur&&cur.act&&model.s1===1?1:.45);
+  if(faceDirty){faceDirty=false;for(const[k,id]of FK){const m=KM[k];$(id).setAttribute('transform',`rotate(${-150+300*(P[k]-m[0])/(m[1]-m[0])} ${$(id).dataset.c})`)}}
   $('rN').textContent=cur?cur.n:0;$('rF').textContent=cur&&cur.act?secs(cur.fT):'–';$('r1').textContent=(v1*10).toFixed(1)+'V';
   requestAnimationFrame(tick)}
 
 // ---------- module pictures ----------
 const MN='https://www.makenoisemusic.com/modules/',U='https://golkit1.github.io/interactive-electronics-studies/';
-const PARTS={m1:{t:'Maths · CH1',i:['img/maths_ch1.png'],p:MN+'maths'},m4:{t:'Maths · CH4',i:['img/maths_ch4.png'],p:MN+'maths'},
+const PARTS={maths:{t:'Maths · CH1 + CH4',i:['img/maths_ch1.png','img/maths_ch4.png'],p:MN+'maths'},m1:{t:'Maths · CH1',i:['img/maths_ch1.png'],p:MN+'maths'},m4:{t:'Maths · CH4',i:['img/maths_ch4.png'],p:MN+'maths'},
  opto:{t:'Optomix · CH1',i:['img/optomix_ch1.png'],p:MN+'optomix'},dpo:{t:'DPO · VCO A',i:['img/dpo_vcoa_full.jpg'],p:MN+'dpo',l:U+'dpo-final-circuit.html'}};
 function openPart(k){const p=PARTS[k];if(!p)return;$('popT').textContent=p.t;const box=$('popI');box.innerHTML='';
   for(const src of p.i){const im=new Image();im.src=src;im.alt=p.t;box.appendChild(im)}
@@ -368,6 +377,20 @@ function openPart(k){const p=PARTS[k];if(!p)return;$('popT').textContent=p.t;con
 function closePop(){$('pop').hidden=true}
 for(const el of document.querySelectorAll('#patch .lk'))el.addEventListener('click',()=>openPart(el.dataset.part));
 $('popX').onclick=closePop;$('pop').addEventListener('click',e=>{if(e.target.id==='pop')closePop()});addEventListener('keydown',e=>{if(e.key==='Escape')closePop()});
+
+// ---------- Maths faceplate drawing ----------
+const FK=[['r1','fk_r1'],['p1','fk_p1'],['att','fk_a1'],['r4','fk_r4'],['p4','fk_p4'],['resp4','fk_rs4'],['att4','fk_a4']];
+{const NS='http://www.w3.org/2000/svg',g=$('mFace');let h='';
+ const jack=(x,y)=>h+=`<circle cx="${x}" cy="${y}" r="8" fill="#bdbdb8" stroke="#555"/><circle cx="${x}" cy="${y}" r="4" fill="#111"/>`;
+ const knob=(x,y,r,col,id)=>h+=`<circle cx="${x}" cy="${y}" r="${r}" fill="${col}" stroke="#222" stroke-width="1.2"/><line ${id?`id="${id}" data-c="${x} ${y}"`:''} x1="${x}" y1="${y}" x2="${x}" y2="${y-r+2}" stroke="${col==='#fff'?'#222':'#fff'}" stroke-width="2.4" stroke-linecap="round"/>`;
+ for(const[x,y]of[[188,84],[221,85],[268,84],[348,84],[399,85],[431,84],[188,182],[188,214],[188,246],[188,282],[431,182],[423,214],[431,246],[423,282],[260,326],[294,326],[326,326],[358,326],[188,360],[204,360],[277,360],[309,360],[341,360],[394,360],[427,360]])jack(x,y);
+ h+='<circle cx="185" cy="129" r="9" fill="#222"/><circle cx="431" cy="129" r="9" fill="#222"/>';
+ h+='<circle id="led1" cx="206" cy="100" r="3.5" fill="#ff3030"/><circle id="led4" cx="415" cy="100" r="3.5" fill="#ff3030"/><circle id="ledEor" cx="207" cy="337" r="3.5" fill="#ffd21a"/>';
+ knob(252,133,15,'#2f63c8','fk_r1');knob(252,196,15,'#2f63c8','fk_p1');knob(252,264,15,'#2f63c8');
+ knob(367,133,15,'#2f63c8','fk_r4');knob(367,196,15,'#2f63c8','fk_p4');knob(367,264,15,'#2f63c8','fk_rs4');
+ knob(309,101,12,'#fff','fk_a1');knob(309,159,12,'#fff');knob(309,214,12,'#fff');knob(309,269,12,'#fff','fk_a4');
+ g.innerHTML=h;}
+$('gateBtn').addEventListener('click',fire);
 
 // ---------- theme: light by default, even when the browser is dark ----------
 function applyTheme(t){document.documentElement.setAttribute('data-theme',t);const b=$('theme');b.setAttribute('aria-pressed',t==='dark');b.textContent=t==='dark'?'מצב בהיר':'מצב כהה';try{localStorage.setItem('theme',t)}catch(e){}}
