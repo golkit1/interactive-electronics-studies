@@ -77,6 +77,7 @@ button.nm.info:hover{border-style:solid}
 .qi{display:inline-block;width:14px;height:14px;line-height:14px;border-radius:50%;background:var(--ink);color:var(--panel);font-size:10px;font-weight:700;text-align:center}
 .kinfo{position:absolute;top:24px;left:50%;transform:translateX(-50%);width:250px;z-index:5;direction:rtl;text-align:right;background:var(--panel);border:1px solid var(--ink);border-radius:8px;padding:8px 10px;font-size:13px;line-height:1.5;box-shadow:0 6px 18px rgba(0,0,0,.18)}
 .kinfo[hidden]{display:none}
+.knobs{user-select:none;-webkit-user-select:none}.kn.dis{opacity:.4}.kn.dis .knob{pointer-events:none;cursor:default}
 .hint{font-size:13px;color:var(--mute);margin:0 0 12px}
 .txt{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:12px}
 .txt h2{color:var(--ink);font-size:18px;font-weight:700;margin:2px 0 8px}
@@ -325,6 +326,7 @@ for(const[box,k,name,min,max,def,fmt,bip]of KN){
   el.addEventListener('dblclick',()=>set(def));
   el.addEventListener('keydown',e=>{const s={ArrowUp:.01,ArrowRight:.01,ArrowDown:-.01,ArrowLeft:-.01,PageUp:.1,PageDown:-.1}[e.key];
     if(s){e.preventDefault();set(P[k]+s*span)}else if(e.key==='Home'){e.preventDefault();set(min)}else if(e.key==='End'){e.preventDefault();set(max)}});
+  if(k==='r1'){w.classList.add('dis');el.tabIndex=-1;el.setAttribute('aria-disabled','true');el.title='קבוע: סגור לגמרי'}
   if(k==='r1'||k==='r4'){const f=document.createElement('div');f.className='fixed';f.textContent='בפאץ\': סגור לגמרי';f.style.direction='rtl';w.appendChild(f)}
   P[k]=def;}
 for(const b of document.querySelectorAll('#wave button'))b.onclick=()=>{P.wave=b.dataset.w;for(const x of document.querySelectorAll('#wave button'))x.setAttribute('aria-pressed',x===b);$('finBox').classList.toggle('off',P.wave!=='final');onChange()};
