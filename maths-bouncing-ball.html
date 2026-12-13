@@ -64,6 +64,12 @@ button:focus-visible,.knob:focus-visible{outline:3px solid var(--trem);outline-o
 .kn.var .knob{box-shadow:0 0 0 2px var(--panel),0 0 0 4px #e02020}
 .vtag{font-size:11px;color:#e02020;border:1px solid #e02020;border-radius:3px;padding:0 4px;margin-top:2px}
 .dot{display:inline-block;width:14px;height:6px;border-radius:3px;vertical-align:middle}
+.txt summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px}
+.txt summary::-webkit-details-marker{display:none}
+.txt summary::before{content:'◂';color:var(--mute);font-size:14px;transition:transform .15s}
+.txt details[open]>summary::before{transform:rotate(-90deg)}
+.txt summary h2{margin:2px 0}.txt details[open]>summary{margin-bottom:8px}
+.txt{align-items:start}
 .hint{font-size:13px;color:var(--mute);margin:0 0 12px}
 .txt{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:12px}
 .txt h2{color:var(--ink);font-size:18px;font-weight:700;margin:2px 0 8px}
@@ -179,7 +185,7 @@ th{font-weight:500;color:var(--mute)}
 
 <div class="txt">
 <div class="mod"><span class="screw a"></span><span class="screw b"></span>
-<h2>איך זה עובד</h2>
+<details><summary><h2>איך זה עובד</h2></summary>
 <ol>
 <li><b>האנרגיה.</b> הטריגר מפעיל את <span class="en">Maths CH1</span>. ה־<span class="en">Rise</span> סגור לגמרי וה־<span class="en">Fall</span> על <span class="en">3:00</span>, אז היציאה קופצת מיד ל־<span class="en">10V</span> ויורדת לאט עד <span class="en">0V</span>. זו כמות האנרגיה שנשארה לכדור.</li>
 <li><b>מי מפעיל את הקפיצות.</b> יציאת <span class="en">EOR</span> (End of Rise) של <span class="en">CH1</span> עולה ל־<span class="en">10V</span> בסוף העלייה ונשארת גבוהה לאורך כל הירידה. היא מחוברת ל־<span class="en">Cycle in</span> של <span class="en">CH4</span>, ולכן <span class="en">CH4</span> חוזר על עצמו כל עוד <span class="en">CH1</span> יורד. כל מחזור של <span class="en">CH4</span> הוא קפיצה אחת.</li>
@@ -193,13 +199,11 @@ th{font-weight:500;color:var(--mute)}
 <li>ב־<span class="en">0%</span> אין שליטה על ה־<span class="en">Fall</span>: כל הקפיצות שוות באורכן, כמו בגרסה הפשוטה של הפאץ'.</li>
 <li><span class="en">Fall</span> של <span class="en">CH1</span> קובע כמה זמן הכדור קופץ. <span class="en">Fall</span> של <span class="en">CH4</span> קובע את אורך הקפיצה הקצרה ביותר, בסוף.</li>
 <li>ה־<span class="en">Attenuverter</span> של <span class="en">CH4</span> קובע כמה פתוח ה־<span class="en">Optomix</span> בכל קפיצה. בערך נמוך הכדור נשמע רחוק ועמום.</li>
-<li><span class="en">Rise</span> של <span class="en">CH4</span> מעל אפס והכפתור <span class="en">Response</span> משנים את אופי הקפיצה: פחות "טוק", יותר "ווש".</li>
-<li>שנו את <span class="en">Shape</span>, <span class="en">Angle</span> ו־<span class="en">Fold</span> במעגל ה־<span class="en">Final</span> של ה־<span class="en">DPO</span> ושמעו איך צבע ה"טוק" משתנה. ה־<span class="en">LPG</span> מכהה כל קפיצה, אז ההבדל נשמע בעיקר בקפיצות הראשונות.</li>
-<li>הגבירו את <span class="en">Damp</span> ב־<span class="en">Optomix</span> ושמעו איך הצליל נהיה כהה ושקט יותר.</li>
 </ul>
+</details>
 </div>
 <div class="mod"><span class="screw a"></span><span class="screw b"></span>
-<h2>החיווט (כמו בציור במדריך)</h2>
+<details><summary><h2>החיווט (כמו בציור במדריך)</h2></summary>
 <table>
 <tr><th></th><th>מ־</th><th>אל</th></tr>
 <tr><td><i class="dot" style="background:#1fae4a"></i></td><td>שער או טריגר</td><td class="en">CH1 Trig in</td></tr>
@@ -218,6 +222,7 @@ th{font-weight:500;color:var(--mute)}
 <p class="note">הטקסט במדריך לא מזכיר את הכבל הירוק מ־<span class="en">CH1</span> ל־<span class="en">Fall CV</span>, אבל הציור כולל אותו. בלי הכבל הזה כל הקפיצות שוות באורכן. בדף אפשר לשמוע את זה כשמסובבים את ה־<span class="en">Attenuverter</span> של <span class="en">CH1</span> ל־<span class="en">0%</span>.</p>
 <p class="note">הצליל והזמנים בדף הם מודל מפושט. הם לא מכוילים למודול האמיתי, אז על המערכת עצמה כדאי לכוון לפי האוזן.</p>
 <p class="note">מקור: המדריך של <span class="en">Maths</span> (2013), עמוד 09, <span class="en">Bouncing Ball, 2013 edition</span>. תיאור הכניסות <span class="en">Fall CV</span> ו־<span class="en">Cycle</span>: <a href="https://www.manualsdir.com/manuals/698361/make-noise-maths.html?page=6" target="_blank" rel="noopener">כאן</a>.</p>
+</details>
 </div>
 </div>
 </div>
