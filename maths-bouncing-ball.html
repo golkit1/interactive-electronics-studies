@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Bouncing Ball · Maths</title>
+<title>Bouncing Balls · Maths</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -97,7 +97,7 @@ th{font-weight:500;color:var(--mute)}
 <div class="band">
 <div class="top">
 <div>
-<h1 dir="ltr" style="text-align:right">Bouncing Ball</h1>
+<h1 dir="ltr" style="text-align:right">Bouncing Balls</h1>
 
 </div>
 <div class="btns">
@@ -231,7 +231,7 @@ th{font-weight:500;color:var(--mute)}
 {
 const $=id=>document.getElementById(id);
 // ---------- parameters ----------
-const P={r1:0,p1:.8,att:1,r4:0,p4:.4,resp4:0,pitch:.5,wave:'final',sp:2,ap:0,fp:.3,att4:1,ctrl:1,damp:.2};
+const P={r1:0,p1:.95,att:1,r4:0,p4:.4,resp4:.48,pitch:.5,wave:'final',sp:2,ap:0,fp:.3,att4:1,ctrl:1,damp:.2};
 const T=p=>.001*Math.pow(10,4.3*Math.max(0,p));      // knob position (0..1) -> seconds, 1ms .. ~20s
 const CVK=.25;                                       // 10V on Fall CV in moves the Fall knob by this much
 const hz=v=>55*Math.pow(16,v);                       // DPO pitch knob -> Hz (55..880)
@@ -285,12 +285,12 @@ $('snd').onclick=()=>{sound=!sound;$('snd').setAttribute('aria-pressed',sound);$
 // ---------- knobs ----------
 const KN=[
  ['kCH1','r1','Rise',0,.6,0,v=>''],
- ['kCH1','p1','Fall',.3,.95,.8,v=>''],
+ ['kCH1','p1','Fall',.3,.95,.95,v=>''],
  ['kCH1','att','Attenuverter',-1,1,1,v=>(v>0?'+':'')+Math.round(v*100)+'%',true],
  ['kCH4','r4','Rise',0,.6,0,v=>''],
  ['kCH4','p4','Fall',0,.75,.4,v=>''],
  ['kCH4','att4','Attenuverter',-1,1,1,v=>(v>0?'+':'')+Math.round(v*100)+'%',true],
- ['kCH4','resp4','Response',-1,1,0,v=>Math.abs(v)<.02?'Linear':v<0?'Log '+Math.round(-v*100)+'%':'Exp '+Math.round(v*100)+'%',true],
+ ['kCH4','resp4','Response',-1,1,.48,v=>Math.abs(v)<.02?'Linear':v<0?'Log '+Math.round(-v*100)+'%':'Exp '+Math.round(v*100)+'%',true],
  ['kDPO','pitch','Pitch',0,1,.5,v=>Math.round(hz(v))+' Hz'],
  ['kFIN','sp','Shape',0,2,2,v=>v<.15?'Sine':v<.85?'→ Spike':v<1.15?'Spike':v<1.85?'→ Triangle':'Triangle'],
  ['kFIN','ap','Angle',-.9,.9,0,v=>(v>0?'+':'')+Math.round(v/.9*100)+'%',true],
