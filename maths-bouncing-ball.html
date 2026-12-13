@@ -312,7 +312,6 @@ for(const[box,k,name,min,max,def,fmt,bip]of KN){
   w.innerHTML=(INFO[box+k]?`<button class="nm info" aria-expanded="false">${name} <span class="qi">?</span></button><div class="kinfo" hidden>${INFO[box+k]}</div>`:`<div class="nm">${name}</div>`)+`<div class="knob" tabindex="0" role="slider" aria-label="${box.slice(1)} ${name}" aria-valuemin="${min}" aria-valuemax="${max}"><svg viewBox="0 0 58 58"><path class="trk" d="${ARC(-150,150)}"/><path class="arc"/><circle class="face" cx="29" cy="29" r="16"/><line class="ptr" x1="29" y1="29" x2="29" y2="15"/></svg></div><div class="val"></div>`;
   $(box).appendChild(w);
   const ib=w.querySelector('.nm.info');if(ib){const box2=w.querySelector('.kinfo');ib.onclick=e=>{e.stopPropagation();const o=box2.hidden;closeInfo();box2.hidden=!o;ib.setAttribute('aria-expanded',o)}}
-  if(VAR.has(box+k)){w.classList.add('var');w.insertAdjacentHTML('beforeend','<div class="vtag">variation</div>')}
   const el=w.querySelector('.knob'),arc=w.querySelector('.arc'),ptr=w.querySelector('.ptr'),val=w.querySelector('.val');
   const set=v=>{v=clamp(v,min,max);P[k]=v;const a=-150+300*(v-min)/(max-min),z=bip?0:-150;
     ptr.setAttribute('transform',`rotate(${a} 29 29)`);arc.setAttribute('d',Math.abs(a-z)<.5?'':ARC(Math.min(a,z),Math.max(a,z)));
