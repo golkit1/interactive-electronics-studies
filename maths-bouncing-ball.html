@@ -303,8 +303,8 @@ const KN=[
  ['kFIN','fp','Fold',0,1,.3,v=>Math.round(v*100)+'%'],
  ['kOPT','ctrl','Control',0,1,1,v=>Math.round(v*100)+'%']];
 const ARC=(a0,a1)=>{const p=a=>[29+22*Math.sin(a*Math.PI/180),29-22*Math.cos(a*Math.PI/180)];const[x0,y0]=p(a0),[x1,y1]=p(a1);return`M${x0} ${y0}A22 22 0 ${Math.abs(a1-a0)>180?1:0} ${a1>a0?1:0} ${x1} ${y1}`};
-const INFO={kCH1p1:'<b>Fall של CH1</b> קובע כמה זמן הכדור קופץ. ה־<span class="en">EOR</span> נשאר גבוה כל זמן הירידה של <span class="en">CH1</span>, ולכן <span class="en">CH4</span> ממשיך לקפוץ עד שהירידה נגמרת.<br>הוא קובע גם כמה מהר יורד המתח שמגיע ל־<span class="en">Fall CV</span> של <span class="en">CH4</span>, וזה קובע כמה מהר הקפיצות מואצות.',
- kCH4p4:'<b>Fall של CH4</b> קובע את האורך הבסיסי של כל קפיצה.<br>המתח מ־<span class="en">CH1</span> שמגיע ל־<span class="en">Fall CV</span> מאריך אותו: בהתחלה המתח גבוה והקפיצות ארוכות. ככל ש־<span class="en">CH1</span> יורד הקפיצות מתקצרות, עד שנשאר רק הערך של הכפתור. זו הקפיצה הקצרה ביותר, בסוף.'};
+const INFO={kCH1p1:'ערוץ 1 הוא מתח שיורד לאט מלמעלה עד אפס, ה\'אנרגיה\' של הכדור. ה־<span class="en">Fall</span> קובע כמה זמן לוקחת הירידה הזאת. כל עוד היא נמשכת, ערוץ 4 קופץ, והקפיצות מתקצרות ככל שהמתח יורד. ירידה ארוכה נותנת הרבה קפיצות שמאיצות בהדרגה. ירידה קצרה נותנת מעט קפיצות שמאיצות מהר.',
+ kCH4p4:'קובע את האורך הבסיסי של כל קפיצה בודדת. המתח מערוץ 1 מאריך או מקצר את האורך הזה תוך כדי הסדרה. <span class="en">Fall</span> ארוך נותן קפיצות רחבות ואיטיות, ו־<span class="en">Fall</span> קצר נותן קפיצות צפופות ומהירות.'};
 const knobs={},VAR=new Set(['kCH4r4','kCH4p4','kCH4att4']),KM={};
 for(const[box,k,name,min,max,def,fmt,bip]of KN){
   const w=document.createElement('div');w.className='kn';
