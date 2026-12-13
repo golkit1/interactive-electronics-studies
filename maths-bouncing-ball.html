@@ -331,7 +331,7 @@ function makePreview(){const m=makeModel(),W=winLen(),sr=4000,dt=1/sr,out=[];m.t
   let vac=0;const cA=1-Math.exp(-4*dt/.006),cR=1-Math.exp(-4*dt/.09);for(const p of out){const c=clamp(p.v4*P.att4,0,1)*P.ctrl;vac+=(c-vac)*(c>vac?cA:cR);p.vac=vac}
   return{W,pts:out}}
 let dirty=true,faceDirty=true;function onChange(){dirty=true;faceDirty=true}
-const LANES=[['Maths CH1 · אנרגיה','v1','#e2553a','fill'],['CH1 EOR → Cycle','eor','#9b90ff','gate'],['Maths CH4 · הכדור','v4','#e0a43c','fill'],['Optomix · פתיחת השער','vac','#2fc79c','fill']];
+const LANES=[['Maths CH1 · אנרגיה','v1','#e2553a','fill'],['CH1 EOR → Cycle','eor','#9b90ff','gate'],['Maths CH4 · הכדור','v4','#e0a43c','fill']];
 function draw(pts,W,ghost,now){const w=cv.clientWidth,H=cv.clientHeight;if(!w)return;cx.clearRect(0,0,w,H);
   const lh=H/LANES.length;
   // time grid
