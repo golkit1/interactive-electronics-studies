@@ -32,7 +32,7 @@ button:focus-visible,.knob:focus-visible{outline:3px solid var(--trem);outline-o
 #patch{width:100%;height:auto;display:block}
 #patch .lk{cursor:pointer}
 .side{display:flex;flex-direction:column;gap:12px}
-.room{position:relative;height:300px;background:var(--bg);border-radius:8px}
+.room{position:relative;height:240px;background:var(--bg);border-radius:8px}
 .room canvas,.scope canvas{position:absolute;inset:0;width:100%;height:100%}
 .seg{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .seg button{min-height:36px;padding:0 10px;font-size:14px}
@@ -159,15 +159,13 @@ th{font-weight:500;color:var(--mute)}
 <text id="vAT" x="340" y="58" font-size="12" font-weight="500" fill="#c2402a">0.0V</text>
 <text id="vST" x="330" y="420" font-size="12" font-weight="500" fill="#5a4ec4">10.0V</text>
 <g font-size="13" font-weight="500" text-anchor="middle"><text id="spA" x="650" y="155" fill="#169a78">A</text><text id="spB" x="650" y="325" fill="#BA7517">B</text></g>
-<g font-size="11" fill="var(--mute)" text-anchor="middle"><text id="spAn" x="650" y="190">FL</text><text id="spBn" x="650" y="360">FR</text></g>
+<g font-size="11" fill="var(--mute)" text-anchor="middle"><text x="650" y="190">L</text><text x="650" y="360">R</text></g>
 </svg>
 </div>
 <div class="side">
 <div class="mod"><span class="screw a"></span><span class="screw b"></span>
-<h2>הכיתה מלמעלה: ארבעה רמקולים, שניים פעילים</h2>
+<h2>מלמעלה: שני רמקולים, שמאל וימין</h2>
 <div class="room"><canvas id="room"></canvas></div>
-<div class="seg" role="group" aria-label="לאילו רמקולים מחוברות היציאות" id="pair">
-<button data-p="lr" aria-pressed="true">שמאל ↔ ימין</button><button data-p="fb" aria-pressed="false">קדימה ↔ אחורה</button><button data-p="dg" aria-pressed="false">באלכסון</button></div>
 </div>
 <div class="mod"><span class="screw a"></span><span class="screw b"></span>
 <h2>צג: מתחי השליטה ומה כל ערוץ פותח</h2>
@@ -210,7 +208,6 @@ th{font-weight:500;color:var(--mute)}
 <li>סובבו את ה־<span class="en">Attenuverter</span> של <span class="en">CH1</span> לצד החיובי: אין יותר היפוך, ה־<span class="en">SUM</span> נשאר גבוה ורמקול B פתוח כל הזמן. רק A פועם.</li>
 <li>סובבו את ה־<span class="en">Rise</span> וה־<span class="en">Fall</span> לערכים קצרים מאוד: התנועה מהירה מכדי לשמוע מיקום, והיא נשמעת כמו טרמולו ואחר כך כמו צליל חדש.</li>
 <li>כבו את ה־<span class="en">Cycle</span> ולחצו <span class="en">Trig</span>: הצליל עושה נסיעה אחת מ־B ל־A וחזרה, ונעצר.</li>
-<li>בחרו זוג רמקולים אחר בכיתה. באוזניות שומעים רק שמאל וימין, אז "קדימה ↔ אחורה" יישמע כאן כולו בצד שמאל.</li>
 </ul>
 </details>
 </div>
@@ -222,8 +219,8 @@ th{font-weight:500;color:var(--mute)}
 <tr><td></td><td></td><td class="en">→ Optomix ch 2 in</td></tr>
 <tr><td><i class="dot" style="background:#e2553a"></i></td><td class="en">Maths ch 1 out</td><td class="en">Optomix ch 1 ctrl in</td></tr>
 <tr><td><i class="dot" style="background:#6c5fd6"></i></td><td class="en">Maths Sum out</td><td class="en">Optomix ch 2 ctrl in</td></tr>
-<tr><td><i class="dot" style="background:#169a78"></i></td><td class="en">Optomix ch 1 out</td><td>רמקול A</td></tr>
-<tr><td><i class="dot" style="background:#BA7517"></i></td><td class="en">Optomix ch 2 out</td><td>רמקול B</td></tr>
+<tr><td><i class="dot" style="background:#169a78"></i></td><td class="en">Optomix ch 1 out</td><td>רמקול A (שמאל)</td></tr>
+<tr><td><i class="dot" style="background:#BA7517"></i></td><td class="en">Optomix ch 2 out</td><td>רמקול B (ימין)</td></tr>
 </table>
 <h3>הגדרות</h3>
 <table>
@@ -244,7 +241,7 @@ th{font-weight:500;color:var(--mute)}
 const $=id=>document.getElementById(id);
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
 // ---------- parameters ----------
-const P={rise:.65,fall:.65,resp:0,att1:-1,att2:1,pitch:.45,cycle:true,pair:'lr'};
+const P={rise:.65,fall:.65,resp:0,att1:-1,att2:1,pitch:.45,cycle:true};
 const T=p=>.001*Math.pow(10,4.3*Math.max(0,p));      // knob 0..1 -> seconds, 1 ms .. 20 s
 const hz=v=>55*Math.pow(16,v);
 function secs(t){return t<1?Math.round(t*1000)+' ms':t.toFixed(2)+' s'}
@@ -263,9 +260,8 @@ function volts(){const ch1=10*shape(M.ph,P.resp);                  // CH1 unity 
 function vac(dt,ca,cb){const kA=1-Math.exp(-dt/.006),kR=1-Math.exp(-dt/.09);   // vactrol: fast on, slow off
   V.a+=(ca-V.a)*(ca>V.a?kA:kR);V.b+=(cb-V.b)*(cb>V.b?kA:kR)}
 
-// speakers in the room (x,y in 0..1) and the pan they get in headphones
-const SPK={FL:{x:.13,y:.17,pan:-1,n:'שמאל קדמי'},FR:{x:.87,y:.17,pan:1,n:'ימין קדמי'},RL:{x:.13,y:.83,pan:-1,n:'שמאל אחורי'},RR:{x:.87,y:.83,pan:1,n:'ימין אחורי'}};
-const PAIRS={lr:['FL','FR'],fb:['FL','RL'],dg:['FL','RR']};
+// two speakers: A = left, B = right (x,y in 0..1 of the room view)
+const SPK={A:{x:.15,y:.22},B:{x:.85,y:.22}};
 
 // ---------- audio ----------
 let ctx=null,node=null,master=null,on=false,hist=[],simT=0;
@@ -273,7 +269,7 @@ function osc(ph){const t=2*Math.PI*ph,s=Math.sin(t),spk=Math.sign(s)*Math.pow(Ma
   let x=.5*spk+.5*tri,v=x*2.2,i=0;while((v>1||v<-1)&&i<12){if(v>1)v=2-v;if(v<-1)v=-2-v;i++}return v}   // Final-like: shape + a little fold
 function push(t,v){hist.push({t,ch1:v.ch1,sum:v.sum,a:V.a,b:V.b});if(hist.length>30000)hist.splice(0,hist.length-30000)}
 function process(e){const L=e.outputBuffer.getChannelData(0),R=e.outputBuffer.getChannelData(1),sr=ctx.sampleRate,dt=1/sr;
-  const f=hz(P.pitch),[ka,kb]=PAIRS[P.pair],pa=SPK[ka].pan,pb=SPK[kb].pan;
+  const f=hz(P.pitch);
   for(let n=0;n<L.length;n++){M.step(dt);const v=volts();vac(dt,clamp(v.ch1/10,0,1),clamp(v.sum/10,0,1));
     V.osc=(V.osc+f*dt)%1;const y=osc(V.osc);
     // each Optomix channel is a low-pass gate: quieter and darker as it closes
@@ -281,7 +277,7 @@ function process(e){const L=e.outputBuffer.getChannelData(0),R=e.outputBuffer.ge
     V.l1+=(1-Math.exp(-2*Math.PI*fa*dt))*(y-V.l1);V.m1+=(1-Math.exp(-2*Math.PI*fa*dt))*(V.l1-V.m1);
     V.l2+=(1-Math.exp(-2*Math.PI*fb*dt))*(y-V.l2);V.m2+=(1-Math.exp(-2*Math.PI*fb*dt))*(V.l2-V.m2);
     const A=V.m1*V.a*.32,B=V.m2*V.b*.32;
-    L[n]=(pa<0?A:0)+(pb<0?B:0);R[n]=(pa>0?A:0)+(pb>0?B:0);
+    L[n]=A;R[n]=B;
     simT+=dt;if((n&31)===0)push(simT,v)}}
 function init(){if(ctx)return true;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;
   ctx=new AC();node=ctx.createScriptProcessor(1024,0,2);node.onaudioprocess=process;
@@ -326,8 +322,6 @@ for(const[box,k,name,min,max,def,fmt,bp]of KN){
     if(s){e.preventDefault();set(P[k]+s*span)}else if(e.key==='Home'){e.preventDefault();set(min)}else if(e.key==='End'){e.preventDefault();set(max)}});}
 $('cycle').onclick=()=>{P.cycle=!P.cycle;$('cycle').setAttribute('aria-pressed',P.cycle);$('cycle').textContent=P.cycle?'Cycle ON':'Cycle OFF';faceDirty=true};
 $('trig').onclick=()=>{if(M.st===0||M.st===2)M.st=1};
-for(const b of document.querySelectorAll('#pair button'))b.onclick=()=>{P.pair=b.dataset.p;for(const x of document.querySelectorAll('#pair button'))x.setAttribute('aria-pressed',x===b);
-  const[a,c]=PAIRS[P.pair];$('spAn').textContent=a;$('spBn').textContent=c};
 
 // ---------- Maths and Optomix faceplates ----------
 const FK=[['rise','fk_r'],['fall','fk_f'],['resp','fk_s'],['att1','fk_1'],['att2','fk_2']];
@@ -353,20 +347,19 @@ function css(n){probe.style.color=`var(${n})`;return getComputedStyle(probe).col
 function drawRoom(a,b){const W=rc.clientWidth,H=rc.clientHeight;if(!W)return;rx.clearRect(0,0,W,H);
   const s=Math.min(W,H)-16,ox=(W-s)/2,oy=(H-s)/2,X=x=>ox+x*s,Y=y=>oy+y*s,ink=css('--ink'),mute=css('--mute'),line=css('--line');
   rx.strokeStyle=line;rx.lineWidth=2;rx.strokeRect(ox+4,oy+4,s-8,s-8);
-  rx.fillStyle=mute;rx.font='12px Rubik,sans-serif';rx.textAlign='center';rx.fillText('לוח / קדמת הכיתה',W/2,oy+18);
-  const[ka,kb]=PAIRS[P.pair];
+  rx.fillStyle=mute;rx.font='12px Rubik,sans-serif';rx.textAlign='center';rx.fillText('קדמת החדר',W/2,oy+18);
   // sound position: between A and B, weighted by how open each channel is
-  const A=SPK[ka],B=SPK[kb],tot=a+b,w=tot>.001?b/tot:.5,px=A.x+(B.x-A.x)*w,py=A.y+(B.y-A.y)*w;
+  const A=SPK.A,B=SPK.B,tot=a+b,w=tot>.001?b/tot:.5,px=A.x+(B.x-A.x)*w,py=A.y+(B.y-A.y)*w;
   rx.setLineDash([4,5]);rx.strokeStyle=mute;rx.lineWidth=1;rx.beginPath();rx.moveTo(X(A.x),Y(A.y));rx.lineTo(X(B.x),Y(B.y));rx.stroke();rx.setLineDash([]);
   trail.push([px,py,clamp(tot,0,1)]);if(trail.length>40)trail.shift();
   trail.forEach(([x,y,l],i)=>{rx.globalAlpha=i/trail.length*.25*l;rx.fillStyle=ink;rx.beginPath();rx.arc(X(x),Y(y),6,0,7);rx.fill()});rx.globalAlpha=1;
-  for(const k in SPK){const p=SPK[k],act=k===ka?a:k===kb?b:-1,col=k===ka?CA:k===kb?CB:mute,cx=X(p.x),cy=Y(p.y);
+  for(const k in SPK){const p=SPK[k],act=k==='A'?a:b,col=k==='A'?CA:CB,cx=X(p.x),cy=Y(p.y);
     if(act>0){rx.fillStyle=col;rx.globalAlpha=.18*act;rx.beginPath();rx.arc(cx,cy,14+34*act,0,7);rx.fill();rx.globalAlpha=1}
     rx.save();rx.translate(cx,cy);rx.rotate(Math.atan2(.5-p.y,.5-p.x)-Math.PI/2);
     rx.fillStyle=act<0?css('--panel'):col;rx.strokeStyle=act<0?mute:col;rx.lineWidth=1.5;rx.globalAlpha=act<0?1:.35+.65*act;
     rx.beginPath();rx.roundRect(-13,-11,26,22,4);rx.fill();rx.stroke();rx.globalAlpha=1;
     rx.fillStyle=act<0?mute:'#fff';rx.font='500 12px Rubik,sans-serif';rx.textAlign='center';rx.textBaseline='middle';
-    rx.rotate(-(Math.atan2(.5-p.y,.5-p.x)-Math.PI/2));rx.fillText(k===ka?'A':k===kb?'B':k,0,1);rx.restore();
+    rx.rotate(-(Math.atan2(.5-p.y,.5-p.x)-Math.PI/2));rx.fillText(k,0,1);rx.restore();
     if(act>=0){rx.fillStyle=col;rx.font='12px Rubik,sans-serif';rx.textBaseline='alphabetic';rx.textAlign=p.x<.5?'left':'right';rx.fillText(Math.round(act*100)+'%',cx+(p.x<.5?20:-20),cy+(p.y<.5?26:-18))}}
   rx.textBaseline='alphabetic';
   // listener
