@@ -128,7 +128,7 @@ th{font-weight:500;color:var(--mute)}
 <text x="102" y="145">RISE</text><text x="102" y="208">FALL</text><text x="102" y="276" font-size="7">RESPONSE</text>
 </g>
 <g font-size="9" font-weight="700" fill="#333" text-anchor="middle"><text x="110" y="303">1</text><text x="208" y="303">4</text></g>
-<text x="174" y="153" font-size="7.5" fill="#555">+10V</text>
+<text x="174" y="153" font-size="7.5" fill="#555">+8V</text>
 </g>
 <!-- Optomix -->
 <g class="lk" data-part="opto"><title>תמונה מהמודול</title>
@@ -348,7 +348,7 @@ const KN=[
  ['kCH1','fall','Fall',0,1,.65,v=>pct(v)+' · '+secs(T(v))],
  ['kCH1','resp','Response',-1,1,0,v=>Math.abs(v)<.02?'Linear':v<0?'Log '+Math.round(-v*100)+'%':'Exp '+Math.round(v*100)+'%',true],
  ['kATT','att1','1 · CH1',-1,1,-1,bip,true],
- ['kATT','att2','2 · +10V',-1,1,.8,bip,true],
+ ['kATT','att2','2 · +8V',-1,1,.8,bip,true],
  ['kATT','att4','4 · CH4',-1,1,0,bip,true,'s2'],
  ['kCH4','r4','Rise',0,1,.25,v=>pct(v)+' · '+secs(T(v))],
  ['kCH4','f4','Fall',0,1,.5,v=>pct(v)+' · '+secs(T(v))],
