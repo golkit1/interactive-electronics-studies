@@ -183,6 +183,18 @@ dd{margin:2px 0 0}
           </table>
         </div>
       </div>
+          <div class="controls" style="margin-top:14px">
+        <div class="slider">
+          <div class="top"><label for="a2-pot">פוטנציומטר: מהירות השעון</label></div>
+          <input type="range" id="a2-pot" min="0" max="1000" value="200">
+          <div class="top hint" style="font-weight:400"><span>איטי</span><span>מהיר</span></div>
+        </div>
+        <div class="btns">
+          <button id="a2-pause" aria-pressed="false">עצור</button>
+          <button id="a2-step">צעד אחד</button>
+          <button id="a2-reset">איפוס <span class="en">(Reset)</span></button>
+        </div>
+      </div>
     </section>
 
     <section class="module">
@@ -1428,7 +1440,15 @@ function wire(pfx,s){
   $(pfx+'-step').addEventListener('click',()=>{if(!s.paused)pb.click();s.phase=Math.floor(s.phase-DUTY)+1+DUTY+0.02;});
   $(pfx+'-reset').addEventListener('click',()=>{s.phase=0.02;});
 }
-wire('a',simA);wire('b',simB);wire('c',simC);wire('d',simD);wire('e',simE);wire('f',simF);wire('g',simG);wire('h',simH);
+wire('a',simA);
+// second set of controls for tab A (inside the frequency divider section), kept in sync with the top set
+$('a2-pot').addEventListener('input',e=>{$('a-pot').value=e.target.value;simA.setPot(+e.target.value);});
+$('a-pot').addEventListener('input',e=>{$('a2-pot').value=e.target.value;});
+$('a2-pause').addEventListener('click',()=>$('a-pause').click());
+$('a-pause').addEventListener('click',()=>{const b=$('a2-pause');b.setAttribute('aria-pressed',simA.paused);b.textContent=simA.paused?'המשך':'עצור';});
+$('a2-step').addEventListener('click',()=>$('a-step').click());
+$('a2-reset').addEventListener('click',()=>$('a-reset').click());
+wire('b',simB);wire('c',simC);wire('d',simD);wire('e',simE);wire('f',simF);wire('g',simG);wire('h',simH);
 
 // ---------- tabs ----------
 let active='a';
