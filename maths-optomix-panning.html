@@ -386,8 +386,6 @@ function drawRoom(a,b){const W=rc.clientWidth,H=rc.clientHeight;if(!W)return;rx.
     rx.rotate(-(Math.atan2(.5-p.y,.5-p.x)-Math.PI/2));rx.fillText(k,0,1);rx.restore();
     if(act>=0){rx.fillStyle=col;rx.font='12px Rubik,sans-serif';rx.textBaseline='alphabetic';rx.textAlign=p.x<.5?'left':'right';rx.fillText(Math.round(act*100)+'%',cx+(p.x<.5?20:-20),cy+(p.y<.5?26:-18))}}
   rx.textBaseline='alphabetic';
-  // listener
-  rx.fillStyle=mute;rx.beginPath();rx.arc(X(.5),Y(.5),8,0,7);rx.fill();rx.font='12px Rubik,sans-serif';rx.textAlign='center';rx.fillText('אתם',X(.5),Y(.5)+24);
   // the sound
   rx.fillStyle=ink;rx.globalAlpha=.25+.75*clamp(tot,0,1);rx.beginPath();rx.arc(X(px),Y(py),9,0,7);rx.fill();rx.globalAlpha=1;
   rx.strokeStyle=ink;rx.lineWidth=1;for(let i=1;i<=2;i++){rx.globalAlpha=.25*clamp(tot,0,1)/i;rx.beginPath();rx.arc(X(px),Y(py),9+8*i,0,7);rx.stroke()}rx.globalAlpha=1}
