@@ -61,6 +61,8 @@ button.nm.info{font:inherit;font-size:13px;font-weight:500;min-height:0;padding:
 .qi{display:inline-block;width:14px;height:14px;line-height:14px;border-radius:50%;background:var(--ink);color:var(--panel);font-size:10px;font-weight:700;text-align:center}
 .kinfo{position:absolute;top:24px;left:50%;transform:translateX(-50%);width:250px;z-index:5;direction:rtl;text-align:right;background:var(--panel);border:1px solid var(--ink);border-radius:8px;padding:8px 10px;font-size:13px;line-height:1.5;box-shadow:0 6px 18px rgba(0,0,0,.18)}
 .kinfo[hidden]{display:none}
+.man{margin-top:8px;padding:8px 10px;background:var(--bg);border-radius:8px;border:1px solid var(--env);display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center}
+.man[hidden]{display:none}.man label{grid-column:1/-1;font-size:13px}.man input{width:100%;accent-color:var(--env)}.man b{font-variant-numeric:tabular-nums;min-width:3.5em}
 .hint{font-size:13px;color:var(--mute);margin:0 0 12px}
 .txt{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:12px;align-items:start}
 .txt h2{color:var(--ink);font-size:18px;font-weight:700;margin:2px 0 8px}
@@ -184,7 +186,9 @@ th{font-weight:500;color:var(--mute)}
 
 <div class="rack" id="rack">
 <div class="mod"><span class="screw a"></span><span class="screw b"></span><h2>Maths CH1 <small>· LFO</small></h2><div class="knobs" id="kCH1"></div>
-<div class="cyc"><button id="cycle" aria-pressed="true">Cycle ON</button><button id="trig">Trig ▸</button></div></div>
+<div class="cyc"><button id="cycle" aria-pressed="true">Cycle ON</button><button id="trig">Trig ▸</button></div>
+<div class="man" id="man" hidden><label for="manR">בהשהיה: הזיזו את המתח של <span class="en">CH1</span> ביד</label>
+<input type="range" id="manR" min="0" max="10" step="0.1" value="0" dir="ltr"><b id="manV" class="en">0.0V</b></div></div>
 <div class="mod"><span class="screw a"></span><span class="screw b"></span><h2>Maths Attenuverters <small>· → SUM</small></h2><div class="knobs" id="kATT"></div></div>
 <div class="mod"><span class="screw a"></span><span class="screw b"></span><h2>DPO <small>· Final</small></h2><div class="knobs" id="kDPO"></div></div>
 </div>
@@ -216,7 +220,7 @@ th{font-weight:500;color:var(--mute)}
 <li>הורידו את ה־<span class="en">Attenuverter</span> של <span class="en">CH2</span> ל־<span class="en">50%</span>: עכשיו <span class="en">SUM = 5V − CH1</span>. כש־<span class="en">CH1</span> מעל <span class="en">5V</span>, ה־<span class="en">SUM</span> שלילי ורמקול B שותק לגמרי, אז הצליל "נתקע" ב־A לזמן מה.</li>
 <li>סובבו את ה־<span class="en">Attenuverter</span> של <span class="en">CH1</span> לצד החיובי: אין יותר היפוך, ה־<span class="en">SUM</span> נשאר גבוה ורמקול B פתוח כל הזמן. רק A פועם.</li>
 <li>סובבו את ה־<span class="en">Rise</span> וה־<span class="en">Fall</span> לערכים קצרים מאוד: התנועה מהירה מכדי לשמוע מיקום, והיא נשמעת כמו טרמולו ואחר כך כמו צליל חדש.</li>
-<li>לחצו „השהיה” (או מקש רווח) כדי לעצור את התנועה ולהסתכל על המתחים ברגע מסוים.</li>
+<li>לחצו „השהיה” (או מקש רווח), ואז הזיזו ביד את המתח של <span class="en">CH1</span> בפס שמופיע מתחת לכפתורי <span class="en">CH1</span>. ה־<span class="en">SUM</span>, הרמקולים, הנקודה בחדר והשורה בטבלה זזים יחד איתו.</li>
 <li>כבו את ה־<span class="en">Cycle</span> ולחצו <span class="en">Trig</span>: הצליל עושה נסיעה אחת מ־B ל־A וחזרה, ונעצר.</li>
 </ul>
 </details>
@@ -321,7 +325,8 @@ for(const[box,k,name,min,max,def,fmt,bp]of KN){
   const el=w.querySelector('.knob'),arc=w.querySelector('.arc'),ptr=w.querySelector('.ptr'),val=w.querySelector('.val');
   const set=v=>{v=clamp(v,min,max);P[k]=v;const a=-150+300*(v-min)/(max-min),z=bp?0:-150;
     ptr.setAttribute('transform',`rotate(${a} 29 29)`);arc.setAttribute('d',Math.abs(a-z)<.5?'':ARC(Math.min(a,z),Math.max(a,z)));
-    val.textContent=fmt(v);el.setAttribute('aria-valuenow',v.toFixed(3));el.setAttribute('aria-valuetext',fmt(v));faceDirty=true};
+    val.textContent=fmt(v);el.setAttribute('aria-valuenow',v.toFixed(3));el.setAttribute('aria-valuetext',fmt(v));faceDirty=true;
+    if(P.paused&&typeof setManual==='function')setManual(+$('manR').value)};
   knobs[k]=set;KM[k]=[min,max];
   let y0=null,v0=0;const span=max-min;
   el.addEventListener('pointerdown',e=>{y0=e.clientY;v0=P[k];el.setPointerCapture(e.pointerId);e.preventDefault()});
@@ -332,9 +337,14 @@ for(const[box,k,name,min,max,def,fmt,bp]of KN){
   el.addEventListener('keydown',e=>{const s={ArrowUp:.01,ArrowRight:.01,ArrowDown:-.01,ArrowLeft:-.01,PageUp:.1,PageDown:-.1}[e.key];
     if(s){e.preventDefault();set(P[k]+s*span)}else if(e.key==='Home'){e.preventDefault();set(min)}else if(e.key==='End'){e.preventDefault();set(max)}});}
 $('cycle').onclick=()=>{P.cycle=!P.cycle;$('cycle').setAttribute('aria-pressed',P.cycle);$('cycle').textContent=P.cycle?'Cycle ON':'Cycle OFF';faceDirty=true};
-function togglePause(){P.paused=!P.paused;$('pause').setAttribute('aria-pressed',P.paused);$('pause').textContent=P.paused?'▸ המשך':'⏸ השהיה';trail=[]}
+function togglePause(){P.paused=!P.paused;$('pause').setAttribute('aria-pressed',P.paused);$('pause').textContent=P.paused?'▸ המשך':'⏸ השהיה';trail=[];
+  $('man').hidden=!P.paused;if(P.paused){const v=volts().ch1;$('manR').value=v.toFixed(1);$('manV').textContent=v.toFixed(1)+'V'}}
+// manual CH1 while paused: put Maths CH1 at the chosen voltage and update everything at once (no vactrol lag)
+function unshape(y,r){if(Math.abs(r)<.02)return y;const n=1+3*Math.abs(r);return r>0?Math.pow(y,1/n):1-Math.pow(1-y,1/n)}
+function setManual(v){M.ph=unshape(clamp(v/10,0,1),P.resp);const o=volts();V.a=clamp(o.ch1/10,0,1);V.b=clamp(o.sum/10,0,1);push(simT,o);trail=[];$('manV').textContent=o.ch1.toFixed(1)+'V'}
+$('manR').addEventListener('input',e=>setManual(+e.target.value));
 $('pause').onclick=togglePause;
-addEventListener('keydown',e=>{if(e.code==='Space'&&!e.target.closest('button,.knob')){e.preventDefault();togglePause()}});
+addEventListener('keydown',e=>{if(e.code==='Space'&&!e.target.closest('button,.knob,input')){e.preventDefault();togglePause()}});
 $('trig').onclick=()=>{if(M.st===0||M.st===2)M.st=1};
 
 // ---------- Maths and Optomix faceplates ----------
