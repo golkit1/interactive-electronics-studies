@@ -195,7 +195,7 @@ th{font-weight:500;color:var(--mute)}
 <div class="mod"><span class="screw a"></span><span class="screw b"></span>
 <details><summary><h2>איך זה עובד</h2></summary>
 <ol>
-<li><b>האנרגיה.</b> הטריגר מפעיל את <span class="en">Maths CH1</span>. ה־<span class="en">Rise</span> סגור לגמרי וה־<span class="en">Fall</span> על <span class="en">3:00</span>, אז היציאה קופצת מיד ל־<span class="en">10V</span> ויורדת לאט עד <span class="en">0V</span>. זו כמות האנרגיה שנשארה לכדור.</li>
+<li><b>גובה הקפיצה.</b> הטריגר מפעיל את <span class="en">Maths CH1</span>. ה־<span class="en">Rise</span> סגור לגמרי וה־<span class="en">Fall</span> על <span class="en">3:00</span>, אז היציאה קופצת מיד ל־<span class="en">10V</span> ויורדת לאט עד <span class="en">0V</span>. זה הגובה שהכדור עוד יכול להגיע אליו (האנרגיה שלו), וכל קפיצה נמוכה מהקודמת.</li>
 <li><b>מי מפעיל את הקפיצות.</b> יציאת <span class="en">EOR</span> (End of Rise) של <span class="en">CH1</span> עולה ל־<span class="en">10V</span> בסוף העלייה ונשארת גבוהה לאורך כל הירידה. היא מחוברת ל־<span class="en">Cycle in</span> של <span class="en">CH4</span>, ולכן <span class="en">CH4</span> חוזר על עצמו כל עוד <span class="en">CH1</span> יורד. כל מחזור של <span class="en">CH4</span> הוא קפיצה אחת.</li>
 <li><b>למה הקפיצות מואצות.</b> ה־<span class="en">Variable out</span> של <span class="en">CH1</span> נכנס ל־<span class="en">Fall CV in</span> של <span class="en">CH4</span>. לפי המדריך של <span class="en">Maths</span>, מתח חיובי בכניסה הזו מאריך את זמן הירידה, ומתח שלילי מקצר אותו. בהתחלה <span class="en">CH1</span> גבוה, אז הירידה של <span class="en">CH4</span> ארוכה. ככל ש־<span class="en">CH1</span> יורד, הירידה של <span class="en">CH4</span> מתקצרת, והקפיצות נהיות מהירות יותר.</li>
 </ol>
@@ -341,7 +341,7 @@ function makePreview(){const m=makeModel(),W=winLen(),sr=4000,dt=1/sr,out=[];m.t
   let vac=0;const cA=1-Math.exp(-4*dt/.006),cR=1-Math.exp(-4*dt/.09);for(const p of out){const c=clamp(p.v4*P.att4,0,1)*P.ctrl;vac+=(c-vac)*(c>vac?cA:cR);p.vac=vac}
   return{W,pts:out}}
 let dirty=true,faceDirty=true;function onChange(){dirty=true;faceDirty=true}
-const LANES=[['Maths CH1 · אנרגיה','v1','#e2553a','fill'],['CH1 EOR → Cycle','eor','#9b90ff','gate'],['Maths CH4 · הכדור','v4','#e0a43c','fill']];
+const LANES=[['Maths CH1 · גובה הקפיצה','v1','#e2553a','fill'],['CH1 EOR → Cycle','eor','#9b90ff','gate'],['Maths CH4 · הכדור','v4','#e0a43c','fill']];
 function draw(pts,W,ghost,now){const w=cv.clientWidth,H=cv.clientHeight;if(!w)return;cx.clearRect(0,0,w,H);
   const lh=H/LANES.length;
   // time grid
