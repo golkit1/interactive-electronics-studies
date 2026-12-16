@@ -100,6 +100,7 @@ th{font-weight:500;color:var(--mute)}
 </div>
 <div class="btns">
 <button class="go" id="snd" aria-pressed="false">▸ הפעלת צליל</button>
+<button id="pause" aria-pressed="false" title="אפשר גם מקש רווח">⏸ השהיה</button>
 <button id="theme" aria-pressed="false">מצב כהה</button>
 </div>
 </div>
@@ -207,6 +208,7 @@ th{font-weight:500;color:var(--mute)}
 <li>הורידו את ה־<span class="en">Attenuverter</span> של <span class="en">CH2</span> ל־<span class="en">50%</span>: עכשיו <span class="en">SUM = 5V − CH1</span>. כש־<span class="en">CH1</span> מעל <span class="en">5V</span>, ה־<span class="en">SUM</span> שלילי ורמקול B שותק לגמרי, אז הצליל "נתקע" ב־A לזמן מה.</li>
 <li>סובבו את ה־<span class="en">Attenuverter</span> של <span class="en">CH1</span> לצד החיובי: אין יותר היפוך, ה־<span class="en">SUM</span> נשאר גבוה ורמקול B פתוח כל הזמן. רק A פועם.</li>
 <li>סובבו את ה־<span class="en">Rise</span> וה־<span class="en">Fall</span> לערכים קצרים מאוד: התנועה מהירה מכדי לשמוע מיקום, והיא נשמעת כמו טרמולו ואחר כך כמו צליל חדש.</li>
+<li>לחצו „השהיה” (או מקש רווח) כדי לעצור את התנועה ולהסתכל על המתחים ברגע מסוים.</li>
 <li>כבו את ה־<span class="en">Cycle</span> ולחצו <span class="en">Trig</span>: הצליל עושה נסיעה אחת מ־B ל־A וחזרה, ונעצר.</li>
 </ul>
 </details>
@@ -241,7 +243,7 @@ th{font-weight:500;color:var(--mute)}
 const $=id=>document.getElementById(id);
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
 // ---------- parameters ----------
-const P={rise:.65,fall:.65,resp:0,att1:-1,att2:1,pitch:.45,cycle:true};
+const P={rise:.65,fall:.65,resp:0,att1:-1,att2:1,pitch:.45,cycle:true,paused:false};
 const T=p=>.001*Math.pow(10,4.3*Math.max(0,p));      // knob 0..1 -> seconds, 1 ms .. 20 s
 const hz=v=>55*Math.pow(16,v);
 function secs(t){return t<1?Math.round(t*1000)+' ms':t.toFixed(2)+' s'}
@@ -269,6 +271,7 @@ function osc(ph){const t=2*Math.PI*ph,s=Math.sin(t),spk=Math.sign(s)*Math.pow(Ma
   let x=.5*spk+.5*tri,v=x*2.2,i=0;while((v>1||v<-1)&&i<12){if(v>1)v=2-v;if(v<-1)v=-2-v;i++}return v}   // Final-like: shape + a little fold
 function push(t,v){hist.push({t,ch1:v.ch1,sum:v.sum,a:V.a,b:V.b});if(hist.length>30000)hist.splice(0,hist.length-30000)}
 function process(e){const L=e.outputBuffer.getChannelData(0),R=e.outputBuffer.getChannelData(1),sr=ctx.sampleRate,dt=1/sr;
+  if(P.paused){L.fill(0);R.fill(0);return}          // pause: everything stops where it is
   const f=hz(P.pitch);
   for(let n=0;n<L.length;n++){M.step(dt);const v=volts();vac(dt,clamp(v.ch1/10,0,1),clamp(v.sum/10,0,1));
     V.osc=(V.osc+f*dt)%1;const y=osc(V.osc);
@@ -286,7 +289,7 @@ $('snd').onclick=()=>{if(!init())return;on=!on;ctx.resume().catch(()=>{});master
   $('snd').setAttribute('aria-pressed',on);$('snd').textContent=on?'■ עצירת צליל':'▸ הפעלת צליל'};
 // when the audio is not running, the page still animates from the same model
 let last=null;
-function simulate(now){if(last===null){last=now;return}let d=Math.min(.1,(now-last)/1000);last=now;
+function simulate(now){if(P.paused||last===null){last=now;return}let d=Math.min(.1,(now-last)/1000);last=now;
   const N=Math.ceil(d/.0005),dt=d/N;for(let i=0;i<N;i++){M.step(dt);const v=volts();vac(dt,clamp(v.ch1/10,0,1),clamp(v.sum/10,0,1));simT+=dt;if(i%4===0)push(simT,v)}}
 
 // ---------- knobs ----------
@@ -321,6 +324,9 @@ for(const[box,k,name,min,max,def,fmt,bp]of KN){
   el.addEventListener('keydown',e=>{const s={ArrowUp:.01,ArrowRight:.01,ArrowDown:-.01,ArrowLeft:-.01,PageUp:.1,PageDown:-.1}[e.key];
     if(s){e.preventDefault();set(P[k]+s*span)}else if(e.key==='Home'){e.preventDefault();set(min)}else if(e.key==='End'){e.preventDefault();set(max)}});}
 $('cycle').onclick=()=>{P.cycle=!P.cycle;$('cycle').setAttribute('aria-pressed',P.cycle);$('cycle').textContent=P.cycle?'Cycle ON':'Cycle OFF';faceDirty=true};
+function togglePause(){P.paused=!P.paused;$('pause').setAttribute('aria-pressed',P.paused);$('pause').textContent=P.paused?'▸ המשך':'⏸ השהיה';trail=[]}
+$('pause').onclick=togglePause;
+addEventListener('keydown',e=>{if(e.code==='Space'&&!e.target.closest('button,.knob')){e.preventDefault();togglePause()}});
 $('trig').onclick=()=>{if(M.st===0||M.st===2)M.st=1};
 
 // ---------- Maths and Optomix faceplates ----------
