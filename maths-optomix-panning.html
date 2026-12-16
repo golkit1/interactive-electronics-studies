@@ -205,25 +205,25 @@ th{font-weight:500;color:var(--mute)}
 <ol>
 <li><b>צליל אחד, שני ערוצים.</b> יציאת <span class="en">Final</span> של <span class="en">DPO</span> מפוצלת לשתי כניסות ה־<span class="en">Signal</span> של <span class="en">Optomix</span>. כל ערוץ של <span class="en">Optomix</span> יוצא לרמקול אחר. מה שקובע איפה הצליל נשמע הוא כמה פתוח כל ערוץ.</li>
 <li><b>מתח שעולה ויורד.</b> <span class="en">CH1</span> של <span class="en">Maths</span> במצב <span class="en">Cycle</span>, ולכן הוא חוזר על עצמו כמו <span class="en">LFO</span>: עולה מ־<span class="en">0V</span> עד בערך <span class="en">8V</span> (זה המקסימום של יציאת <span class="en">CH1</span>) בזמן ה־<span class="en">Rise</span> ויורד בזמן ה־<span class="en">Fall</span>. היציאה שלו נכנסת ל־<span class="en">Ctrl</span> של ערוץ 1, אז רמקול A מתחזק כש־<span class="en">CH1</span> עולה.</li>
-<li><b>אותו מתח, הפוך.</b> <span class="en">CH1</span> נכנס גם לפס ה־<span class="en">SUM</span>, דרך ה־<span class="en">Attenuverter</span> שלו שמסובב עד הסוף לצד השלילי, כלומר <span class="en">-CH1</span>. בכניסה של <span class="en">CH2</span> אין כבל, אז היא מקבלת מתח קבוע של <span class="en">10V</span>, וה־<span class="en">Attenuverter</span> שלו פתוח עד הסוף. ערוצים 3 ו־4 באמצע, ולא מוסיפים כלום.
-<div class="eq">SUM = 10V − CH1</div>
-<span class="en">CH1</span> נע בין <span class="en">0V</span> ל־<span class="en">8V</span>, אז <span class="en">SUM</span> נע בין <span class="en">10V</span> ל־<span class="en">2V</span>. כש־<span class="en">CH1</span> עולה, <span class="en">SUM</span> יורד באותה מידה. <span class="en">SUM</span> נכנס ל־<span class="en">Ctrl</span> של ערוץ 2.</li>
+<li><b>אותו מתח, הפוך.</b> <span class="en">CH1</span> נכנס גם לפס ה־<span class="en">SUM</span>, דרך ה־<span class="en">Attenuverter</span> שלו שמסובב עד הסוף לצד השלילי, כלומר <span class="en">-CH1</span>. בכניסה של <span class="en">CH2</span> אין כבל, אז היא מקבלת מתח קבוע של <span class="en">10V</span>. את ה־<span class="en">Attenuverter</span> שלו מסובבים לבערך <span class="en">80%</span>, כך שהוא מוסיף <span class="en">8V</span>, בדיוק המקסימום של <span class="en">CH1</span>. ערוצים 3 ו־4 באמצע, ולא מוסיפים כלום.
+<div class="eq">SUM = 8V − CH1</div>
+<span class="en">CH1</span> נע בין <span class="en">0V</span> ל־<span class="en">8V</span>, אז <span class="en">SUM</span> נע בין <span class="en">8V</span> ל־<span class="en">0V</span>. כש־<span class="en">CH1</span> עולה, <span class="en">SUM</span> יורד באותה מידה. <span class="en">SUM</span> נכנס ל־<span class="en">Ctrl</span> של ערוץ 2.</li>
 <li><b>התוצאה.</b> שני מתחי שליטה הפוכים: כשאחד פותח, השני סוגר. ב־<span class="en">Rise</span> הצליל נוסע מ־B אל A, וב־<span class="en">Fall</span> הוא חוזר. בצג רואים את הקווים הירוק והכתום מצטלבים.</li>
 </ol>
 </details>
 <details class="s1"><summary><h2>טבלת המתחים</h2></summary>
 <table class="vt" dir="ltr">
-<tr><th>CH1 (speaker A)</th><th>CH1 inverted</th><th>CH2 offset</th><th>SUM (speaker B)</th><th>B open</th></tr>
-<tr data-v="0"><td>0V</td><td>0V</td><td>+10V</td><td>10V</td><td>100%</td></tr><tr data-v="1"><td>1V</td><td>−1V</td><td>+10V</td><td>9V</td><td>100%</td></tr><tr data-v="2"><td>2V</td><td>−2V</td><td>+10V</td><td>8V</td><td>100%</td></tr><tr data-v="3"><td>3V</td><td>−3V</td><td>+10V</td><td>7V</td><td>88%</td></tr><tr data-v="4"><td>4V</td><td>−4V</td><td>+10V</td><td>6V</td><td>75%</td></tr><tr data-v="5"><td>5V</td><td>−5V</td><td>+10V</td><td>5V</td><td>62%</td></tr><tr data-v="6"><td>6V</td><td>−6V</td><td>+10V</td><td>4V</td><td>50%</td></tr><tr data-v="7"><td>7V</td><td>−7V</td><td>+10V</td><td>3V</td><td>38%</td></tr><tr data-v="8"><td>8V</td><td>−8V</td><td>+10V</td><td>2V</td><td>25%</td></tr>
+<tr><th>CH1 (speaker A)</th><th>CH1 inverted</th><th>CH2 offset</th><th>SUM (speaker B)</th></tr>
+<tr data-v="0"><td>0V</td><td>0V</td><td>+8V</td><td>8V</td></tr><tr data-v="1"><td>1V</td><td>−1V</td><td>+8V</td><td>7V</td></tr><tr data-v="2"><td>2V</td><td>−2V</td><td>+8V</td><td>6V</td></tr><tr data-v="3"><td>3V</td><td>−3V</td><td>+8V</td><td>5V</td></tr><tr data-v="4"><td>4V</td><td>−4V</td><td>+8V</td><td>4V</td></tr><tr data-v="5"><td>5V</td><td>−5V</td><td>+8V</td><td>3V</td></tr><tr data-v="6"><td>6V</td><td>−6V</td><td>+8V</td><td>2V</td></tr><tr data-v="7"><td>7V</td><td>−7V</td><td>+8V</td><td>1V</td></tr><tr data-v="8"><td>8V</td><td>−8V</td><td>+8V</td><td>0V</td></tr>
 </table>
-<p class="note"><span class="en">CH1</span> של <span class="en">Maths</span> מגיע רק ל־<span class="en">8V</span>, אז <span class="en">SUM</span> לא יורד מתחת ל־<span class="en">2V</span> ורמקול B אף פעם לא נסגר לגמרי (בדף <span class="en">Optomix</span> פתוח לגמרי ב־<span class="en">8V</span>, אז <span class="en">2V</span> הם בערך רבע). כדי ש־B ייסגר לגמרי, הורידו את ה־<span class="en">Attenuverter</span> של <span class="en">CH2</span> לבערך <span class="en">80%</span>: אז <span class="en">SUM = 8V − CH1</span>. השורה המודגשת היא המצב עכשיו.</p>
+<p class="note">בכל שורה <span class="en">A + B = 8V</span>. ב־<span class="en">4V</span> הצליל באמצע. <span class="en">CH1</span> של <span class="en">Maths</span> מגיע רק ל־<span class="en">8V</span>, ולכן ה־offset הוא <span class="en">8V</span> ולא <span class="en">10V</span>. השורה המודגשת היא המצב עכשיו.</p>
 </details>
 <details class="s1"><summary><h2>נסו</h2></summary>
 <ul>
 <li>קצרו את ה־<span class="en">Rise</span> והאריכו את ה־<span class="en">Fall</span>: הצליל קופץ מהר ל־A וחוזר לאט ל־B.</li>
 <li>הזיזו את ה־<span class="en">Response</span> לכיוון <span class="en">Exp</span> או <span class="en">Log</span>: הצליל נשאר יותר זמן ליד אחד הרמקולים ועובר מהר דרך האמצע.</li>
 <li>הורידו את ה־<span class="en">Attenuverter</span> של <span class="en">CH2</span> ל־<span class="en">50%</span>: עכשיו <span class="en">SUM = 5V − CH1</span>. כש־<span class="en">CH1</span> מעל <span class="en">5V</span>, ה־<span class="en">SUM</span> שלילי ורמקול B שותק לגמרי, אז הצליל "נתקע" ב־A לזמן מה.</li>
-<li>הורידו את ה־<span class="en">Attenuverter</span> של <span class="en">CH2</span> לבערך <span class="en">80%</span>: ה־offset הוא עכשיו <span class="en">8V</span>, בדיוק המקסימום של <span class="en">CH1</span>, ורמקול B נסגר לגמרי כש־A פתוח לגמרי.</li>
+<li>סובבו את ה־<span class="en">Attenuverter</span> של <span class="en">CH2</span> עד הסוף (<span class="en">100%</span>, <span class="en">10V</span>): <span class="en">SUM</span> נע עכשיו בין <span class="en">10V</span> ל־<span class="en">2V</span>, ורמקול B אף פעם לא נסגר לגמרי.</li>
 <li>סובבו את ה־<span class="en">Attenuverter</span> של <span class="en">CH1</span> לצד החיובי: אין יותר היפוך, ה־<span class="en">SUM</span> נשאר גבוה ורמקול B פתוח כל הזמן. רק A פועם.</li>
 <li>סובבו את ה־<span class="en">Rise</span> וה־<span class="en">Fall</span> לערכים קצרים מאוד: התנועה מהירה מכדי לשמוע מיקום, והיא נשמעת כמו טרמולו ואחר כך כמו צליל חדש.</li>
 <li>לחצו „השהיית תנועה” (או מקש רווח), ואז הזיזו ביד את המתח של <span class="en">CH1</span> בפס שמופיע מתחת לכפתורי <span class="en">CH1</span>. ה־<span class="en">SUM</span>, הרמקולים, הנקודה בחדר והשורה בטבלה זזים יחד איתו. אם הצליל פועל, שומעים אותו זז בין הרמקולים לפי הפס. „כיבוי צליל” משתיק הכול.
@@ -236,10 +236,10 @@ th{font-weight:500;color:var(--mute)}
 <li><b>מעטפות קצרות.</b> <span class="en">CH4</span> במצב <span class="en">Cycle</span> עם <span class="en">Rise</span> ו־<span class="en">Fall</span> קצרים, אז הוא מוציא מעטפות קצרות שחוזרות שוב ושוב, הרבה יותר מהר מהתנועה של <span class="en">CH1</span>.</li>
 <li><b>לאן הן הולכות.</b> ה־<span class="en">Attenuverter</span> של <span class="en">CH4</span> פתוח עד הסוף, ולכן <span class="en">CH4</span> נכנס לשני הפסים של <span class="en">Maths</span>: <span class="en">SUM</span> ו־<span class="en">OR</span>. יציאת <span class="en">OR</span> מחוברת ל־<span class="en">Shape in</span> של <span class="en">DPO</span>, כדי שצורת הגל תשתנה בכל מעטפה.</li>
 <li><b>תנועה וצבע יחד.</b> <span class="en">CH1 out</span> מפוצל גם ל־<span class="en">Fold in</span> של <span class="en">DPO</span>. כשהצליל נוסע לרמקול A הוא גם מתקפל יותר ונשמע בהיר וחד יותר, וכשהוא חוזר ל־B הוא מתרכך.</li>
-<li><b>שימו לב ל־<span class="en">OR</span>.</b> יציאת <span class="en">OR</span> נותנת בכל רגע את המתח הגבוה ביותר מבין ערוצים 1 עד 4. ערוץ 2 נותן כל הזמן <span class="en">10V</span> קבועים (זה ה־offset מהשלב הקודם), אז <span class="en">OR</span> כמעט תמיד <span class="en">10V</span>, והמעטפות של <span class="en">CH4</span> כמעט לא משנות אותו. בצג רואים את זה כקו כמעט ישר. כדי לשמוע את המעטפות על ה־<span class="en">Shape</span>, החליפו למטה ל־„<span class="en">Shape ← CH4 out</span>”, כלומר כבל מהיציאה של ערוץ 4 עצמו.</li>
+<li><b>שימו לב ל־<span class="en">OR</span>.</b> יציאת <span class="en">OR</span> נותנת בכל רגע את המתח הגבוה ביותר מבין ערוצים 1 עד 4. ערוץ 2 נותן כל הזמן <span class="en">8V</span> קבועים (זה ה־offset מהשלב הקודם), ו־<span class="en">CH4</span> מגיע גם הוא רק ל־<span class="en">8V</span>, אז <span class="en">OR</span> כמעט תמיד <span class="en">8V</span>, והמעטפות של <span class="en">CH4</span> כמעט לא משנות אותו. בצג רואים את זה כקו כמעט ישר. כדי לשמוע את המעטפות על ה־<span class="en">Shape</span>, החליפו למטה ל־„<span class="en">Shape ← CH4 out</span>”, כלומר כבל מהיציאה של ערוץ 4 עצמו.</li>
 <li><b>וגם ה־<span class="en">SUM</span> משתנה.</b> <span class="en">CH4</span> נכנס גם ל־<span class="en">SUM</span>:
-<div class="eq">SUM = 10V − CH1 + CH4</div>
-אז בכל מעטפה רמקול B נפתח קצת יותר (ה־<span class="en">SUM</span> נחתך ב־<span class="en">10V</span>).</li>
+<div class="eq">SUM = 8V − CH1 + CH4</div>
+אז בכל מעטפה רמקול B נפתח קצת יותר (עד שה־SUM נחתך ב־<span class="en">10V</span>).</li>
 </ol>
 </details>
 <details class="s2"><summary><h2>נסו · שלב 2</h2></summary>
@@ -267,7 +267,7 @@ th{font-weight:500;color:var(--mute)}
 <h3>הגדרות</h3>
 <table>
 <tr><td class="en">Maths ch 1</td><td><span class="en">Cycle ON</span>, <span class="en">Rise 65%</span>, <span class="en">Fall 65%</span>, <span class="en">Linear</span>, <span class="en">Attenuverter</span> הפוך עד הסוף</td></tr>
-<tr><td class="en">Maths ch 2</td><td><span class="en">Attenuverter</span> פתוח עד הסוף (<span class="en">100%</span>)</td></tr>
+<tr><td class="en">Maths ch 2</td><td><span class="en">Attenuverter</span> על בערך <span class="en">80%</span> (offset של <span class="en">8V</span>)</td></tr>
 <tr class="s1"><td class="en">Maths ch 3, 4</td><td><span class="en">Attenuverter</span> באמצע (<span class="en">50%</span>), <span class="en">ch 4 Cycle OFF</span></td></tr>
 <tr class="s2"><td class="en">Maths ch 3</td><td><span class="en">Attenuverter</span> באמצע (<span class="en">50%</span>)</td></tr>
 <tr class="s2"><td class="en">Maths ch 4</td><td><span class="en">Cycle ON</span>, <span class="en">Attenuverter</span> פתוח עד הסוף. ה־<span class="en">Rise</span> וה־<span class="en">Fall</span> לא כתובים בפאץ', בדף הם קצרים</td></tr>
@@ -285,7 +285,7 @@ th{font-weight:500;color:var(--mute)}
 const $=id=>document.getElementById(id);
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
 // ---------- parameters ----------
-const P={rise:.65,fall:.65,resp:0,att1:-1,att2:1,pitch:.45,cycle:true,paused:false,stage:1,r4:.25,f4:.5,att4:0,sp:.3,fp:.1,shSrc:'or'};
+const P={rise:.65,fall:.65,resp:0,att1:-1,att2:.8,pitch:.45,cycle:true,paused:false,stage:1,r4:.25,f4:.5,att4:0,sp:.3,fp:.1,shSrc:'or'};
 const T=p=>.001*Math.pow(10,4.3*Math.max(0,p));      // knob 0..1 -> seconds, 1 ms .. 20 s
 const hz=v=>55*Math.pow(16,v);
 function secs(t){return t<1?Math.round(t*1000)+' ms':t.toFixed(2)+' s'}
@@ -348,7 +348,7 @@ const KN=[
  ['kCH1','fall','Fall',0,1,.65,v=>pct(v)+' · '+secs(T(v))],
  ['kCH1','resp','Response',-1,1,0,v=>Math.abs(v)<.02?'Linear':v<0?'Log '+Math.round(-v*100)+'%':'Exp '+Math.round(v*100)+'%',true],
  ['kATT','att1','1 · CH1',-1,1,-1,bip,true],
- ['kATT','att2','2 · +10V',-1,1,1,bip,true],
+ ['kATT','att2','2 · +10V',-1,1,.8,bip,true],
  ['kATT','att4','4 · CH4',-1,1,0,bip,true,'s2'],
  ['kCH4','r4','Rise',0,1,.25,v=>pct(v)+' · '+secs(T(v))],
  ['kCH4','f4','Fall',0,1,.5,v=>pct(v)+' · '+secs(T(v))],
@@ -356,7 +356,7 @@ const KN=[
  ['kDPO','sp','Shape',0,2,.3,v=>v<.15?'Sine':v<.85?'→ Spike':v<1.15?'Spike':v<1.85?'→ Triangle':'Triangle',false,'s2'],
  ['kDPO','fp','Fold',0,1,.1,pct,false,'s2']];
 const INFO={kATTatt1:'כמה מ־<span class="en">CH1</span> נכנס לפס ה־<span class="en">SUM</span>, ובאיזה כיוון. ב־<span class="en">-100%</span> הוא נכנס הפוך: כשהיציאה של <span class="en">CH1</span> עולה, ה־<span class="en">SUM</span> יורד. זה מה שהופך את רמקול B לתמונת מראה של רמקול A. היציאה של <span class="en">CH1</span> עצמה (הכבל האדום) לא מושפעת מהכפתור הזה.',
- kATTatt2:'אין כבל בכניסה של <span class="en">CH2</span>, אז היא מחוברת בפנים למתח קבוע של <span class="en">10V</span>. ה־<span class="en">Attenuverter</span> קובע כמה מהמתח הקבוע הזה מתווסף ל־<span class="en">SUM</span>. ב־<span class="en">100%</span> ה־<span class="en">SUM</span> נע בין <span class="en">10V</span> ל־<span class="en">2V</span>, כי <span class="en">CH1</span> מגיע רק ל־<span class="en">8V</span>. בערך <span class="en">80%</span> נותן <span class="en">8V</span> והתנועה מלאה מצד לצד.'};
+ kATTatt2:'אין כבל בכניסה של <span class="en">CH2</span>, אז היא מחוברת בפנים למתח קבוע של <span class="en">10V</span>. ה־<span class="en">Attenuverter</span> קובע כמה מהמתח הזה מתווסף ל־<span class="en">SUM</span>. בפאץ\' הוא על בערך <span class="en">80%</span>, כלומר <span class="en">8V</span>, בדיוק המקסימום של <span class="en">CH1</span>, ואז <span class="en">SUM</span> נע בין <span class="en">8V</span> ל־<span class="en">0V</span> והתנועה מלאה מצד לצד.'};
 const ARC=(a0,a1)=>{const p=a=>[29+22*Math.sin(a*Math.PI/180),29-22*Math.cos(a*Math.PI/180)];const[x0,y0]=p(a0),[x1,y1]=p(a1);return`M${x0} ${y0}A22 22 0 ${Math.abs(a1-a0)>180?1:0} ${a1>a0?1:0} ${x1} ${y1}`};
 const knobs={},KM={};let faceDirty=true;
 for(const[box,k,name,min,max,def,fmt,bp,cls]of KN){
