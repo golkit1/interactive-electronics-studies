@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>שעון, מונה וסיקוונסר</title>
+<title>שעון, מחלק תדר וסיקוונסר</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
@@ -120,7 +120,7 @@ dd{margin:2px 0 0}
 </head>
 <body>
 <div class="wrap">
-  <h1>שעון, מונה וסיקוונסר</h1>
+  <h1>שעון, מחלק תדר וסיקוונסר</h1>
   <div class="tabs" role="tablist" aria-label="מעגלים">
     <button role="tab" id="tab-a" aria-controls="panel-a" aria-selected="true">מחלק תדר</button>
     <button role="tab" id="tab-b" aria-controls="panel-b" aria-selected="false">סיקוונסר שמונה צעדים</button>
@@ -177,8 +177,8 @@ dd{margin:2px 0 0}
           <p>כשרגל <code>RESET</code> גבוהה, כל היציאות מתאפסות ונשארות באפס. הנגד <b>R21</b> מושך אותה לאדמה, כך שהיא נמוכה בזמן רגיל ומחלק התדר יכול לעבוד. זה נקרא נגד <b>משיכה למטה</b> <span class="en">(Pull-down resistor)</span>. במעגל אין כפתור איפוס. הכפתור "איפוס" בדף מדמה מה קורה כשמעלים את המתח ברגל הזו. כדי להוסיף איפוס אמיתי, מחברים לחצן בין הרגל ל־VCC.</p>
         </div>
         <div>
-          <table id="a-table" aria-label="טבלת ספירה">
-            <thead><tr><th>ספירה</th><th>LED1<br><span class="en">Q1</span></th><th>LED2<br><span class="en">Q2</span></th><th>LED3<br><span class="en">Q3</span></th></tr></thead>
+          <table id="a-table" aria-label="טבלת מספרים">
+            <thead><tr><th>מספר</th><th>LED1<br><span class="en">Q1</span></th><th>LED2<br><span class="en">Q2</span></th><th>LED3<br><span class="en">Q3</span></th></tr></thead>
             <tbody></tbody>
           </table>
         </div>
@@ -213,8 +213,8 @@ dd{margin:2px 0 0}
     <p class="lede" style="margin-bottom:6px">המעגל מדליק שמונה נורות אחת אחרי השנייה, וחוזר על הרצף שוב ושוב. שלושה רכיבים עובדים יחד כדי ליצור את הרצף:</p>
     <ul class="lede" style="margin-top:0;padding-inline-start:22px">
       <li><b>השעון (40106)</b> מייצר אות מחזורי בקצב קבוע. כל פולס של השעון מקדם את הסיקוונסר צעד אחד.</li>
-      <li><b>המונה (4040)</b> סופר את הפולסים ומוציא את הספירה בצורה בינארית: 0, 1, 2, עד 7, ואז חוזר ל־0.</li>
-      <li><b>הבורר (4051)</b> מקבל את שלושת הביטים הנמוכים של המונה ומשתמש בהם כדי לבחור אחת מתוך שמונה יציאות.</li>
+      <li><b>מחלק התדר (4040)</b> <span class="en">(Frequency Divider)</span> מקבל את הפולסים מהשעון. היציאות שלו יחד יוצרות מספר בינארי שגדל באחד בכל פולס: 0, 1, 2, עד 7, ואז חוזר ל־0.</li>
+      <li><b>הבורר (4051)</b> מקבל את שלוש היציאות הראשונות של מחלק התדר ומשתמש בהן כדי לבחור אחת מתוך שמונה יציאות.</li>
     </ul>
     <p class="lede">הפוטנציומטר קובע את תדר השעון, ולכן גם את קצב המעבר בין שמונה השלבים.</p>
 
@@ -237,7 +237,7 @@ dd{margin:2px 0 0}
 
     <section class="module">
       <h2>דיאגרמת תזמון <span class="en">(Timing diagram)</span></h2>
-      <p class="hint">המונה מתקדם בכל פעם שהשעון עובר ממתח גבוה לנמוך. כל יציאה במונה משתנה במחצית הקצב של היציאה שלפניה.</p>
+      <p class="hint">כל יציאה של מחלק התדר משתנה במחצית הקצב של היציאה שלפניה. Q1 משתנה בכל פעם שהשעון עובר ממתח גבוה לנמוך.</p>
       <div class="btns" style="margin-bottom:6px"><button class="bits-toggle" aria-pressed="false">הצגת 0 ו־1</button></div>
       <div class="cvs"><canvas id="b-timing" height="250"></canvas></div>
     </section>
@@ -246,7 +246,7 @@ dd{margin:2px 0 0}
       <div class="step-head"><span class="num">1</span><h2>השעון</h2><span class="chip">CD40106</span></div>
       <div class="cols">
         <div>
-          <p>זה אותו שעון כמו במונה הבינארי: מהפך עם שמיט טריגר <span class="en">(Schmitt trigger)</span>, קבל שנטען ונפרק דרך נגד, ופוטנציומטר שקובע את קצב הטעינה והפריקה.</p>
+          <p>זה אותו שעון כמו בלשונית מחלק התדר: מהפך עם שמיט טריגר <span class="en">(Schmitt trigger)</span>, קבל שנטען ונפרק דרך נגד, ופוטנציומטר שקובע את קצב הטעינה והפריקה.</p>
           <p>הקבל <b>C1</b> מחובר לכניסה, והפוטנציומטר מחבר את היציאה חזרה לכניסה.</p>
         </div>
         <div>
@@ -257,14 +257,14 @@ dd{margin:2px 0 0}
     </section>
 
     <section class="module">
-      <div class="step-head"><span class="num">2</span><h2>המונה</h2><span class="chip">CD4040</span></div>
+      <div class="step-head"><span class="num">2</span><h2>מחלק התדר</h2><span class="chip">CD4040</span></div>
       <div class="cols">
         <div>
-          <p>זה אותו מונה בינארי, אבל כאן היציאות Q1, Q2 ו־Q3 לא מדליקות נורות. הן מחוברות לכניסות הבחירה של הבורר, וקובעות איזה ערוץ ייבחר.</p>
+          <p>זה אותו מחלק תדר, אבל כאן היציאות Q1, Q2 ו־Q3 לא מדליקות נורות. הן מחוברות לכניסות הבחירה של הבורר, וקובעות איזה ערוץ ייבחר.</p>
         </div>
         <div>
-          <table id="b-table" aria-label="טבלת ספירה">
-            <thead><tr><th>ספירה</th><th>Q3</th><th>Q2</th><th>Q1</th><th>ערוץ נבחר</th></tr></thead>
+          <table id="b-table" aria-label="טבלת צעדים">
+            <thead><tr><th>צעד</th><th>Q3</th><th>Q2</th><th>Q1</th><th>ערוץ נבחר</th></tr></thead>
             <tbody></tbody>
           </table>
         </div>
@@ -274,7 +274,7 @@ dd{margin:2px 0 0}
     <section class="module">
       <div class="step-head"><span class="num">3</span><h2>הבורר</h2><span class="chip">CD4051</span></div>
       <p>זה <b>בורר אנלוגי</b> <span class="en">(Analog Multiplexer)</span>: מתג אלקטרוני עם שמונה ערוצים. יש לו רגל משותפת אחת, <code>X</code>, ושמונה ערוצים, <code>X0</code> עד <code>X7</code>. בכל רגע רק ערוץ אחד מחובר ל־<code>X</code>.</p>
-      <p>שלוש רגלי הבחירה, <code>A</code>, <code>B</code> ו־<code>C</code>, קובעות איזה ערוץ ייבחר. הן מקבלות מספר בינארי מהמונה, ולכן הספירה עוברת בין שמונת הערוצים בזה אחר זה.</p>
+      <p>שלוש רגלי הבחירה, <code>A</code>, <code>B</code> ו־<code>C</code>, קובעות איזה ערוץ ייבחר. הן מקבלות מספר בינארי ממחלק התדר, ולכן הבורר עובר בין שמונת הערוצים בזה אחר זה.</p>
       <p>רגל <code>X</code> מחוברת ל־VCC, ולכן הערוץ שנבחר מקבל מתח והנורה שלו נדלקת.</p>
       <p><code>INH</code> מאפשר לנתק את כל הערוצים. כאן הוא מחובר לאדמה, ולכן הבורר תמיד פעיל.</p>
       <div class="warn"><b>שימו לב לכיוון הנורות:</b> הזרם זורם מ־VCC, דרך הבורר, אל הנורה ומשם דרך <code>R8</code> אל האדמה. לכן האנודה <span class="en">(Anode)</span> של הנורה פונה אל הבורר, והקתודה <span class="en">(Cathode)</span> אל הנגד.</div>
@@ -287,8 +287,8 @@ dd{margin:2px 0 0}
   <div role="tabpanel" id="panel-c" aria-labelledby="tab-c" hidden>
     <p class="lede" style="margin-bottom:6px">בחלק הזה הסיקוונסר לא רק מדליק נורות, אלא גם מנגן. בורר נוסף בוחר בכל צעד פוטנציומטר אחר, והפוטנציומטר קובע את גובה הצליל של אוסילטור שני ב־40106:</p>
     <ul class="lede" style="margin-top:0;padding-inline-start:22px">
-      <li><b>השעון והמונה</b> עובדים כמו בלשונית הקודמת וסופרים מ־0 עד 7.</li>
-      <li><b>הבורר (4051)</b> מקבל את אותה ספירה, ובכל צעד בוחר פוטנציומטר אחר מתוך שמונה.</li>
+      <li><b>השעון ומחלק התדר</b> עובדים כמו בלשונית הקודמת, ויוצרים את המספרים 0 עד 7.</li>
+      <li><b>הבורר (4051)</b> מקבל את אותו מספר, ובכל צעד בוחר פוטנציומטר אחר מתוך שמונה.</li>
       <li><b>המתנד השני (40106)</b> מייצר את הצליל. הפוטנציומטר שנבחר מחובר למעגל המתנד, וערכו קובע את תדר הצליל.</li>
     </ul>
     <p class="lede">כל פוטנציומטר מייצג תו אחד. מכוונים את שמונת הפוטנציומטרים, ומקבלים רצף של שמונה תווים שחוזר על עצמו.</p>
@@ -337,7 +337,7 @@ dd{margin:2px 0 0}
     <section class="module">
       <div class="step-head"><span class="num">2</span><h2>הבורר בוחר נגד</h2><span class="chip">CD4051 · U4</span></div>
       <p>בלשונית הקודמת הבורר חילק מתח לשמונה נורות. כאן הוא עובד כמו מתג סיבובי שבוחר איזה נגד יהיה חלק מהמעגל.</p>
-      <p>רגלי הבחירה <code>A</code>, <code>B</code> ו־<code>C</code> מחוברות ל־Q1, Q2 ו־Q3 של המונה, בדיוק כמו בבורר של הנורות. שני הבוררים מקבלים את אותו מספר, ולכן נורה 1 דולקת בזמן שפוטנציומטר P1 מנגן, נורה 2 עם P2, וכן הלאה.</p>
+      <p>רגלי הבחירה <code>A</code>, <code>B</code> ו־<code>C</code> מחוברות ל־Q1, Q2 ו־Q3 של מחלק התדר, בדיוק כמו בבורר של הנורות. שני הבוררים מקבלים את אותו מספר, ולכן נורה 1 דולקת בזמן שפוטנציומטר P1 מנגן, נורה 2 עם P2, וכן הלאה.</p>
       <p>צד אחד של כל שמונת הפוטנציומטרים מחובר יחד ליציאה של המתנד. הצד השני של כל פוטנציומטר מגיע לערוץ משלו בבורר, <code>X0</code> עד <code>X7</code>. הרגל המשותפת <code>X</code> של הבורר ממשיכה דרך <b>R7</b> אל הכניסה של המתנד ואל הקבל. כך בכל רגע רק פוטנציומטר אחד סוגר את המעגל, והשאר מנותקים.</p>
     </section>
 
@@ -365,7 +365,7 @@ dd{margin:2px 0 0}
   <div role="tabpanel" id="panel-d" aria-labelledby="tab-d" hidden>
     <p class="lede" style="margin-bottom:6px">בגרסה הזו הסיקוונסר לא מנגן בעצמו. הוא מוציא <b>מתח שליטה</b> <span class="en">(CV)</span>: מתח שמשתנה במדרגות, צעד אחרי צעד. את המתח הזה אפשר לחבר למתנד חיצוני, כמו 4046 או מודול בסינתיסייזר מודולרי, והוא יכול לקבוע את גובה הצליל שלו.</p>
     <ul class="lede" style="margin-top:0;padding-inline-start:22px">
-      <li><b>השעון והמונה</b> עובדים כמו בלשוניות הקודמות וסופרים מ־0 עד 7.</li>
+      <li><b>השעון ומחלק התדר</b> עובדים כמו בלשוניות הקודמות, ויוצרים את המספרים 0 עד 7.</li>
       <li><b>שמונת הפוטנציומטרים</b> מחוברים כמחלקי מתח בין VCC לאדמה. כל אחד מוציא מתח קבוע בין 0 ל־5 וולט.</li>
       <li><b>הבורר (4051)</b> בוחר בכל צעד את המתח של פוטנציומטר אחד ומעביר אותו ליציאה.</li>
     </ul>
@@ -414,7 +414,7 @@ dd{margin:2px 0 0}
 
     <section class="module">
       <div class="step-head"><span class="num">2</span><h2>הבורר וה־CV</h2><span class="chip">CD4051 · U4</span></div>
-      <p>הזרוע של כל פוטנציומטר מחוברת לערוץ משלה בבורר, <code>X0</code> עד <code>X7</code>. רגלי הבחירה <code>A</code>, <code>B</code> ו־<code>C</code> מחוברות למונה, כמו בבורר של הנורות.</p>
+      <p>הזרוע של כל פוטנציומטר מחוברת לערוץ משלה בבורר, <code>X0</code> עד <code>X7</code>. רגלי הבחירה <code>A</code>, <code>B</code> ו־<code>C</code> מחוברות למחלק התדר, כמו בבורר של הנורות.</p>
       <p>בלשונית של הנורות, המתח נכנס דרך הרגל המשותפת <code>X</code> ויוצא דרך הערוץ שנבחר. כאן הכיוון הפוך: שמונה מתחים נכנסים דרך הערוצים, ובכל רגע אחד מהם יוצא דרך <code>X</code>.</p>
       <p>ה־4051 הוא בורר אנלוגי, ולכן הוא יכול להעביר גם מתחים שבין 0 ל־VCC, ולא רק אותות של 0 או 1. לדוגמה, אם בערוץ מסוים נכנסים 2.7 וולט, ביציאה יתקבל בערך אותו מתח.</p>
       <p>היציאה עוברת דרך נגד <b>R2</b> אל שקע 3.5 מ"מ, ומשם אפשר לחבר אותה לכניסת CV של מעגל או מודול חיצוני. כניסת CV בעלת התנגדות גבוהה לא מושכת כמעט זרם, ולכן המתח שמגיע אליה נשאר קרוב למתח שהסיקוונסר מייצר.</p>
@@ -427,7 +427,7 @@ dd{margin:2px 0 0}
   <div role="tabpanel" id="panel-e" aria-labelledby="tab-e" hidden>
     <p class="lede" style="margin-bottom:6px">בגרסה הזו מוסיפים למעגל שער לוגי אחד ומתג, והסיקוונסר של שמונה צעדים הופך לרצף של 16 צעדים:</p>
     <ul class="lede" style="margin-top:0;padding-inline-start:22px">
-      <li><b>השעון והמונה</b> עובדים כמו קודם, אבל עכשיו משתמשים גם ביציאה Q4 של המונה.</li>
+      <li><b>השעון ומחלק התדר</b> עובדים כמו קודם, אבל עכשיו משתמשים גם ביציאה Q4 של מחלק התדר.</li>
       <li><b>שער XOR (4070)</b> משלב את Q1 ואת Q4 לאות אחד.</li>
       <li><b>המתג S2</b> בוחר מה נכנס לרגל A של הבוררים: Q1 כרגיל, או היציאה של שער ה־XOR.</li>
     </ul>
@@ -435,7 +435,7 @@ dd{margin:2px 0 0}
 
     <section class="module" aria-label="המעגל בפעולה">
       <div class="board"><svg id="e-board" viewBox="0 0 960 300" aria-label="תרשים חי של סיקוונסר XOR"></svg></div>
-      <p class="hint" style="margin-top:8px">המונה מציג את היציאות שלו כמו שהן. בתוך הבורר רואים את שלוש הספרות שמגיעות אליו בפועל, אחרי המתג, ואת הערוץ שהן בוחרות.</p>
+      <p class="hint" style="margin-top:8px">מחלק התדר מציג את היציאות שלו כמו שהן. בתוך הבורר רואים את שלוש הספרות שמגיעות אליו בפועל, אחרי המתג, ואת הערוץ שהן בוחרות.</p>
       <div class="controls">
         <div class="slider">
           <div class="top"><label for="e-pot">פוטנציומטר: מהירות השעון</label></div>
@@ -452,7 +452,7 @@ dd{margin:2px 0 0}
       </div>
       <h3>הרצף המלא</h3>
       <div class="seq16" id="e-seq"></div>
-      <p class="hint">כל משבצת היא צעד אחד של המונה, והמספר בה הוא הערוץ שהבורר בוחר. הצלילים נקבעים לפי הפוטנציומטרים בלשונית "סיקוונסר צלילים".</p>
+      <p class="hint">כל משבצת היא צעד אחד, והמספר בה הוא הערוץ שהבורר בוחר. הצלילים נקבעים לפי הפוטנציומטרים בלשונית "סיקוונסר צלילים".</p>
     </section>
 
     <section class="module">
@@ -484,7 +484,7 @@ dd{margin:2px 0 0}
 
     <section class="module">
       <div class="step-head"><span class="num">2</span><h2>המתג S2</h2><span class="chip">SPDT</span></div>
-      <p>זה מתג דו־מצבי <span class="en">(SPDT)</span>: רגל אמצעית אחת שמתחברת לאחת משתי רגליים. הרגל האמצעית מחוברת לרגל <code>A</code> של שני הבוררים. רגל אחת של המתג מקבלת את Q1 ישירות מהמונה, והשנייה את היציאה של שער ה־XOR.</p>
+      <p>זה מתג דו־מצבי <span class="en">(SPDT)</span>: רגל אמצעית אחת שמתחברת לאחת משתי רגליים. הרגל האמצעית מחוברת לרגל <code>A</code> של שני הבוררים. רגל אחת של המתג מקבלת את Q1 ישירות ממחלק התדר, והשנייה את היציאה של שער ה־XOR.</p>
       <p>במצב Q1 המעגל הוא הסיקוונסר הרגיל של שמונה צעדים. במצב XOR הרצף משתנה. הרגליים <code>B</code> ו־<code>C</code> ממשיכות לקבל את Q2 ואת Q3 בשני המצבים.</p>
       <p>שני הבוררים, של הנורות ושל הפוטנציומטרים, מקבלים את אותו אות ב־<code>A</code>. לכן הנורה שדולקת תמיד מתאימה לפוטנציומטר שמנגן.</p>
       <div class="board" style="margin-top:12px"><svg id="e-swfig" viewBox="0 0 720 270" aria-label="איור של המתג S2 ושני הבוררים"></svg></div>
@@ -495,10 +495,10 @@ dd{margin:2px 0 0}
       <div class="step-head"><span class="num">3</span><h2>למה 16 צעדים</h2></div>
       <div class="cols">
         <div>
-          <p>Q4 היא הספרה הרביעית של המונה, והיא מתהפכת פעם בשמונה צעדים. בצעדים 0 עד 7 היא נמוכה, ובצעדים 8 עד 15 היא גבוהה.</p>
+          <p>Q4 היא היציאה הרביעית של מחלק התדר, והיא מתהפכת פעם בשמונה צעדים. בצעדים 0 עד 7 היא נמוכה, ובצעדים 8 עד 15 היא גבוהה.</p>
           <p>כש־Q4 נמוכה, שער ה־XOR מעביר את Q1 כמו שהיא, והבורר עובר על הערוצים לפי הסדר: 0, 1, 2, 3, 4, 5, 6, 7.</p>
           <p>כש־Q4 גבוהה, השער הופך את Q1. הספרה הימנית של מספר הערוץ מתהפכת, וכל זוג ערוצים מתחלף: 1, 0, 3, 2, 5, 4, 7, 6.</p>
-          <p>רק אחרי שני החצאים המונה חוזר לאותו מצב, ולכן הרצף המלא הוא 16 צעדים. אותם שמונה פוטנציומטרים, בשני סדרים שונים.</p>
+          <p>רק אחרי שני החצאים מחלק התדר חוזר לאותו מצב, ולכן הרצף המלא הוא 16 צעדים. אותם שמונה פוטנציומטרים, בשני סדרים שונים.</p>
         </div>
         <div>
           <table id="e-table" aria-label="טבלת 16 צעדים"><thead><tr><th>צעד</th><th>Q4</th><th>Q1</th><th>A</th><th>ערוץ</th></tr></thead><tbody></tbody></table>
@@ -546,7 +546,7 @@ dd{margin:2px 0 0}
         <li><b>רק Q5 גבוהה:</b> השער השני הופך את B, וכל זוג של זוגות מתחלף.</li>
         <li><b>שתיהן גבוהות:</b> A ו־B הפוכות, וכל רביעייה מתנגנת מהסוף להתחלה.</li>
       </ul>
-      <p>אחרי ארבעת המצבים המונה חוזר לאותו מצב, ולכן הרצף המלא הוא 4 × 8 = 32 צעדים.</p>
+      <p>אחרי ארבעת המצבים מחלק התדר חוזר לאותו מצב, ולכן הרצף המלא הוא 4 × 8 = 32 צעדים.</p>
     </section>
   </div>
 
@@ -581,7 +581,7 @@ dd{margin:2px 0 0}
 
     <section class="module">
       <div class="step-head"><span class="num">1</span><h2>למה 64 צעדים</h2></div>
-      <p>Q4, ‏Q5 ו־Q6 הן הספרות האיטיות של המונה. יחד יש להן שמונה צירופים, והן עוברות לצירוף הבא פעם בשמונה צעדים.</p>
+      <p>Q4, ‏Q5 ו־Q6 הן היציאות האיטיות של מחלק התדר. יחד יש להן שמונה צירופים, והן עוברות לצירוף הבא פעם בשמונה צעדים.</p>
       <p>כל צירוף משנה את הסדר של אותם שמונה ערוצים בדרך אחרת. לכן כל שורה ברצף נשמעת כמו וריאציה של השורה הראשונה.</p>
       <p>שמונה שורות של שמונה צעדים: 8 × 8 = 64 צעדים עד שהרצף חוזר.</p>
     </section>
@@ -710,7 +710,7 @@ function boardA(){
 
 // ---------- Board B: sequencer ----------
 const svgB=$('b-board');
-title(svgB,95,'1. שעון');title(svgB,325,'2. מונה');title(svgB,565,'3. בורר');title(svgB,800,'4. נורות');
+title(svgB,95,'1. שעון');title(svgB,325,'2. מחלק תדר');title(svgB,565,'3. בורר');title(svgB,800,'4. נורות');
 const clkB=clockBlock(svgB,true), cntB=counterBlock(svgB);
 const selY=[95,120,145], wSel=[];
 for(let i=0;i<3;i++){label(svgB,400,selY[i]-5,'Q'+(i+1),{size:10,fill:'var(--muted)',anchor:'end'});
@@ -759,7 +759,7 @@ const rTot=i=>potPos[i]*POT+RON+R7;
 const fmtR=r=>r>=1000?(r/1000).toFixed(1)+' קילו־אוהם':Math.round(r)+' אוהם';
 const fmtF=f=>Math.round(f)+' הרץ';
 const svgC=$('c-board');
-title(svgC,95,'1. שעון');title(svgC,325,'2. מונה');title(svgC,565,'3. בורר');title(svgC,705,'4. פוטנציומטרים');title(svgC,870,'5. מתנד');
+title(svgC,95,'1. שעון');title(svgC,325,'2. מחלק תדר');title(svgC,565,'3. בורר');title(svgC,705,'4. פוטנציומטרים');title(svgC,870,'5. מתנד');
 const clkC=clockBlock(svgC,true), cntC=counterBlock(svgC);
 const wSelC=[];
 for(let i=0;i<3;i++){label(svgC,400,selY[i]-5,'Q'+(i+1),{size:10,fill:'var(--muted)',anchor:'end'});
@@ -838,7 +838,7 @@ $('c-sound').addEventListener('click',()=>setSound(!soundOn));
 // ---------- Board D: CV sequencer ----------
 const dVals=[1.2,3.0,2.2,4.1,0.8,3.6,1.8,2.7];
 const svgD=$('d-board');
-title(svgD,95,'1. שעון');title(svgD,325,'2. מונה');title(svgD,565,'3. בורר');title(svgD,745,'4. פוטנציומטרים');title(svgD,895,'5. יציאה');
+title(svgD,95,'1. שעון');title(svgD,325,'2. מחלק תדר');title(svgD,565,'3. בורר');title(svgD,745,'4. פוטנציומטרים');title(svgD,895,'5. יציאה');
 const clkD=clockBlock(svgD,true), cntD=counterBlock(svgD);
 const wSelD=[];
 for(let i=0;i<3;i++){label(svgD,400,selY[i]-5,'Q'+(i+1),{size:10,fill:'var(--muted)',anchor:'end'});
@@ -906,7 +906,7 @@ $('d-sound').addEventListener('click',()=>setDSound(!dOn));
 let xorOn=true;
 const chOf=n=>{n=((n%16)+16)%16;const a=xorOn?((n&1)^(n>>3&1)):(n&1);return (n&6)|a;};
 const svgE=$('e-board');
-title(svgE,95,'1. שעון');title(svgE,325,'2. מונה');title(svgE,490,'3. XOR ומתג');title(svgE,655,'4. בורר');title(svgE,830,'5. נורות');
+title(svgE,95,'1. שעון');title(svgE,325,'2. מחלק תדר');title(svgE,490,'3. XOR ומתג');title(svgE,655,'4. בורר');title(svgE,830,'5. נורות');
 const clkE=clockBlock(svgE,true);
 block(svgE,240,50,170,190);label(svgE,325,72,'CD4040',{fill:'var(--muted)'});
 const eBox=[],eTxt=[];
@@ -1066,7 +1066,7 @@ $('e-sound').addEventListener('click',()=>setESound(!eOn));
 // ---------- Board F: XOR 32 steps ----------
 const chF=n=>{n=((n%32)+32)%32;return (n&7)^(n>>3&3);};
 const svgF=$('f-board');
-title(svgF,95,'1. שעון');title(svgF,325,'2. מונה');title(svgF,490,'3. שני שערי XOR');title(svgF,660,'4. בורר');title(svgF,830,'5. נורות');
+title(svgF,95,'1. שעון');title(svgF,325,'2. מחלק תדר');title(svgF,490,'3. שני שערי XOR');title(svgF,660,'4. בורר');title(svgF,830,'5. נורות');
 const clkF=clockBlock(svgF,true);
 block(svgF,228,50,194,190);label(svgF,325,72,'CD4040',{fill:'var(--muted)'});
 const fBox=[],fTxt=[];
@@ -1152,7 +1152,7 @@ $('f-sound').addEventListener('click',()=>setFSound(!fOn));
 // ---------- Board G: XOR 64 steps ----------
 const chG=n=>{n=((n%64)+64)%64;return (n&7)^(n>>3&7);};
 const svgG=$('g-board');
-title(svgG,95,'1. שעון');title(svgG,325,'2. מונה');title(svgG,490,'3. שלושה שערי XOR');title(svgG,660,'4. בורר');title(svgG,830,'5. נורות');
+title(svgG,95,'1. שעון');title(svgG,325,'2. מחלק תדר');title(svgG,490,'3. שלושה שערי XOR');title(svgG,660,'4. בורר');title(svgG,830,'5. נורות');
 const clkG=clockBlock(svgG,true);
 block(svgG,222,50,206,190);label(svgG,325,72,'CD4040',{fill:'var(--muted)'});
 const gBox=[],gTxt=[];
@@ -1229,7 +1229,7 @@ $('g-sound').addEventListener('click',()=>setGSound(!gOn));
 // ---------- Board H: forward-backward ----------
 const chH=n=>{n=((n%16)+16)%16;return (n&7)^((n>>3&1)?7:0);};
 const svgH=$('h-board');
-title(svgH,95,'1. שעון');title(svgH,325,'2. מונה');title(svgH,490,'3. שלושה שערי XOR');title(svgH,660,'4. בורר');title(svgH,830,'5. נורות');
+title(svgH,95,'1. שעון');title(svgH,325,'2. מחלק תדר');title(svgH,490,'3. שלושה שערי XOR');title(svgH,660,'4. בורר');title(svgH,830,'5. נורות');
 const clkH=clockBlock(svgH,true);
 block(svgH,240,50,170,190);label(svgH,325,72,'CD4040',{fill:'var(--muted)'});
 const hBox=[],hTxt=[];
@@ -1452,7 +1452,7 @@ let last=performance.now();
 function frame(now){const dt=Math.min(0.05,(now-last)/1000);last=now;
   const s={a:simA,b:simB,c:simC,d:simD,e:simE,f:simF,g:simG,h:simH}[active];
   if(!s.paused)s.phase+=dt/s.period();
-  if(active==='a'){boardA();drawTiming(ctx['a-timing'],simA,['CLK','Q1 → LED1','Q2 → LED2','Q3 → LED3','ספירה']);}
+  if(active==='a'){boardA();drawTiming(ctx['a-timing'],simA,['CLK','Q1 → LED1','Q2 → LED2','Q3 → LED3','מספר']);}
   else if(active==='c'){boardC();drawPitch(ctx['c-pitch'],simC);}
   else if(active==='d'){boardD();drawDCV(ctx['d-cv'],simD);}
   else if(active==='e'){boardE();drawTimingE(ctx['e-timing'],simE);}
