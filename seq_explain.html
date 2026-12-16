@@ -160,7 +160,7 @@ dd{margin:2px 0 0}
     <section class="module">
       <h2>דיאגרמת תזמון <span class="en">(Timing diagram)</span></h2>
       <p class="hint">כל יציאה של מחלק התדר משתנה במחצית הקצב של היציאה שלפניה. Q1 משתנה בכל פעם שהשעון עובר ממתח גבוה לנמוך.</p>
-      <div class="btns" style="margin-bottom:6px"><button class="bits-toggle" aria-pressed="false">הצגת 0 ו־1</button><button class="vert-toggle" aria-pressed="false">תצוגה מאונכת</button></div>
+      <div class="btns" style="margin-bottom:6px"><button class="bits-toggle" aria-pressed="false">הצגת 0 ו־1</button></div>
       <div class="cvs"><canvas id="a-timing" height="250"></canvas></div>
     </section>
 
@@ -238,7 +238,7 @@ dd{margin:2px 0 0}
     <section class="module">
       <h2>דיאגרמת תזמון <span class="en">(Timing diagram)</span></h2>
       <p class="hint">כל יציאה של מחלק התדר משתנה במחצית הקצב של היציאה שלפניה. Q1 משתנה בכל פעם שהשעון עובר ממתח גבוה לנמוך.</p>
-      <div class="btns" style="margin-bottom:6px"><button class="bits-toggle" aria-pressed="false">הצגת 0 ו־1</button><button class="vert-toggle" aria-pressed="false">תצוגה מאונכת</button></div>
+      <div class="btns" style="margin-bottom:6px"><button class="bits-toggle" aria-pressed="false">הצגת 0 ו־1</button></div>
       <div class="cvs"><canvas id="b-timing" height="250"></canvas></div>
     </section>
 
@@ -1347,44 +1347,7 @@ function stepLine(c,x0,w,n,fn,yOf,tMax=1){let prev=null;c.beginPath();
 let showBits=false;
 document.querySelectorAll('.bits-toggle').forEach(b=>b.addEventListener('click',()=>{showBits=!showBits;
   document.querySelectorAll('.bits-toggle').forEach(x=>{x.setAttribute('aria-pressed',showBits);x.textContent=showBits?'הסתרת 0 ו־1':'הצגת 0 ו־1';});}));
-let vertTiming=false;
-document.querySelectorAll('.vert-toggle').forEach(b=>b.addEventListener('click',()=>{vertTiming=!vertTiming;
-  document.querySelectorAll('.vert-toggle').forEach(x=>{x.setAttribute('aria-pressed',vertTiming);x.textContent=vertTiming?'תצוגה אופקית':'תצוגה מאונכת';});
-  ['a-timing','b-timing'].forEach(id=>$(id).setAttribute('height',vertTiming?520:250));resize();}));
-function stepLineV(c,y0,h,n,fn,xOf){let prev=null;c.beginPath();
-  for(let i=0;i<=n;i++){const y=y0+h*i/n,v=fn(i/n);
-    if(prev===null)c.moveTo(xOf(v),y);else if(v!==prev){c.lineTo(xOf(prev),y);c.lineTo(xOf(v),y);}else c.lineTo(xOf(v),y);prev=v;}
-  c.stroke();}
-function drawTimingV(c,s,names){
-  // columns left to right: number, Q3, Q2, Q1, CLK  (Q1 on the right, like a binary number)
-  const W=c._w,H=c._h,top=34,bot=8,h=H-top-bot,span=12,p0=Math.max(0,s.phase-span),pEnd=p0+span,cw=W/5,pad=Math.min(14,cw*0.18);
-  const yOf=p=>top+(p-p0)/span*h;
-  c.clearRect(0,0,W,H);
-  const cols=[[names[4],null,null],[names[3],p=>countAt(p)>>2&1,css('--hi')],[names[2],p=>countAt(p)>>1&1,css('--hi')],[names[1],p=>countAt(p)&1,css('--hi')],[names[0],p=>clkAt(p),css('--clk')]];
-  c.strokeStyle=css('--grid');c.lineWidth=1;c.beginPath();
-  for(let k=Math.ceil(p0-DUTY);k+DUTY<=pEnd;k++){if(k+DUTY<p0)continue;const y=yOf(k+DUTY);c.moveTo(0,y);c.lineTo(W,y);}c.stroke();
-  c.textBaseline='middle';c.textAlign='center';c.font=(cw<90?'11px':'12px')+' Rubik, Arial';
-  cols.forEach(([n],i)=>{c.fillStyle=css('--muted');c.fillText(n,i*cw+cw/2,14);});
-  // one row per step; in each cell the pulse points upward (high = 1)
-  c.save();c.beginPath();c.rect(0,top,W,h);c.clip();c.lineWidth=2.2;c.lineJoin='round';
-  for(let k=Math.floor(p0-DUTY)-1;k<=pEnd;k++){const ya=yOf(k+DUTY),yb2=yOf(k+1+DUTY);if(yb2<top||ya>top+h)continue;
-    const rh=yb2-ya,yT=ya+rh*0.22,yB=yb2-rh*0.22,n=countAt(k+DUTY+0.01);
-    [3,2,1].forEach((r,i)=>{const x0=(i+1)*cw,xl=x0+pad,xr=x0+cw-pad,ww=xr-xl,v=(n>>(r-1))&1;
-      c.strokeStyle=css('--hi');c.beginPath();c.moveTo(xl,yB);
-      if(v){c.lineTo(xl+ww*0.12,yB);c.lineTo(xl+ww*0.12,yT);c.lineTo(xr-ww*0.12,yT);c.lineTo(xr-ww*0.12,yB);}
-      c.lineTo(xr,yB);c.stroke();});
-    const x0=4*cw,xl=x0+pad,xr=x0+cw-pad,xm=xl+(xr-xl)*(1-DUTY);
-    c.strokeStyle=css('--clk');c.beginPath();c.moveTo(xl,yB);c.lineTo(xm,yB);c.lineTo(xm,yT);c.lineTo(xr,yT);c.lineTo(xr,yB);c.stroke();}
-  c.restore();
-  c.font=(cw<90?'11px':'12px')+' Rubik, Arial';
-  for(let k=Math.floor(p0-DUTY)-1;k<=pEnd;k++){const a=Math.max(p0,k+DUTY),b=Math.min(pEnd,k+1+DUTY);if(b-a<0.15)continue;
-    const n=countAt(k+DUTY+0.01),y=(yOf(a)+yOf(b))/2;
-    c.fillStyle=css('--ink');c.font=(b-a<0.35?'500 11px':'500 14px')+' Rubik, Arial';c.fillText(mod8(n),cw/2,y);
-    if(showBits){c.font='600 13px Rubik, Arial';[3,2,1].forEach((r,i)=>c.fillText((n>>(r-1))&1,(i+1)*cw+cw/2,y));}}
-  if(s.phase<pEnd-0.02){const y=yOf(s.phase);c.save();c.strokeStyle=css('--ink');c.globalAlpha=0.55;c.lineWidth=1.5;c.setLineDash([4,4]);c.beginPath();c.moveTo(0,y);c.lineTo(W,y);c.stroke();c.restore();}
-}
 function drawTiming(c,s,names){
-  if(vertTiming)return drawTimingV(c,s,names);
   const W=c._w,H=c._h,L=86,R=12,w=W-L-R,span=12,p0=Math.max(0,s.phase-span),pEnd=p0+span,rh=44,top=10;
   c.clearRect(0,0,W,H);
   const defs=[[names[0],p=>clkAt(p),css('--clk')],[names[1],p=>countAt(p)&1,css('--hi')],[names[2],p=>countAt(p)>>1&1,css('--hi')],[names[3],p=>countAt(p)>>2&1,css('--hi')]];
