@@ -290,12 +290,12 @@ th{font-weight:500;color:var(--mute)}
 <li><b><span class="en">VCA</span> לפני הפיצול.</b> שני הערוצים של <span class="en">Optomix</span> כבר תפוסים בתנועה, אז שמים <span class="en">VCA</span> נוסף בין <span class="en">DPO</span> לבין הפיצול לשני הערוצים. ה־<span class="en">VCA</span> קובע אם בכלל יש צליל, וה־<span class="en">Optomix</span> קובע איפה הוא.</li>
 <li><b>מעטפת מערוץ 4.</b> <span class="en">CH4</span> של <span class="en">Maths</span> לא במחזוריות. בכל טריגר הוא עולה מהר (<span class="en">Rise</span> קצר) ויורד לאט (<span class="en">Fall</span>). היציאה שלו פותחת את ה־<span class="en">VCA</span>, אז כל טריגר הוא צליל שמתחיל חזק ודועך.</li>
 <li><b>הטריגר מגיע מהתנועה.</b> יציאת <span class="en">EOR</span> של <span class="en">CH1</span> נכנסת ל־<span class="en">Trig in</span> של <span class="en">CH4</span>. <span class="en">EOR</span> עולה ברגע ש־<span class="en">CH1</span> מגיע לסוף העלייה, כלומר ל־8V. בדיוק ברגע הזה <span class="en">Optomix</span> 1 פתוח לגמרי ו־<span class="en">SUM</span> ב־0V, אז הצליל נמצא כולו ברמקול A. ה־<span class="en">Attenuverter</span> של <span class="en">CH4</span> באמצע, כדי שהמעטפת לא תיכנס ל־<span class="en">SUM</span>.</li>
-<li><b>מה שומעים.</b> בכל מחזור של <span class="en">CH1</span> יש צליל אחד: הוא מתחיל חזק ב־A, ובזמן שהוא דועך הוא נוסע לכיוון B (ה־<span class="en">Fall</span> של <span class="en">CH1</span>). אם ה־<span class="en">Fall</span> של <span class="en">CH4</span> ארוך מספיק, שומעים אותו מגיע עד B. אפשר גם ללחוץ „<span class="en">Trig ▸ CH4</span>” כדי להוסיף צליל בכל רגע.</li>
+<li><b>מה שומעים.</b> בכל מחזור של <span class="en">CH1</span> יש צליל אחד: הוא מתחיל חזק ב־A, ובזמן שהוא דועך הוא נוסע לכיוון B (ה־<span class="en">Fall</span> של <span class="en">CH1</span>). כדי שהצליל יגיע עד B, ה־<span class="en">Fall</span> של <span class="en">CH4</span> צריך להיות ארוך יותר מה־<span class="en">Fall</span> של <span class="en">CH1</span>. אם הוא קצר יותר, הצליל דועך לגמרי באמצע הדרך. אפשר גם ללחוץ „<span class="en">Trig ▸ CH4</span>” כדי להוסיף צליל בכל רגע.</li>
 </ol>
 </details>
 <details class="s4"><summary><h2>נסו · שלב 4</h2></summary>
 <ul>
-<li>שנו את ה־<span class="en">Fall</span> של <span class="en">CH4</span>: קצר נותן צלילים קצרים ויבשים, ארוך נותן צלילים שנמשכים ונוסעים בזמן שהם דועכים.</li>
+<li>שנו את ה־<span class="en">Fall</span> של <span class="en">CH4</span>: אם הוא קצר מה־<span class="en">Fall</span> של <span class="en">CH1</span>, הצליל נגמר לפני שהוא מגיע ל־B ונשמע רק בצד של A. כשהוא ארוך יותר (ברירת המחדל כאן), שומעים את הצליל נוסע עד B תוך כדי דעיכה.</li>
 <li>שנו את ה־<span class="en">Rise</span> וה־<span class="en">Fall</span> של <span class="en">CH1</span>: שניהם יחד קובעים כמה זמן עובר בין צליל לצליל, וה־<span class="en">Fall</span> לבדו קובע כמה מהר הצליל נוסע מ־A ל־B.</li>
 <li>הגדילו את ה־<span class="en">Rise</span> של <span class="en">CH4</span>: הצליל נכנס בהדרגה במקום להתחיל בבת אחת.</li>
 </ul>
@@ -493,7 +493,7 @@ $('manR').addEventListener('input',e=>setManual(+e.target.value));
 $('pause').onclick=togglePause;
 addEventListener('keydown',e=>{if(e.code==='Space'&&!e.target.closest('button,.knob,input')){e.preventDefault();togglePause()}});
 function setStage(n){P.stage=n;const b3=n===3||n===5;for(const k of[1,2,3,4,5])document.body.classList.toggle('st'+k,n===k);document.body.classList.toggle('b3',b3);document.body.classList.toggle('env',n>=4);
-  knobs.att4(n===2?1:0);knobs.att3(b3?-1:0);knobs.att2(b3?1:.8);if(n>=4){knobs.r4(.12);knobs.f4(.62)}else if(n===2){knobs.r4(.25);knobs.f4(.5)}
+  knobs.att4(n===2?1:0);knobs.att3(b3?-1:0);knobs.att2(b3?1:.8);if(n===4){knobs.r4(.12);knobs.f4(.72)}else if(n===5){knobs.r4(.12);knobs.f4(.62)}else if(n===2){knobs.r4(.25);knobs.f4(.5)}
   $('manR').max=b3?10:8;$('offT').textContent=b3?'+10V':'+8V';{const nb=[...document.querySelectorAll('#kATT .kn .nm')].find(e=>e.textContent.startsWith('2 ·'));if(nb&&nb.firstChild)nb.firstChild.textContent=b3?'2 · +10V ':'2 · +8V '}$('manN').textContent=b3?'Wogglebug':'CH1';$('r1c').textContent=b3?'Wogglebug':'יציאת CH1';lanes();trail=[];
   for(const b of document.querySelectorAll('#tabs button'))b.setAttribute('aria-pressed',+b.dataset.s===n);
   if(P.paused)setManual(+$('manR').value);else if(typeof prefill==='function')prefill()}
