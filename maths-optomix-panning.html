@@ -101,7 +101,7 @@ th{font-weight:500;color:var(--mute)}
 <div>
 <h1>שליטה בסאונד במרחב</h1>
 <p class="lede s1">פאץ' 1 (בסיסי): <span class="en">Maths</span> מזיז צליל אחד בין שני רמקולים בעזרת שני ערוצים של <span class="en">Optomix</span></p>
-<p class="lede s4">פאץ' 4: הפאץ' הבסיסי, ועכשיו הצליל לא נשמע כל הזמן. מעטפת מערוץ 4 של <span class="en">Maths</span> פותחת <span class="en">VCA</span> לפני ה־<span class="en">Optomix</span>, והצליל דועך</p>
+<p class="lede s4">פאץ' 4: הפאץ' הבסיסי, ועכשיו הצליל לא נשמע כל הזמן. מעטפת מערוץ 4 של <span class="en">Maths</span>, שמופעלת מ־<span class="en">EOR</span> של ערוץ 1, פותחת <span class="en">VCA</span> לפני ה־<span class="en">Optomix</span>, והצליל דועך</p>
 <p class="lede s5">פאץ' 5: הפאץ' של ה־<span class="en">Wogglebug</span> עם מעטפת. כל קפיצה למקום חדש היא גם צליל חדש שדועך</p>
 <p class="lede s3">פאץ' 3 (מערכת קטנה): מתח אקראי מ־<span class="en">Wogglebug</span> מקפיץ את הצליל למקומות אקראיים בין שני הרמקולים</p>
 <p class="lede s2">פאץ' 2: אותה תנועה בין הרמקולים, ועכשיו ערוץ 4 של <span class="en">Maths</span> מוסיף מעטפות קצרות שמשנות גם את הצליל עצמו</p>
@@ -154,11 +154,7 @@ th{font-weight:500;color:var(--mute)}
 <circle cx="90" cy="472" r="13" fill="#2f63c8" stroke="#222" stroke-width="1.2"/><line id="fk_w" data-c="90 472" x1="90" y1="472" x2="90" y2="461" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><text x="90" y="496" text-anchor="middle" font-size="7.5" fill="#333">SPEED</text>
 <circle cx="150" cy="470" r="8" fill="#bdbdb8" stroke="#555"/><circle cx="150" cy="470" r="4" fill="#111"/><text x="150" y="490" text-anchor="middle" font-size="7.5" fill="#333" font-weight="700">STEPPED</text>
 </g>
-<!-- clock for tab 4 -->
-<g class="s4"><rect x="30" y="420" width="100" height="60" rx="4" fill="#dcdcd8" stroke="#9a9a95"/>
-<text x="80" y="440" text-anchor="middle" font-size="12" font-weight="700" fill="#2a2a2a" letter-spacing="1">CLOCK</text>
-<circle id="clkLed" cx="48" cy="462" r="4" fill="#30c050"/>
-<circle cx="110" cy="462" r="8" fill="#bdbdb8" stroke="#555"/><circle cx="110" cy="462" r="4" fill="#111"/><text x="110" y="477" text-anchor="middle" font-size="7" fill="#333">OUT</text></g>
+
 <!-- Wogglebug clock out for tab 5 -->
 <g class="s5"><circle cx="122" cy="470" r="7" fill="#bdbdb8" stroke="#555"/><circle cx="122" cy="470" r="3.5" fill="#111"/><text x="122" y="458" text-anchor="middle" font-size="6.5" fill="#333">CLK</text></g>
 <!-- VCA for tabs 4, 5 -->
@@ -190,7 +186,7 @@ th{font-weight:500;color:var(--mute)}
 <path d="M482 487C540 480 410 170 458 136" stroke="#8a8a8a" stroke-width="5"/>
 <path d="M482 487C520 470 420 330 458 306" stroke="#8a8a8a" stroke-width="5"/>
 <path id="cE" d="M244 350C250 470 400 530 458 487" stroke="#e0a43c" stroke-width="6"/></g>
-<path class="s4" id="cK" d="M110 462C320 480 330 40 249 75" stroke="#1fae4a" stroke-width="5" stroke-dasharray="8 5"/>
+<path class="s4" id="cK" d="M38 350C30 470 330 470 304 300S262 50 249 75" stroke="#1fae4a" stroke-width="5" stroke-dasharray="8 5"/>
 <path class="s5" id="cK5" d="M122 470C300 520 345 30 249 75" stroke="#1fae4a" stroke-width="5" stroke-dasharray="8 5"/>
 <path id="oA" d="M532 167H640" stroke="#169a78" stroke-width="5" marker-end="url(#ar)"/>
 <path id="oB" d="M532 337H640" stroke="#BA7517" stroke-width="5" marker-end="url(#ar)"/>
@@ -228,7 +224,7 @@ th{font-weight:500;color:var(--mute)}
 </div>
 <div class="mod"><span class="screw a"></span><span class="screw b"></span><h2>Maths Attenuverters <small>· → SUM</small></h2><div class="knobs" id="kATT"></div></div>
 <div class="mod ch4m"><span class="screw a"></span><span class="screw b"></span><h2>Maths CH4 <small class="s2">· Cycle ON</small><small class="e45">· envelope → VCA</small></h2><div class="knobs" id="kCH4"></div><div class="cyc e45"><button id="trig4">Trig ▸ CH4</button></div></div>
-<div class="mod s4"><span class="screw a"></span><span class="screw b"></span><h2>Clock <small>· → CH4 Trig</small></h2><div class="knobs" id="kCLK"></div></div>
+
 <div class="mod"><span class="screw a"></span><span class="screw b"></span><h2>DPO <small>· Final</small></h2><div class="knobs" id="kDPO"></div>
 <div class="cyc s2" role="group" aria-label="מה נכנס ל־Shape in" id="shSrc"><button data-v="or" aria-pressed="true">Shape ← OR out</button><button data-v="ch4" aria-pressed="false">Shape ← CH4 out</button></div></div>
 <div class="mod w3" id="wogMod"><span class="screw a"></span><span class="screw b"></span><h2>Wogglebug <small>· Stepped out</small></h2><div class="knobs" id="kWOG"></div></div>
@@ -293,14 +289,14 @@ th{font-weight:500;color:var(--mute)}
 <li><b>התנועה לא השתנתה.</b> <span class="en">CH1</span>, <span class="en">SUM</span> ושני הערוצים של <span class="en">Optomix</span> מזיזים את הצליל בין A ל־B בדיוק כמו בשלב 1.</li>
 <li><b><span class="en">VCA</span> לפני הפיצול.</b> שני הערוצים של <span class="en">Optomix</span> כבר תפוסים בתנועה, אז שמים <span class="en">VCA</span> נוסף בין <span class="en">DPO</span> לבין הפיצול לשני הערוצים. ה־<span class="en">VCA</span> קובע אם בכלל יש צליל, וה־<span class="en">Optomix</span> קובע איפה הוא.</li>
 <li><b>מעטפת מערוץ 4.</b> <span class="en">CH4</span> של <span class="en">Maths</span> לא במחזוריות. בכל טריגר הוא עולה מהר (<span class="en">Rise</span> קצר) ויורד לאט (<span class="en">Fall</span>). היציאה שלו פותחת את ה־<span class="en">VCA</span>, אז כל טריגר הוא צליל שמתחיל חזק ודועך.</li>
-<li><b>מאיפה הטריגר.</b> בדף יש שעון פשוט שנכנס ל־<span class="en">Trig in</span> של <span class="en">CH4</span>, ואפשר גם ללחוץ „<span class="en">Trig ▸ CH4</span>”. בכיתה אפשר להשתמש בכל מקור של שער או טריגר. ה־<span class="en">Attenuverter</span> של <span class="en">CH4</span> באמצע, כדי שהמעטפת לא תיכנס ל־<span class="en">SUM</span> ותזיז את רמקול B.</li>
-<li><b>מה שומעים.</b> הצלילים יוצאים בכל פעם ממקום אחר, כי <span class="en">CH1</span> ממשיך לנוע ביניהם. השעון ו־<span class="en">CH1</span> לא מסונכרנים, אז המיקום של כל צליל משתנה.</li>
+<li><b>הטריגר מגיע מהתנועה.</b> יציאת <span class="en">EOR</span> של <span class="en">CH1</span> נכנסת ל־<span class="en">Trig in</span> של <span class="en">CH4</span>. <span class="en">EOR</span> עולה ברגע ש־<span class="en">CH1</span> מגיע לסוף העלייה, כלומר ל־8V. בדיוק ברגע הזה <span class="en">Optomix</span> 1 פתוח לגמרי ו־<span class="en">SUM</span> ב־0V, אז הצליל נמצא כולו ברמקול A. ה־<span class="en">Attenuverter</span> של <span class="en">CH4</span> באמצע, כדי שהמעטפת לא תיכנס ל־<span class="en">SUM</span>.</li>
+<li><b>מה שומעים.</b> בכל מחזור של <span class="en">CH1</span> יש צליל אחד: הוא מתחיל חזק ב־A, ובזמן שהוא דועך הוא נוסע לכיוון B (ה־<span class="en">Fall</span> של <span class="en">CH1</span>). אם ה־<span class="en">Fall</span> של <span class="en">CH4</span> ארוך מספיק, שומעים אותו מגיע עד B. אפשר גם ללחוץ „<span class="en">Trig ▸ CH4</span>” כדי להוסיף צליל בכל רגע.</li>
 </ol>
 </details>
 <details class="s4"><summary><h2>נסו · שלב 4</h2></summary>
 <ul>
 <li>שנו את ה־<span class="en">Fall</span> של <span class="en">CH4</span>: קצר נותן צלילים קצרים ויבשים, ארוך נותן צלילים שנמשכים ונוסעים בזמן שהם דועכים.</li>
-<li>האטו את השעון והאיצו את <span class="en">CH1</span>: כל צליל בודד נשמע נוסע בחדר תוך כדי הדעיכה.</li>
+<li>שנו את ה־<span class="en">Rise</span> וה־<span class="en">Fall</span> של <span class="en">CH1</span>: שניהם יחד קובעים כמה זמן עובר בין צליל לצליל, וה־<span class="en">Fall</span> לבדו קובע כמה מהר הצליל נוסע מ־A ל־B.</li>
 <li>הגדילו את ה־<span class="en">Rise</span> של <span class="en">CH4</span>: הצליל נכנס בהדרגה במקום להתחיל בבת אחת.</li>
 </ul>
 </details>
@@ -346,7 +342,7 @@ th{font-weight:500;color:var(--mute)}
 <tr class="e45"><td><i class="dot" style="background:#8a8a8a"></i></td><td class="en">VCA out</td><td class="en">Optomix ch 1 in</td></tr>
 <tr class="e45"><td></td><td></td><td class="en">→ Optomix ch 2 in</td></tr>
 <tr class="e45"><td><i class="dot" style="background:#e0a43c"></i></td><td class="en">Maths ch 4 out</td><td class="en">VCA cv in</td></tr>
-<tr class="s4"><td><i class="dot" style="background:#1fae4a"></i></td><td class="en">Clock out</td><td class="en">Maths ch 4 trig in</td></tr>
+<tr class="s4"><td><i class="dot" style="background:#1fae4a"></i></td><td class="en">Maths ch 1 EOR</td><td class="en">Maths ch 4 trig in</td></tr>
 <tr class="s5"><td><i class="dot" style="background:#1fae4a"></i></td><td class="en">Wogglebug clock out</td><td class="en">Maths ch 4 trig in</td></tr>
 <tr class="no3"><td><i class="dot" style="background:#e2553a"></i></td><td class="en">Maths ch 1 out</td><td class="en">Optomix ch 1 ctrl in</td></tr>
 <tr class="w3"><td><i class="dot" style="background:#2fa6c9"></i></td><td class="en">Wogglebug Stepped out</td><td class="en">Optomix ch 1 ctrl in</td></tr>
@@ -394,13 +390,12 @@ const M={st:1,ph:0,             // st: 0 idle, 1 rise, 2 fall
   step(dt){
     if(B3()){this.ph=0;this.st=0;return}        // tabs 3, 5: CH1 off
     if(this.st===0&&P.cycle)this.st=1;
-    if(this.st===1){this.ph+=dt/T(P.rise);if(this.ph>=1){this.ph=1;this.st=2}}
+    if(this.st===1){this.ph+=dt/T(P.rise);if(this.ph>=1){this.ph=1;this.st=2;if(P.stage===4)M4.trig()}}   // end of rise: EOR goes high; tab 4 patches EOR to CH4 trig
     else if(this.st===2){this.ph-=dt/T(P.fall);if(this.ph<=0){this.ph=0;this.st=P.cycle?1:0}}}};
 // Wogglebug Stepped out: a new random 0..10V value on every internal clock tick
 const WB={v:5,t:0,tick:0,step(dt){if(!B3())return;this.t+=dt;const per=1/wHz(P.wspd);if(this.t>=per){this.t-=per;this.v=10*Math.random();this.tick=1;if(P.stage===5)M4.trig()}}};   // tab 5: the same clock triggers CH4
 // plain clock for tab 4 -> CH4 trig
 const cHz=v=>.2*Math.pow(50,v);
-const CK={t:0,tick:0,step(dt){if(P.stage!==4)return;this.t+=dt;const per=1/cHz(P.crate);if(this.t>=per){this.t-=per;this.tick=1;M4.trig()}}};
 const wHz=v=>.2*Math.pow(100,v);   // Speed knob -> clock 0.2 .. 20 Hz
 // CH4: short envelopes, cycling only in stage 2
 const M4={ph:0,st:0,trig(){this.st=1},step(dt){const cyc=P.stage===2;
@@ -428,7 +423,7 @@ function osc(ph,sp,fp){const t=2*Math.PI*ph,s=Math.sin(t),spk=Math.sign(s)*Math.
 function push(t,v){const g=ENV()?clamp(v.ch4/FULL,0,1):1;hist.push({t,ch1:v.ch1,sum:v.sum,shp:v.shp,env:v.ch4,a:V.a*g,b:V.b*g});if(hist.length>30000)hist.splice(0,hist.length-30000)}
 function process(e){const L=e.outputBuffer.getChannelData(0),R=e.outputBuffer.getChannelData(1),sr=ctx.sampleRate,dt=1/sr;
   const f=hz(P.pitch),run=!P.paused;                 // pause freezes Maths (the motion); the sound keeps playing where it is
-  for(let n=0;n<L.length;n++){if(run){M.step(dt);M4.step(dt);WB.step(dt);CK.step(dt)}const v=volts();vac(dt,clamp(v.ch1/FULL,0,1),clamp(v.sum/FULL,0,1));
+  for(let n=0;n<L.length;n++){if(run){M.step(dt);M4.step(dt);WB.step(dt);}const v=volts();vac(dt,clamp(v.ch1/FULL,0,1),clamp(v.sum/FULL,0,1));
     V.osc=(V.osc+f*dt)%1;
     let y=P.stage===2?osc(V.osc,clamp(P.sp+1.6*v.shp/10,0,2),clamp(P.fp+.7*v.ch1/FULL,0,1)):osc(V.osc,1.5,.3);   // stage 2: Shape in <- OR/CH4, Fold in <- CH1
     if(ENV())y*=clamp(v.ch4/FULL,0,1);   // tabs 4, 5: the VCA, opened by the CH4 envelope
@@ -447,7 +442,7 @@ $('snd').onclick=()=>{if(!init())return;on=!on;ctx.resume().catch(()=>{});master
 // when the audio is not running, the page still animates from the same model
 let last=null;
 function simulate(now){if(P.paused||last===null){last=now;return}let d=Math.min(.1,(now-last)/1000);last=now;
-  const N=Math.ceil(d/.0005),dt=d/N;for(let i=0;i<N;i++){M.step(dt);M4.step(dt);WB.step(dt);CK.step(dt);const v=volts();vac(dt,clamp(v.ch1/FULL,0,1),clamp(v.sum/FULL,0,1));simT+=dt;if(i%4===0)push(simT,v)}}
+  const N=Math.ceil(d/.0005),dt=d/N;for(let i=0;i<N;i++){M.step(dt);M4.step(dt);WB.step(dt);const v=volts();vac(dt,clamp(v.ch1/FULL,0,1),clamp(v.sum/FULL,0,1));simT+=dt;if(i%4===0)push(simT,v)}}
 
 // ---------- knobs ----------
 const pct=v=>Math.round(v*100)+'%',bip=v=>(v>0?'+':'')+Math.round(v*100)+'%';
@@ -460,7 +455,6 @@ const KN=[
  ['kATT','att2','2 · +8V',-1,1,.8,bip,true],
  ['kATT','att3','3 · Wogglebug',-1,1,0,bip,true,'w3'],
  ['kATT','att4','4 · CH4',-1,1,0,bip,true,'s2'],
- ['kCLK','crate','Rate',0,1,.4,v=>cHz(v).toFixed(2)+' Hz'],
  ['kCH4','r4','Rise',0,1,.25,v=>pct(v)+' · '+secs(T(v))],
  ['kCH4','f4','Fall',0,1,.5,v=>pct(v)+' · '+secs(T(v))],
  ['kDPO','pitch','Pitch',0,1,.45,v=>Math.round(hz(v))+' Hz'],
@@ -581,7 +575,7 @@ function tick(now){
   $('r1').textContent=h.ch1.toFixed(1)+'V';$('rS').textContent=h.sum.toFixed(1)+'V';$('rA').textContent=Math.round(h.a*100)+'%';$('rB').textContent=Math.round(h.b*100)+'%';
   {const r=Math.round(clamp(h.ch1,0,8));if(r!==curRow){curRow=r;for(const tr of document.querySelectorAll('.vt tr[data-v]'))tr.classList.toggle('cur',+tr.dataset.v===r)}}
   if(P.stage===2){const o=h.shp==null?0:h.shp;$('vOT').textContent=(P.shSrc==='or'?'OR ':'CH4 ')+o.toFixed(1)+'V';$('cOr').setAttribute('stroke-opacity',.35+.65*o/10);$('cF').setAttribute('stroke-opacity',.35+.65*h.ch1/10);$('led4').setAttribute('fill-opacity',.15+.85*M4.ph)}
-  $('vAT').textContent=(B3()?'WOG ':'CH1 ')+h.ch1.toFixed(1)+'V';if(ENV()){const e=h.env||0;$('vET').textContent='ENV '+e.toFixed(1)+'V';$('cE').setAttribute('stroke-opacity',.35+.65*e/FULL);$('vcaG').setAttribute('fill-opacity',.1+.9*e/FULL);if(CK.tick){CK.tick=0;$('clkLed').setAttribute('fill-opacity',1)}else $('clkLed').setAttribute('fill-opacity',Math.max(.15,+($('clkLed').getAttribute('fill-opacity')||1)*.85))}
+  $('vAT').textContent=(B3()?'WOG ':'CH1 ')+h.ch1.toFixed(1)+'V';if(ENV()){const e=h.env||0;$('vET').textContent='ENV '+e.toFixed(1)+'V';$('cE').setAttribute('stroke-opacity',.35+.65*e/FULL);$('vcaG').setAttribute('fill-opacity',.1+.9*e/FULL)}
   if(B3()){$('cW').setAttribute('stroke-opacity',.35+.65*h.ch1/10);$('cW3').setAttribute('stroke-opacity',.35+.65*h.ch1/10);if(WB.tick){WB.tick=0;$('wogLed').setAttribute('fill-opacity',1)}else $('wogLed').setAttribute('fill-opacity',Math.max(.15,+($('wogLed').getAttribute('fill-opacity')||1)*.85))}$('vST').textContent='SUM '+h.sum.toFixed(1)+'V';
   $('cA').setAttribute('stroke-opacity',.35+.65*h.ch1/FULL);$('cS').setAttribute('stroke-opacity',.35+.65*clamp(Math.abs(h.sum)/10,0,1));
   $('lpg1').setAttribute('fill-opacity',.1+.9*h.a);$('lpg2').setAttribute('fill-opacity',.1+.9*h.b);
@@ -610,7 +604,7 @@ $('theme').onclick=()=>applyTheme(document.documentElement.getAttribute('data-th
 
 for(const[,k,,,,def]of KN)knobs[k](def);
 document.body.classList.add('st1');
-function prefill(){hist.length=0;const dt=.0005;for(let i=0,N=WIN()/dt;i<N;i++){M.step(dt);M4.step(dt);WB.step(dt);CK.step(dt);const v=volts();vac(dt,clamp(v.ch1/FULL,0,1),clamp(v.sum/FULL,0,1));simT+=dt;if(i%4===0)push(simT,v)}}
+function prefill(){hist.length=0;const dt=.0005;for(let i=0,N=WIN()/dt;i<N;i++){M.step(dt);M4.step(dt);WB.step(dt);const v=volts();vac(dt,clamp(v.ch1/FULL,0,1),clamp(v.sum/FULL,0,1));simT+=dt;if(i%4===0)push(simT,v)}}
 prefill();   // fill the scope on load, and again on each tab change
 requestAnimationFrame(()=>{fit(rc,rx);fit(sc,sx);requestAnimationFrame(tick)});
 }
