@@ -81,6 +81,8 @@ button.nm.info:hover{border-style:solid}
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.tabs button{min-height:40px}
 .m2-only{display:none}body.m2 .m2-only{display:revert}body.m2 .m1-only{display:none}
 svg .m2-only{display:none}body.m2 svg .m2-only{display:inline}body.m2 svg .m1-only{display:none}
+.doclink{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:15px;background:var(--bg)}.doclink:hover{border-color:var(--ink)}
+body.m2 .doclink.m2-only{display:inline-flex}
 .hint{font-size:13px;color:var(--mute);margin:0 0 12px}
 .txt{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:12px}
 .txt h2{color:var(--ink);font-size:18px;font-weight:700;margin:2px 0 8px}
@@ -114,10 +116,11 @@ th{font-weight:500;color:var(--mute)}
 <button class="go" id="trig" title="אפשר גם מקש רווח">טריגר ▸ CH1</button>
 <button id="snd" aria-pressed="true">צליל פועל</button>
 <button id="theme" aria-pressed="false">מצב כהה</button>
+<a class="doclink m2-only" href="https://docs.google.com/document/d/1NIW_3ko1ejw_5_iE9SkNpBrt8R4KlyZVSZran-HVP5Y/edit" target="_blank" rel="noopener">מסמך הפאץ'</a>
 </div>
 </div>
 
-<div class="tabs" role="group" aria-label="גרסה של הפאץ'" id="tabs"><button data-m="1" aria-pressed="true">1 · עם EOR (מהמדריך)</button><button data-m="2" aria-pressed="false">2 · בלי EOR</button></div>
+<div class="tabs" role="group" aria-label="גרסה של הפאץ'" id="tabs"><button data-m="2" aria-pressed="true">1 · בלי EOR</button><button data-m="1" aria-pressed="false" hidden>2 · עם EOR (מהמדריך)</button></div>
 
 <div class="main">
 <div class="mod dia"><span class="screw a"></span><span class="screw b"></span>
@@ -430,6 +433,7 @@ function setMode(m){MODE=m;LANES=m===2?LANES2:LANES1;document.body.classList.tog
   for(const b of document.querySelectorAll('#tabs button'))b.setAttribute('aria-pressed',+b.dataset.m===m);
   model=makeModel();t0=null;hist=[];A.vac2=m===2?0:1;onChange()}
 for(const b of document.querySelectorAll('#tabs button'))b.onclick=()=>setMode(+b.dataset.m);
+setMode(2);   // the no-EOR version is the default; the EOR tab is hidden for now
 
 // ---------- theme: light by default, even when the browser is dark ----------
 function applyTheme(t){document.documentElement.setAttribute('data-theme',t);const b=$('theme');b.setAttribute('aria-pressed',t==='dark');b.textContent=t==='dark'?'מצב בהיר':'מצב כהה';try{localStorage.setItem('theme',t)}catch(e){}}
