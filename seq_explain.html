@@ -1365,7 +1365,7 @@ function drawTimingV(c,s,names){
   for(let k=Math.ceil(p0-DUTY);k+DUTY<=pEnd;k++){if(k+DUTY<p0)continue;const y=yOf(k+DUTY);c.moveTo(0,y);c.lineTo(W,y);}c.stroke();
   c.textBaseline='middle';c.textAlign='center';c.font=(cw<90?'11px':'12px')+' Rubik, Arial';
   cols.forEach(([n,f,col],i)=>{const x0=i*cw;c.fillStyle=css('--muted');c.fillText(n,x0+cw/2,14);
-    if(!f)return;c.strokeStyle=col;c.lineWidth=2.2;stepLineV(c,top,h,600,t=>f(p0+span*t),v=>v?x0+cw-pad:x0+pad);});
+    if(!f)return;c.strokeStyle=col;c.lineWidth=2.2;stepLineV(c,top,h,600,t=>f(p0+span*t),v=>v?x0+pad:x0+cw-pad);});
   for(let k=Math.floor(p0-DUTY)-1;k<=pEnd;k++){const a=Math.max(p0,k+DUTY),b=Math.min(pEnd,k+1+DUTY);if(b-a<0.15)continue;
     const n=countAt(k+DUTY+0.01),y=(yOf(a)+yOf(b))/2;
     c.fillStyle=css('--ink');c.font=(b-a<0.35?'500 11px':'500 14px')+' Rubik, Arial';c.fillText(mod8(n),cw/2,y);
