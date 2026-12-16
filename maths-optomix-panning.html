@@ -418,8 +418,7 @@ const SPK={A:{x:.15,y:.22},B:{x:.85,y:.22}};
 let ctx=null,node=null,master=null,on=false,hist=[],simT=0;
 function osc(ph,sp,fp){const t=2*Math.PI*ph,s=Math.sin(t),spk=Math.sign(s)*Math.pow(Math.abs(s),.35),tri=2/Math.PI*Math.asin(s);
   let x=sp<=1?(1-sp)*s+sp*spk:(2-sp)*spk+(sp-1)*tri,v=x*(1+4*fp),i=0;while((v>1||v<-1)&&i<12){if(v>1)v=2-v;if(v<-1)v=-2-v;i++}return v}   // Final-like: shape + a little fold
-// tabs 4-5: a/b = what reaches the speakers = pan x envelope
-function push(t,v){const g=ENV()?clamp(v.ch4/FULL,0,1):1;hist.push({t,ch1:v.ch1,sum:v.sum,shp:v.shp,env:v.ch4,a:V.a*g,b:V.b*g});if(hist.length>30000)hist.splice(0,hist.length-30000)}
+function push(t,v){hist.push({t,ch1:v.ch1,sum:v.sum,shp:v.shp,env:v.ch4,a:V.a,b:V.b});if(hist.length>30000)hist.splice(0,hist.length-30000)}
 function process(e){const L=e.outputBuffer.getChannelData(0),R=e.outputBuffer.getChannelData(1),sr=ctx.sampleRate,dt=1/sr;
   const f=hz(P.pitch),run=!P.paused;                 // pause freezes Maths (the motion); the sound keeps playing where it is
   for(let n=0;n<L.length;n++){if(run){M.step(dt);M4.step(dt);WB.step(dt);}const v=volts();vac(dt,clamp(v.ch1/FULL,0,1),clamp(v.sum/FULL,0,1));
@@ -570,7 +569,7 @@ let curRow=-1;
 function tick(now){
   if(!(on&&ctx&&ctx.state==='running'))simulate(now);else last=null;
   const h=hist[hist.length-1]||{ch1:0,sum:10,a:0,b:0};
-  drawRoom(h.a,h.b);drawScope();
+  {const g=ENV()?clamp((h.env||0)/FULL,0,1):1;drawRoom(h.a*g,h.b*g)}drawScope();   // the room shows what is heard: pan x envelope
   $('r1').textContent=h.ch1.toFixed(1)+'V';$('rS').textContent=h.sum.toFixed(1)+'V';$('rA').textContent=Math.round(h.a*100)+'%';$('rB').textContent=Math.round(h.b*100)+'%';
   {const r=Math.round(clamp(h.ch1,0,8));if(r!==curRow){curRow=r;for(const tr of document.querySelectorAll('.vt tr[data-v]'))tr.classList.toggle('cur',+tr.dataset.v===r)}}
   if(P.stage===2){const o=h.shp==null?0:h.shp;$('vOT').textContent=(P.shSrc==='or'?'OR ':'CH4 ')+o.toFixed(1)+'V';$('cOr').setAttribute('stroke-opacity',.35+.65*o/10);$('cF').setAttribute('stroke-opacity',.35+.65*h.ch1/10);$('led4').setAttribute('fill-opacity',.15+.85*M4.ph)}
