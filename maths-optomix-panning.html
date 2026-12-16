@@ -41,7 +41,7 @@ button:focus-visible,.knob:focus-visible{outline:3px solid var(--trem);outline-o
 .read div{background:var(--bg);border-radius:8px;padding:5px 10px}
 .read b{display:block;font-size:19px;font-weight:500;font-variant-numeric:tabular-nums;direction:ltr;text-align:right}
 .read span{font-size:13px;color:var(--mute)}
-.rack{display:grid;grid-template-columns:1.6fr 1.2fr .8fr;gap:12px;margin-bottom:6px;direction:ltr}
+.rack{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-bottom:6px;direction:ltr}
 .rack>.mod{direction:rtl}
 .rack .mod h2{color:var(--ink);font-weight:700;font-size:15px;direction:ltr;text-align:left;margin-bottom:2px}
 .rack .mod h2 small{font-weight:400;color:var(--mute);font-size:12px}
@@ -63,6 +63,8 @@ button.nm.info{font:inherit;font-size:13px;font-weight:500;min-height:0;padding:
 .kinfo[hidden]{display:none}
 .man{margin-top:8px;padding:8px 10px;background:var(--bg);border-radius:8px;border:1px solid var(--env);display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center}
 .man[hidden]{display:none}.man label{grid-column:1/-1;font-size:13px}.man input{width:100%;accent-color:var(--env)}.man b{font-variant-numeric:tabular-nums;min-width:3.5em}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.tabs button{min-height:40px}
+body:not(.st2) .s2,body.st2 .s1{display:none}
 .hint{font-size:13px;color:var(--mute);margin:0 0 12px}
 .txt{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:12px;align-items:start}
 .txt h2{color:var(--ink);font-size:18px;font-weight:700;margin:2px 0 8px}
@@ -89,9 +91,8 @@ th{font-weight:500;color:var(--mute)}
 .pop img{height:min(55vh,420px);width:auto;max-width:100%;object-fit:contain;border-radius:6px;border:1px solid var(--line);background:#fff}
 .pop .x{position:absolute;top:10px;inset-inline-end:10px;min-height:36px;padding:0 12px}
 .pop .more{display:inline-block;margin-top:12px;margin-inline-end:16px;font-size:15px}
-@media(max-width:980px){.rack{grid-template-columns:1fr 1fr}}
 @media(max-width:860px){.main,.txt{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:560px){.rack{grid-template-columns:minmax(0,1fr)}.read{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.read{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -99,7 +100,8 @@ th{font-weight:500;color:var(--mute)}
 <div class="top">
 <div>
 <h1>שליטה בסאונד במרחב</h1>
-<p class="lede">פאץ' 1 (בסיסי): <span class="en">Maths</span> מזיז צליל אחד בין שני רמקולים בעזרת שני ערוצים של <span class="en">Optomix</span></p>
+<p class="lede s1">פאץ' 1 (בסיסי): <span class="en">Maths</span> מזיז צליל אחד בין שני רמקולים בעזרת שני ערוצים של <span class="en">Optomix</span></p>
+<p class="lede s2">פאץ' 2: אותה תנועה בין הרמקולים, ועכשיו ערוץ 4 של <span class="en">Maths</span> מוסיף מעטפות קצרות שמשנות גם את הצליל עצמו</p>
 </div>
 <div class="btns">
 <button class="go" id="snd" aria-pressed="false">▸ הפעלת צליל</button>
@@ -108,6 +110,7 @@ th{font-weight:500;color:var(--mute)}
 </div>
 </div>
 
+<div class="tabs" role="group" aria-label="שלב בפאץ'" id="tabs"><button data-s="1" aria-pressed="true">1 · בסיסי</button><button data-s="2" aria-pressed="false">2 · מעטפות קצרות מערוץ 4</button></div>
 <div class="main">
 <div class="mod dia"><span class="screw a"></span><span class="screw b"></span>
 <svg id="patch" direction="ltr" viewBox="0 0 690 520" role="img" aria-label="תרשים הפאץ': DPO Final מפוצל לשני הערוצים של Optomix. יציאת CH1 של Maths לכניסת השליטה של ערוץ 1, ויציאת SUM לכניסת השליטה של ערוץ 2. כל ערוץ יוצא לרמקול אחר.">
@@ -127,11 +130,13 @@ th{font-weight:500;color:var(--mute)}
 </g>
 <g font-size="10" fill="#333" font-weight="700" text-anchor="end"><text x="140" y="104">1</text><text x="140" y="166">2</text><text x="140" y="228">3</text><text x="140" y="290">4</text></g>
 <text x="162" y="190" text-anchor="middle" font-size="8.5" fill="#555">+10V normal</text>
-<text x="72" y="380" text-anchor="middle" font-size="9" fill="#777">CH4 · Cycle OFF</text>
+<text class="s1" x="72" y="380" text-anchor="middle" font-size="9" fill="#777">CH4 · Cycle OFF</text>
+<g class="s2"><g id="m4Face"></g><g font-size="9" fill="#333" text-anchor="middle"><text x="72" y="336" font-weight="700">CH4</text><text x="50" y="374">RISE</text><text x="94" y="374">FALL</text><text x="72" y="410">CYCLE</text><text x="262" y="324" font-weight="700">OR OUT</text></g></g>
 </g>
 <!-- sum bus (inside Maths) -->
 <path d="M200 100V348H246" fill="none" stroke="#888" stroke-width="1.2" stroke-dasharray="3 3"/>
 <path d="M200 162H182M200 224H182M200 286H182M200 100H182" fill="none" stroke="#888" stroke-width="1.2" stroke-dasharray="3 3"/>
+<path class="s2" d="M200 300H246" fill="none" stroke="#888" stroke-width="1.2" stroke-dasharray="3 3"/>
 <!-- Optomix -->
 <g class="lk" data-part="opto"><title>תמונה מהמודול</title>
 <rect x="430" y="40" width="130" height="380" rx="4" fill="#dcdcd8" stroke="#9a9a95"/>
@@ -149,6 +154,8 @@ th{font-weight:500;color:var(--mute)}
 <g class="lk" data-part="dpo"><title>תמונה מהמודול</title>
 <circle cx="370" cy="478" r="32" fill="var(--bg)" stroke="var(--mute)"/>
 <text x="370" y="476" text-anchor="middle" font-size="14" font-weight="500" fill="var(--ink)">DPO</text>
+<g class="s2"><circle cx="342" cy="456" r="5" fill="#111" stroke="#555" stroke-width="2"/><circle cx="370" cy="446" r="5" fill="#111" stroke="#555" stroke-width="2"/>
+<text x="333" y="468" text-anchor="end" font-size="10" fill="var(--mute)">Shape in</text><text x="378" y="436" font-size="10" fill="var(--mute)">Fold in</text></g>
 <text id="dpoT" x="370" y="492" text-anchor="middle" font-size="11" fill="var(--mute)">Final</text></g>
 <!-- cables -->
 <g fill="none" stroke-linecap="round">
@@ -156,12 +163,15 @@ th{font-weight:500;color:var(--mute)}
 <path d="M402 478C440 478 420 420 430 380S440 306 458 306" stroke="#8a8a8a" stroke-width="5"/>
 <path id="cA" d="M262 110C330 110 340 60 380 70S420 200 458 200" stroke="#e2553a" stroke-width="6"/>
 <path id="cS" d="M262 348C330 348 360 410 390 390S430 370 458 370" stroke="#6c5fd6" stroke-width="6"/>
+<path class="s2" id="cOr" d="M262 300C320 300 320 420 342 456" stroke="#e0a43c" stroke-width="6"/>
+<path class="s2" id="cF" d="M262 110C300 118 296 250 330 300S370 400 370 446" stroke="#e2553a" stroke-width="6" stroke-dasharray="10 5"/>
 <path id="oA" d="M532 167H640" stroke="#169a78" stroke-width="5" marker-end="url(#ar)"/>
 <path id="oB" d="M532 337H640" stroke="#BA7517" stroke-width="5" marker-end="url(#ar)"/>
 </g>
 <g fill="#111"><circle cx="262" cy="110" r="3"/><circle cx="262" cy="348" r="3"/><circle cx="458" cy="136" r="3"/><circle cx="458" cy="200" r="3"/><circle cx="458" cy="306" r="3"/><circle cx="458" cy="370" r="3"/><circle cx="532" cy="167" r="3"/><circle cx="532" cy="337" r="3"/></g>
 <text id="vAT" x="340" y="58" font-size="12" font-weight="500" fill="#c2402a">0.0V</text>
-<text id="vST" x="330" y="420" font-size="12" font-weight="500" fill="#5a4ec4">10.0V</text>
+<text class="s2" id="vOT" x="214" y="342" font-size="12" font-weight="500" fill="#b07c12">10.0V</text>
+<text id="vST" x="272" y="370" font-size="12" font-weight="500" fill="#5a4ec4">10.0V</text>
 <g font-size="13" font-weight="500" text-anchor="middle"><text id="spA" x="650" y="155" fill="#169a78">A</text><text id="spB" x="650" y="325" fill="#BA7517">B</text></g>
 <g font-size="11" fill="var(--mute)" text-anchor="middle"><text x="650" y="190">L</text><text x="650" y="360">R</text></g>
 </svg>
@@ -190,13 +200,15 @@ th{font-weight:500;color:var(--mute)}
 <div class="man" id="man" hidden><label for="manR">בהשהיה: הזיזו את המתח של <span class="en">CH1</span> ביד</label>
 <input type="range" id="manR" min="0" max="10" step="0.1" value="0" dir="ltr"><b id="manV" class="en">0.0V</b></div></div>
 <div class="mod"><span class="screw a"></span><span class="screw b"></span><h2>Maths Attenuverters <small>· → SUM</small></h2><div class="knobs" id="kATT"></div></div>
-<div class="mod"><span class="screw a"></span><span class="screw b"></span><h2>DPO <small>· Final</small></h2><div class="knobs" id="kDPO"></div></div>
+<div class="mod s2"><span class="screw a"></span><span class="screw b"></span><h2>Maths CH4 <small>· Cycle ON</small></h2><div class="knobs" id="kCH4"></div></div>
+<div class="mod"><span class="screw a"></span><span class="screw b"></span><h2>DPO <small>· Final</small></h2><div class="knobs" id="kDPO"></div>
+<div class="cyc s2" role="group" aria-label="מה נכנס ל־Shape in" id="shSrc"><button data-v="or" aria-pressed="true">Shape ← OR out</button><button data-v="ch4" aria-pressed="false">Shape ← CH4 out</button></div></div>
 </div>
 <p class="hint">גוררים כפתור למעלה או למטה (או גלגלת, או חיצים במקלדת). לחיצה כפולה מחזירה לערך מהפאץ'. כדאי להקשיב באוזניות.</p>
 
 <div class="txt">
 <div class="mod"><span class="screw a"></span><span class="screw b"></span>
-<details><summary><h2>איך זה עובד</h2></summary>
+<details class="s1"><summary><h2>איך זה עובד</h2></summary>
 <ol>
 <li><b>צליל אחד, שני ערוצים.</b> יציאת <span class="en">Final</span> של <span class="en">DPO</span> מפוצלת לשתי כניסות ה־<span class="en">Signal</span> של <span class="en">Optomix</span>. כל ערוץ של <span class="en">Optomix</span> יוצא לרמקול אחר. מה שקובע איפה הצליל נשמע הוא כמה פתוח כל ערוץ.</li>
 <li><b>מתח שעולה ויורד.</b> <span class="en">CH1</span> של <span class="en">Maths</span> במצב <span class="en">Cycle</span>, ולכן הוא חוזר על עצמו כמו <span class="en">LFO</span>: עולה מ־<span class="en">0V</span> ל־<span class="en">10V</span> בזמן ה־<span class="en">Rise</span> ויורד בזמן ה־<span class="en">Fall</span>. היציאה שלו נכנסת ל־<span class="en">Ctrl</span> של ערוץ 1, אז רמקול A מתחזק כש־<span class="en">CH1</span> עולה.</li>
@@ -206,14 +218,14 @@ th{font-weight:500;color:var(--mute)}
 <li><b>התוצאה.</b> שני מתחי שליטה הפוכים: כשאחד פותח, השני סוגר. ב־<span class="en">Rise</span> הצליל נוסע מ־B אל A, וב־<span class="en">Fall</span> הוא חוזר. בצג רואים את הקווים הירוק והכתום מצטלבים.</li>
 </ol>
 </details>
-<details><summary><h2>טבלת המתחים</h2></summary>
+<details class="s1"><summary><h2>טבלת המתחים</h2></summary>
 <table class="vt" dir="ltr">
 <tr><th>CH1 (speaker A)</th><th>CH1 inverted</th><th>CH2 offset</th><th>SUM (speaker B)</th></tr>
 <tr data-v="0"><td>0V</td><td>0V</td><td>+10V</td><td>10V</td></tr><tr data-v="1"><td>1V</td><td>−1V</td><td>+10V</td><td>9V</td></tr><tr data-v="2"><td>2V</td><td>−2V</td><td>+10V</td><td>8V</td></tr><tr data-v="3"><td>3V</td><td>−3V</td><td>+10V</td><td>7V</td></tr><tr data-v="4"><td>4V</td><td>−4V</td><td>+10V</td><td>6V</td></tr><tr data-v="5"><td>5V</td><td>−5V</td><td>+10V</td><td>5V</td></tr><tr data-v="6"><td>6V</td><td>−6V</td><td>+10V</td><td>4V</td></tr><tr data-v="7"><td>7V</td><td>−7V</td><td>+10V</td><td>3V</td></tr><tr data-v="8"><td>8V</td><td>−8V</td><td>+10V</td><td>2V</td></tr><tr data-v="9"><td>9V</td><td>−9V</td><td>+10V</td><td>1V</td></tr><tr data-v="10"><td>10V</td><td>−10V</td><td>+10V</td><td>0V</td></tr>
 </table>
 <p class="note">בכל שורה <span class="en">A + B = 10V</span>. ב־<span class="en">5V</span> הצליל באמצע. השורה המודגשת היא המצב עכשיו.</p>
 </details>
-<details><summary><h2>נסו</h2></summary>
+<details class="s1"><summary><h2>נסו</h2></summary>
 <ul>
 <li>קצרו את ה־<span class="en">Rise</span> והאריכו את ה־<span class="en">Fall</span>: הצליל קופץ מהר ל־A וחוזר לאט ל־B.</li>
 <li>הזיזו את ה־<span class="en">Response</span> לכיוון <span class="en">Exp</span> או <span class="en">Log</span>: הצליל נשאר יותר זמן ליד אחד הרמקולים ועובר מהר דרך האמצע.</li>
@@ -222,6 +234,26 @@ th{font-weight:500;color:var(--mute)}
 <li>סובבו את ה־<span class="en">Rise</span> וה־<span class="en">Fall</span> לערכים קצרים מאוד: התנועה מהירה מכדי לשמוע מיקום, והיא נשמעת כמו טרמולו ואחר כך כמו צליל חדש.</li>
 <li>לחצו „השהיה” (או מקש רווח), ואז הזיזו ביד את המתח של <span class="en">CH1</span> בפס שמופיע מתחת לכפתורי <span class="en">CH1</span>. ה־<span class="en">SUM</span>, הרמקולים, הנקודה בחדר והשורה בטבלה זזים יחד איתו.</li>
 <li>כבו את ה־<span class="en">Cycle</span> ולחצו <span class="en">Trig</span>: הצליל עושה נסיעה אחת מ־B ל־A וחזרה, ונעצר.</li>
+</ul>
+</details>
+<details class="s2"><summary><h2>איך זה עובד · שלב 2</h2></summary>
+<ol>
+<li><b>הבסיס לא השתנה.</b> <span class="en">CH1</span> עדיין מזיז את הצליל בין רמקול A לרמקול B, בדיוק כמו בשלב 1.</li>
+<li><b>מעטפות קצרות.</b> <span class="en">CH4</span> במצב <span class="en">Cycle</span> עם <span class="en">Rise</span> ו־<span class="en">Fall</span> קצרים, אז הוא מוציא מעטפות קצרות שחוזרות שוב ושוב, הרבה יותר מהר מהתנועה של <span class="en">CH1</span>.</li>
+<li><b>לאן הן הולכות.</b> ה־<span class="en">Attenuverter</span> של <span class="en">CH4</span> פתוח עד הסוף, ולכן <span class="en">CH4</span> נכנס לשני הפסים של <span class="en">Maths</span>: <span class="en">SUM</span> ו־<span class="en">OR</span>. יציאת <span class="en">OR</span> מחוברת ל־<span class="en">Shape in</span> של <span class="en">DPO</span>, כדי שצורת הגל תשתנה בכל מעטפה.</li>
+<li><b>תנועה וצבע יחד.</b> <span class="en">CH1 out</span> מפוצל גם ל־<span class="en">Fold in</span> של <span class="en">DPO</span>. כשהצליל נוסע לרמקול A הוא גם מתקפל יותר ונשמע בהיר וחד יותר, וכשהוא חוזר ל־B הוא מתרכך.</li>
+<li><b>שימו לב ל־<span class="en">OR</span>.</b> יציאת <span class="en">OR</span> נותנת בכל רגע את המתח הגבוה ביותר מבין ערוצים 1 עד 4. ערוץ 2 נותן כל הזמן <span class="en">10V</span> קבועים (זה ה־offset מהשלב הקודם), אז <span class="en">OR</span> כמעט תמיד <span class="en">10V</span>, והמעטפות של <span class="en">CH4</span> כמעט לא משנות אותו. בצג רואים את זה כקו כמעט ישר. כדי לשמוע את המעטפות על ה־<span class="en">Shape</span>, החליפו למטה ל־„<span class="en">Shape ← CH4 out</span>”, כלומר כבל מהיציאה של ערוץ 4 עצמו.</li>
+<li><b>וגם ה־<span class="en">SUM</span> משתנה.</b> <span class="en">CH4</span> נכנס גם ל־<span class="en">SUM</span>:
+<div class="eq">SUM = 10V − CH1 + CH4</div>
+אז בכל מעטפה רמקול B נפתח קצת יותר (ה־<span class="en">SUM</span> נחתך ב־<span class="en">10V</span>).</li>
+</ol>
+</details>
+<details class="s2"><summary><h2>נסו · שלב 2</h2></summary>
+<ul>
+<li>החליפו בין „<span class="en">Shape ← OR out</span>” ל־„<span class="en">Shape ← CH4 out</span>” ותסתכלו על השורה השלישית בצג.</li>
+<li>שנו את ה־<span class="en">Rise</span> וה־<span class="en">Fall</span> של <span class="en">CH4</span>: מעטפות ארוכות יותר נשמעות כמו פעימות, וקצרות מאוד נשמעות כמו זמזום.</li>
+<li>הורידו את ה־<span class="en">Attenuverter</span> של <span class="en">CH4</span> ל־<span class="en">0%</span>: ערוץ 4 יוצא מה־<span class="en">SUM</span> ומה־<span class="en">OR</span>, ונשאר רק הפאץ' הבסיסי עם ה־<span class="en">Fold</span>.</li>
+<li>הגדילו את ה־<span class="en">Fold</span> של <span class="en">DPO</span> כדי לשמוע יותר טוב את ההבדל בין הצליל בצד A לצליל בצד B.</li>
 </ul>
 </details>
 </div>
@@ -233,6 +265,8 @@ th{font-weight:500;color:var(--mute)}
 <tr><td></td><td></td><td class="en">→ Optomix ch 2 in</td></tr>
 <tr><td><i class="dot" style="background:#e2553a"></i></td><td class="en">Maths ch 1 out</td><td class="en">Optomix ch 1 ctrl in</td></tr>
 <tr><td><i class="dot" style="background:#6c5fd6"></i></td><td class="en">Maths Sum out</td><td class="en">Optomix ch 2 ctrl in</td></tr>
+<tr class="s2"><td><i class="dot" style="background:#e0a43c"></i></td><td class="en">Maths Or out</td><td class="en">DPO Shape in</td></tr>
+<tr class="s2"><td><i class="dot" style="background:#e2553a"></i></td><td class="en">Maths ch 1 out</td><td class="en">DPO Fold in</td></tr>
 <tr><td><i class="dot" style="background:#169a78"></i></td><td class="en">Optomix ch 1 out</td><td>רמקול A (שמאל)</td></tr>
 <tr><td><i class="dot" style="background:#BA7517"></i></td><td class="en">Optomix ch 2 out</td><td>רמקול B (ימין)</td></tr>
 </table>
@@ -240,9 +274,11 @@ th{font-weight:500;color:var(--mute)}
 <table>
 <tr><td class="en">Maths ch 1</td><td><span class="en">Cycle ON</span>, <span class="en">Rise 65%</span>, <span class="en">Fall 65%</span>, <span class="en">Linear</span>, <span class="en">Attenuverter</span> הפוך עד הסוף</td></tr>
 <tr><td class="en">Maths ch 2</td><td><span class="en">Attenuverter</span> פתוח עד הסוף (<span class="en">100%</span>)</td></tr>
-<tr><td class="en">Maths ch 3, 4</td><td><span class="en">Attenuverter</span> באמצע (<span class="en">50%</span>), <span class="en">ch 4 Cycle OFF</span></td></tr>
+<tr class="s1"><td class="en">Maths ch 3, 4</td><td><span class="en">Attenuverter</span> באמצע (<span class="en">50%</span>), <span class="en">ch 4 Cycle OFF</span></td></tr>
+<tr class="s2"><td class="en">Maths ch 3</td><td><span class="en">Attenuverter</span> באמצע (<span class="en">50%</span>)</td></tr>
+<tr class="s2"><td class="en">Maths ch 4</td><td><span class="en">Cycle ON</span>, <span class="en">Attenuverter</span> פתוח עד הסוף. ה־<span class="en">Rise</span> וה־<span class="en">Fall</span> לא כתובים בפאץ', בדף הם קצרים</td></tr>
 </table>
-<p class="note">מקור: "שיעור 10 - שליטה מרחבית של הסאונד", פאץ' 1. בהמשך: מעטפות קצרות מערוץ 4, <span class="en">EOR</span> כשער, ומתח רנדומלי מ־<span class="en">Wogglebug</span>.</p>
+<p class="note">מקור: "שיעור 10 - שליטה מרחבית של הסאונד", פאץ' 1 ו־2. בהמשך: <span class="en">EOR</span> כשער, ומתח רנדומלי מ־<span class="en">Wogglebug</span>.</p>
 </details>
 </div>
 </div>
@@ -255,7 +291,7 @@ th{font-weight:500;color:var(--mute)}
 const $=id=>document.getElementById(id);
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
 // ---------- parameters ----------
-const P={rise:.65,fall:.65,resp:0,att1:-1,att2:1,pitch:.45,cycle:true,paused:false};
+const P={rise:.65,fall:.65,resp:0,att1:-1,att2:1,pitch:.45,cycle:true,paused:false,stage:1,r4:.25,f4:.5,att4:0,sp:.3,fp:.1,shSrc:'or'};
 const T=p=>.001*Math.pow(10,4.3*Math.max(0,p));      // knob 0..1 -> seconds, 1 ms .. 20 s
 const hz=v=>55*Math.pow(16,v);
 function secs(t){return t<1?Math.round(t*1000)+' ms':t.toFixed(2)+' s'}
@@ -267,10 +303,16 @@ const M={st:1,ph:0,             // st: 0 idle, 1 rise, 2 fall
     if(this.st===0&&P.cycle)this.st=1;
     if(this.st===1){this.ph+=dt/T(P.rise);if(this.ph>=1){this.ph=1;this.st=2}}
     else if(this.st===2){this.ph-=dt/T(P.fall);if(this.ph<=0){this.ph=0;this.st=P.cycle?1:0}}}};
+// CH4: short envelopes, cycling only in stage 2
+const M4={ph:0,st:0,step(dt){const cyc=P.stage===2;
+  if(this.st===0&&cyc)this.st=1;
+  if(this.st===1){this.ph+=dt/T(P.r4);if(this.ph>=1){this.ph=1;this.st=2}}
+  else if(this.st===2){this.ph-=dt/T(P.f4);if(this.ph<=0){this.ph=0;this.st=cyc?1:0}}}};
 const V={a:0,b:0,l1:0,l2:0,m1:0,m2:0,osc:0};
-function volts(){const ch1=10*shape(M.ph,P.resp);                  // CH1 unity out, 0..10V
-  const sum=clamp(P.att1*ch1+P.att2*10,-10,10);                     // CH2 input normalled to +10V; CH3, CH4 at noon add 0
-  return{ch1,sum}}
+function volts(){const ch1=10*shape(M.ph,P.resp),ch4=10*M4.ph;      // unity outs, 0..10V
+  const v1=P.att1*ch1,v2=P.att2*10,v4=P.att4*ch4;                   // variable outs; CH2 input normalled to +10V, CH3 at noon = 0
+  const sum=clamp(v1+v2+v4,-10,10),or=clamp(Math.max(0,v1,v2,v4),0,10);   // OR = the highest of the four (only positive)
+  return{ch1,sum,ch4,or,shp:P.shSrc==='or'?or:ch4}}
 function vac(dt,ca,cb){const kA=1-Math.exp(-dt/.006),kR=1-Math.exp(-dt/.09);   // vactrol: fast on, slow off
   V.a+=(ca-V.a)*(ca>V.a?kA:kR);V.b+=(cb-V.b)*(cb>V.b?kA:kR)}
 
@@ -279,14 +321,15 @@ const SPK={A:{x:.15,y:.22},B:{x:.85,y:.22}};
 
 // ---------- audio ----------
 let ctx=null,node=null,master=null,on=false,hist=[],simT=0;
-function osc(ph){const t=2*Math.PI*ph,s=Math.sin(t),spk=Math.sign(s)*Math.pow(Math.abs(s),.35),tri=2/Math.PI*Math.asin(s);
-  let x=.5*spk+.5*tri,v=x*2.2,i=0;while((v>1||v<-1)&&i<12){if(v>1)v=2-v;if(v<-1)v=-2-v;i++}return v}   // Final-like: shape + a little fold
-function push(t,v){hist.push({t,ch1:v.ch1,sum:v.sum,a:V.a,b:V.b});if(hist.length>30000)hist.splice(0,hist.length-30000)}
+function osc(ph,sp,fp){const t=2*Math.PI*ph,s=Math.sin(t),spk=Math.sign(s)*Math.pow(Math.abs(s),.35),tri=2/Math.PI*Math.asin(s);
+  let x=sp<=1?(1-sp)*s+sp*spk:(2-sp)*spk+(sp-1)*tri,v=x*(1+4*fp),i=0;while((v>1||v<-1)&&i<12){if(v>1)v=2-v;if(v<-1)v=-2-v;i++}return v}   // Final-like: shape + a little fold
+function push(t,v){hist.push({t,ch1:v.ch1,sum:v.sum,shp:v.shp,a:V.a,b:V.b});if(hist.length>30000)hist.splice(0,hist.length-30000)}
 function process(e){const L=e.outputBuffer.getChannelData(0),R=e.outputBuffer.getChannelData(1),sr=ctx.sampleRate,dt=1/sr;
   if(P.paused){L.fill(0);R.fill(0);return}          // pause: everything stops where it is
   const f=hz(P.pitch);
-  for(let n=0;n<L.length;n++){M.step(dt);const v=volts();vac(dt,clamp(v.ch1/10,0,1),clamp(v.sum/10,0,1));
-    V.osc=(V.osc+f*dt)%1;const y=osc(V.osc);
+  for(let n=0;n<L.length;n++){M.step(dt);M4.step(dt);const v=volts();vac(dt,clamp(v.ch1/10,0,1),clamp(v.sum/10,0,1));
+    V.osc=(V.osc+f*dt)%1;
+    const y=P.stage===2?osc(V.osc,clamp(P.sp+1.6*v.shp/10,0,2),clamp(P.fp+.7*v.ch1/10,0,1)):osc(V.osc,1.5,.3);   // stage 2: Shape in <- OR/CH4, Fold in <- CH1
     // each Optomix channel is a low-pass gate: quieter and darker as it closes
     const fa=Math.min(sr*.45,80*Math.pow(2,7.2*V.a)),fb=Math.min(sr*.45,80*Math.pow(2,7.2*V.b));
     V.l1+=(1-Math.exp(-2*Math.PI*fa*dt))*(y-V.l1);V.m1+=(1-Math.exp(-2*Math.PI*fa*dt))*(V.l1-V.m1);
@@ -302,7 +345,7 @@ $('snd').onclick=()=>{if(!init())return;on=!on;ctx.resume().catch(()=>{});master
 // when the audio is not running, the page still animates from the same model
 let last=null;
 function simulate(now){if(P.paused||last===null){last=now;return}let d=Math.min(.1,(now-last)/1000);last=now;
-  const N=Math.ceil(d/.0005),dt=d/N;for(let i=0;i<N;i++){M.step(dt);const v=volts();vac(dt,clamp(v.ch1/10,0,1),clamp(v.sum/10,0,1));simT+=dt;if(i%4===0)push(simT,v)}}
+  const N=Math.ceil(d/.0005),dt=d/N;for(let i=0;i<N;i++){M.step(dt);M4.step(dt);const v=volts();vac(dt,clamp(v.ch1/10,0,1),clamp(v.sum/10,0,1));simT+=dt;if(i%4===0)push(simT,v)}}
 
 // ---------- knobs ----------
 const pct=v=>Math.round(v*100)+'%',bip=v=>(v>0?'+':'')+Math.round(v*100)+'%';
@@ -312,13 +355,18 @@ const KN=[
  ['kCH1','resp','Response',-1,1,0,v=>Math.abs(v)<.02?'Linear':v<0?'Log '+Math.round(-v*100)+'%':'Exp '+Math.round(v*100)+'%',true],
  ['kATT','att1','1 · CH1',-1,1,-1,bip,true],
  ['kATT','att2','2 · +10V',-1,1,1,bip,true],
- ['kDPO','pitch','Pitch',0,1,.45,v=>Math.round(hz(v))+' Hz']];
+ ['kATT','att4','4 · CH4',-1,1,0,bip,true,'s2'],
+ ['kCH4','r4','Rise',0,1,.25,v=>pct(v)+' · '+secs(T(v))],
+ ['kCH4','f4','Fall',0,1,.5,v=>pct(v)+' · '+secs(T(v))],
+ ['kDPO','pitch','Pitch',0,1,.45,v=>Math.round(hz(v))+' Hz'],
+ ['kDPO','sp','Shape',0,2,.3,v=>v<.15?'Sine':v<.85?'→ Spike':v<1.15?'Spike':v<1.85?'→ Triangle':'Triangle',false,'s2'],
+ ['kDPO','fp','Fold',0,1,.1,pct,false,'s2']];
 const INFO={kATTatt1:'כמה מ־<span class="en">CH1</span> נכנס לפס ה־<span class="en">SUM</span>, ובאיזה כיוון. ב־<span class="en">-100%</span> הוא נכנס הפוך: כשהיציאה של <span class="en">CH1</span> עולה, ה־<span class="en">SUM</span> יורד. זה מה שהופך את רמקול B לתמונת מראה של רמקול A. היציאה של <span class="en">CH1</span> עצמה (הכבל האדום) לא מושפעת מהכפתור הזה.',
  kATTatt2:'אין כבל בכניסה של <span class="en">CH2</span>, אז היא מחוברת בפנים למתח קבוע של <span class="en">10V</span>. ה־<span class="en">Attenuverter</span> קובע כמה מהמתח הקבוע הזה מתווסף ל־<span class="en">SUM</span>. ב־<span class="en">100%</span> הוא מרים את <span class="en">-CH1</span> בדיוק לטווח <span class="en">0V</span> עד <span class="en">10V</span>.'};
 const ARC=(a0,a1)=>{const p=a=>[29+22*Math.sin(a*Math.PI/180),29-22*Math.cos(a*Math.PI/180)];const[x0,y0]=p(a0),[x1,y1]=p(a1);return`M${x0} ${y0}A22 22 0 ${Math.abs(a1-a0)>180?1:0} ${a1>a0?1:0} ${x1} ${y1}`};
 const knobs={},KM={};let faceDirty=true;
-for(const[box,k,name,min,max,def,fmt,bp]of KN){
-  const w=document.createElement('div');w.className='kn';
+for(const[box,k,name,min,max,def,fmt,bp,cls]of KN){
+  const w=document.createElement('div');w.className='kn'+(cls?' '+cls:'');
   w.innerHTML=(INFO[box+k]?`<button class="nm info" aria-expanded="false">${name} <span class="qi">?</span></button><div class="kinfo" hidden>${INFO[box+k]}</div>`:`<div class="nm">${name}</div>`)+`<div class="knob" tabindex="0" role="slider" aria-label="${box.slice(1)} ${name}" aria-valuemin="${min}" aria-valuemax="${max}"><svg viewBox="0 0 58 58"><path class="trk" d="${ARC(-150,150)}"/><path class="arc"/><circle class="face" cx="29" cy="29" r="16"/><line class="ptr" x1="29" y1="29" x2="29" y2="15"/></svg></div><div class="val"></div>`;
   $(box).appendChild(w);
   const ib=w.querySelector('.nm.info');if(ib){const b2=w.querySelector('.kinfo');ib.onclick=e=>{e.stopPropagation();const o=b2.hidden;closeInfo();b2.hidden=!o;ib.setAttribute('aria-expanded',o)}}
@@ -345,18 +393,25 @@ function setManual(v){M.ph=unshape(clamp(v/10,0,1),P.resp);const o=volts();V.a=c
 $('manR').addEventListener('input',e=>setManual(+e.target.value));
 $('pause').onclick=togglePause;
 addEventListener('keydown',e=>{if(e.code==='Space'&&!e.target.closest('button,.knob,input')){e.preventDefault();togglePause()}});
+function setStage(n){P.stage=n;document.body.classList.toggle('st2',n===2);knobs.att4(n===2?1:0);lanes();trail=[];
+  for(const b of document.querySelectorAll('#tabs button'))b.setAttribute('aria-pressed',+b.dataset.s===n);
+  if(P.paused)setManual(+$('manR').value)}
+for(const b of document.querySelectorAll('#tabs button'))b.onclick=()=>setStage(+b.dataset.s);
+for(const b of document.querySelectorAll('#shSrc button'))b.onclick=()=>{P.shSrc=b.dataset.v;for(const x of document.querySelectorAll('#shSrc button'))x.setAttribute('aria-pressed',x===b);lanes();if(P.paused)setManual(+$('manR').value)};
 $('trig').onclick=()=>{if(M.st===0||M.st===2)M.st=1};
 
 // ---------- Maths and Optomix faceplates ----------
-const FK=[['rise','fk_r'],['fall','fk_f'],['resp','fk_s'],['att1','fk_1'],['att2','fk_2']];
+const FK=[['rise','fk_r'],['fall','fk_f'],['resp','fk_s'],['att1','fk_1'],['att2','fk_2'],['att4','fk_4'],['r4','fk_r4'],['f4','fk_f4']];
 {let h='';const jack=(x,y)=>h+=`<circle cx="${x}" cy="${y}" r="8" fill="#bdbdb8" stroke="#555"/><circle cx="${x}" cy="${y}" r="4" fill="#111"/>`;
  const knob=(x,y,r,col,id,rot)=>h+=`<circle cx="${x}" cy="${y}" r="${r}" fill="${col}" stroke="#222" stroke-width="1.2"/><line ${id?`id="${id}" data-c="${x} ${y}"`:`transform="rotate(${rot||0} ${x} ${y})"`} x1="${x}" y1="${y}" x2="${x}" y2="${y-r+2}" stroke="${col==='#fff'?'#222':'#fff'}" stroke-width="2.4" stroke-linecap="round"/>`;
  knob(72,108,17,'#2f63c8','fk_r');knob(72,170,17,'#2f63c8','fk_f');knob(72,232,17,'#2f63c8','fk_s');
  h+='<rect x="58" y="282" width="28" height="18" rx="3" fill="#222"/><circle id="ledC" cx="72" cy="291" r="4" fill="#ff3030"/>';
  h+='<circle id="led1" cx="100" cy="82" r="3.5" fill="#ff3030"/>';
- knob(162,100,13,'#fff','fk_1');knob(162,162,13,'#fff','fk_2');knob(162,224,13,'#fff',null,0);knob(162,286,13,'#fff',null,0);
+ knob(162,100,13,'#fff','fk_1');knob(162,162,13,'#fff','fk_2');knob(162,224,13,'#fff',null,0);knob(162,286,13,'#fff','fk_4');
  jack(262,110);jack(262,348);
  $('mFace').innerHTML=h;h='';
+ knob(50,350,12,'#2f63c8','fk_r4');knob(94,350,12,'#2f63c8','fk_f4');h+='<circle id="led4" cx="72" cy="394" r="4" fill="#ff3030"/>';jack(262,300);
+ $('m4Face').innerHTML=h;h='';
  jack(458,136);jack(458,200);jack(532,167);jack(458,306);jack(458,370);jack(532,337);
  $('oFace').innerHTML=h;}
 
@@ -392,7 +447,9 @@ function drawRoom(a,b){const W=rc.clientWidth,H=rc.clientHeight;if(!W)return;rx.
 
 // ---------- scope ----------
 const WIN=()=>clamp(2.2*(T(P.rise)+T(P.fall)),.05,12);
-const LANES=[['Maths CH1 out','ch1','#ff7a5c',0],['Maths SUM out','sum','#a49bff',1],['Optomix A / B','ab',null,0]];
+const L1=[['Maths CH1 out','ch1','#ff7a5c',0],['Maths SUM out','sum','#a49bff',1],['Optomix A / B','ab',null,0]];
+let LANES=L1;
+function lanes(){LANES=P.stage===2?[L1[0],L1[1],[P.shSrc==='or'?'OR out → DPO Shape':'CH4 out → DPO Shape','shp','#e0a43c',0],L1[2]]:L1}
 function drawScope(){const w=sc.clientWidth,H=sc.clientHeight;if(!w||!hist.length)return;sx.clearRect(0,0,w,H);
   const W=WIN(),now=hist[hist.length-1].t,t0=now-W,lh=H/LANES.length;
   let i0=hist.length-1;while(i0>0&&hist[i0].t>t0)i0--;const pts=hist.slice(i0),stp=Math.max(1,Math.floor(pts.length/(w*1.5)));
@@ -415,6 +472,7 @@ function tick(now){
   drawRoom(h.a,h.b);drawScope();
   $('r1').textContent=h.ch1.toFixed(1)+'V';$('rS').textContent=h.sum.toFixed(1)+'V';$('rA').textContent=Math.round(h.a*100)+'%';$('rB').textContent=Math.round(h.b*100)+'%';
   {const r=Math.round(clamp(h.ch1,0,10));if(r!==curRow){curRow=r;for(const tr of document.querySelectorAll('.vt tr[data-v]'))tr.classList.toggle('cur',+tr.dataset.v===r)}}
+  if(P.stage===2){const o=h.shp==null?0:h.shp;$('vOT').textContent=(P.shSrc==='or'?'OR ':'CH4 ')+o.toFixed(1)+'V';$('cOr').setAttribute('stroke-opacity',.35+.65*o/10);$('cF').setAttribute('stroke-opacity',.35+.65*h.ch1/10);$('led4').setAttribute('fill-opacity',.15+.85*M4.ph)}
   $('vAT').textContent=h.ch1.toFixed(1)+'V';$('vST').textContent=h.sum.toFixed(1)+'V';
   $('cA').setAttribute('stroke-opacity',.35+.65*h.ch1/10);$('cS').setAttribute('stroke-opacity',.35+.65*clamp(Math.abs(h.sum)/10,0,1));
   $('lpg1').setAttribute('fill-opacity',.1+.9*h.a);$('lpg2').setAttribute('fill-opacity',.1+.9*h.b);
@@ -442,7 +500,7 @@ function applyTheme(t){document.documentElement.setAttribute('data-theme',t);con
 $('theme').onclick=()=>applyTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark');
 
 for(const[,k,,,,def]of KN)knobs[k](def);
-{const dt=.0005;for(let i=0,N=WIN()/dt;i<N;i++){M.step(dt);const v=volts();vac(dt,clamp(v.ch1/10,0,1),clamp(v.sum/10,0,1));simT+=dt;if(i%4===0)push(simT,v)}}   // fill the scope on load
+{const dt=.0005;for(let i=0,N=WIN()/dt;i<N;i++){M.step(dt);M4.step(dt);const v=volts();vac(dt,clamp(v.ch1/10,0,1),clamp(v.sum/10,0,1));simT+=dt;if(i%4===0)push(simT,v)}}   // fill the scope on load
 requestAnimationFrame(()=>{fit(rc,rx);fit(sc,sx);requestAnimationFrame(tick)});
 }
 </script>
