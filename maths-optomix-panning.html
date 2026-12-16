@@ -79,6 +79,7 @@ table{border-collapse:collapse;width:100%;font-size:14px}
 td,th{border-bottom:1px solid var(--line);padding:4px 6px;text-align:right;vertical-align:top}
 th{font-weight:500;color:var(--mute)}
 .note{font-size:13px;color:var(--mute);margin-top:10px}
+.vt td,.vt th{text-align:center;font-variant-numeric:tabular-nums}.vt tr.cur td{background:var(--bg);font-weight:700}
 .pop{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;z-index:20;padding:16px}.pop[hidden]{display:none}
 .pop .card{background:var(--panel);border-radius:12px;padding:16px 18px;max-width:min(900px,96vw);max-height:94vh;overflow:auto;position:relative}
 .pop h3{margin:0 0 10px;font-size:18px;font-weight:500;padding-inline-end:40px;direction:ltr;text-align:right}
@@ -200,6 +201,13 @@ th{font-weight:500;color:var(--mute)}
 כש־<span class="en">CH1</span> עולה, <span class="en">SUM</span> יורד באותה מידה. <span class="en">SUM</span> נכנס ל־<span class="en">Ctrl</span> של ערוץ 2.</li>
 <li><b>התוצאה.</b> שני מתחי שליטה הפוכים: כשאחד פותח, השני סוגר. ב־<span class="en">Rise</span> הצליל נוסע מ־B אל A, וב־<span class="en">Fall</span> הוא חוזר. בצג רואים את הקווים הירוק והכתום מצטלבים.</li>
 </ol>
+</details>
+<details open><summary><h2>טבלת המתחים</h2></summary>
+<table class="vt" dir="ltr">
+<tr><th>CH1 (speaker A)</th><th>CH1 inverted</th><th>CH2 offset</th><th>SUM (speaker B)</th></tr>
+<tr data-v="0"><td>0V</td><td>0V</td><td>+10V</td><td>10V</td></tr><tr data-v="1"><td>1V</td><td>−1V</td><td>+10V</td><td>9V</td></tr><tr data-v="2"><td>2V</td><td>−2V</td><td>+10V</td><td>8V</td></tr><tr data-v="3"><td>3V</td><td>−3V</td><td>+10V</td><td>7V</td></tr><tr data-v="4"><td>4V</td><td>−4V</td><td>+10V</td><td>6V</td></tr><tr data-v="5"><td>5V</td><td>−5V</td><td>+10V</td><td>5V</td></tr><tr data-v="6"><td>6V</td><td>−6V</td><td>+10V</td><td>4V</td></tr><tr data-v="7"><td>7V</td><td>−7V</td><td>+10V</td><td>3V</td></tr><tr data-v="8"><td>8V</td><td>−8V</td><td>+10V</td><td>2V</td></tr><tr data-v="9"><td>9V</td><td>−9V</td><td>+10V</td><td>1V</td></tr><tr data-v="10"><td>10V</td><td>−10V</td><td>+10V</td><td>0V</td></tr>
+</table>
+<p class="note">בכל שורה <span class="en">A + B = 10V</span>. ב־<span class="en">5V</span> הצליל באמצע. השורה המודגשת היא המצב עכשיו.</p>
 </details>
 <details><summary><h2>נסו</h2></summary>
 <ul>
@@ -392,11 +400,13 @@ function drawScope(){const w=sc.clientWidth,H=sc.clientHeight;if(!w||!hist.lengt
   sx.fillStyle='rgba(124,245,173,.55)';sx.font='11px Rubik,sans-serif';sx.textAlign='left';sx.direction='ltr';sx.fillText('← '+secs(W),4,H-4);sx.direction='inherit'}
 
 // ---------- loop ----------
+let curRow=-1;
 function tick(now){
   if(!(on&&ctx&&ctx.state==='running'))simulate(now);else last=null;
   const h=hist[hist.length-1]||{ch1:0,sum:10,a:0,b:0};
   drawRoom(h.a,h.b);drawScope();
   $('r1').textContent=h.ch1.toFixed(1)+'V';$('rS').textContent=h.sum.toFixed(1)+'V';$('rA').textContent=Math.round(h.a*100)+'%';$('rB').textContent=Math.round(h.b*100)+'%';
+  {const r=Math.round(clamp(h.ch1,0,10));if(r!==curRow){curRow=r;for(const tr of document.querySelectorAll('.vt tr[data-v]'))tr.classList.toggle('cur',+tr.dataset.v===r)}}
   $('vAT').textContent=h.ch1.toFixed(1)+'V';$('vST').textContent=h.sum.toFixed(1)+'V';
   $('cA').setAttribute('stroke-opacity',.35+.65*h.ch1/10);$('cS').setAttribute('stroke-opacity',.35+.65*clamp(Math.abs(h.sum)/10,0,1));
   $('lpg1').setAttribute('fill-opacity',.1+.9*h.a);$('lpg2').setAttribute('fill-opacity',.1+.9*h.b);
