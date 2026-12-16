@@ -1364,8 +1364,19 @@ function drawTimingV(c,s,names){
   c.strokeStyle=css('--grid');c.lineWidth=1;c.beginPath();
   for(let k=Math.ceil(p0-DUTY);k+DUTY<=pEnd;k++){if(k+DUTY<p0)continue;const y=yOf(k+DUTY);c.moveTo(0,y);c.lineTo(W,y);}c.stroke();
   c.textBaseline='middle';c.textAlign='center';c.font=(cw<90?'11px':'12px')+' Rubik, Arial';
-  cols.forEach(([n,f,col],i)=>{const x0=i*cw;c.fillStyle=css('--muted');c.fillText(n,x0+cw/2,14);
-    if(!f)return;c.strokeStyle=col;c.lineWidth=2.2;stepLineV(c,top,h,600,t=>f(p0+span*t),v=>v?x0+pad:x0+cw-pad);});
+  cols.forEach(([n],i)=>{c.fillStyle=css('--muted');c.fillText(n,i*cw+cw/2,14);});
+  // one row per step; in each cell the pulse points upward (high = 1)
+  c.save();c.beginPath();c.rect(0,top,W,h);c.clip();c.lineWidth=2.2;c.lineJoin='round';
+  for(let k=Math.floor(p0-DUTY)-1;k<=pEnd;k++){const ya=yOf(k+DUTY),yb2=yOf(k+1+DUTY);if(yb2<top||ya>top+h)continue;
+    const rh=yb2-ya,yT=ya+rh*0.22,yB=yb2-rh*0.22,n=countAt(k+DUTY+0.01);
+    [3,2,1].forEach((r,i)=>{const x0=(i+1)*cw,xl=x0+pad,xr=x0+cw-pad,ww=xr-xl,v=(n>>(r-1))&1;
+      c.strokeStyle=css('--hi');c.beginPath();c.moveTo(xl,yB);
+      if(v){c.lineTo(xl+ww*0.12,yB);c.lineTo(xl+ww*0.12,yT);c.lineTo(xr-ww*0.12,yT);c.lineTo(xr-ww*0.12,yB);}
+      c.lineTo(xr,yB);c.stroke();});
+    const x0=4*cw,xl=x0+pad,xr=x0+cw-pad,xm=xl+(xr-xl)*(1-DUTY);
+    c.strokeStyle=css('--clk');c.beginPath();c.moveTo(xl,yB);c.lineTo(xm,yB);c.lineTo(xm,yT);c.lineTo(xr,yT);c.lineTo(xr,yB);c.stroke();}
+  c.restore();
+  c.font=(cw<90?'11px':'12px')+' Rubik, Arial';
   for(let k=Math.floor(p0-DUTY)-1;k<=pEnd;k++){const a=Math.max(p0,k+DUTY),b=Math.min(pEnd,k+1+DUTY);if(b-a<0.15)continue;
     const n=countAt(k+DUTY+0.01),y=(yOf(a)+yOf(b))/2;
     c.fillStyle=css('--ink');c.font=(b-a<0.35?'500 11px':'500 14px')+' Rubik, Arial';c.fillText(mod8(n),cw/2,y);
