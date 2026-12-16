@@ -191,7 +191,7 @@ th{font-weight:500;color:var(--mute)}
 <div class="mod"><span class="screw a"></span><span class="screw b"></span><h2>Maths CH1 <small>· LFO</small></h2><div class="knobs" id="kCH1"></div>
 <div class="cyc"><button id="cycle" aria-pressed="true">Cycle ON</button><button id="trig">Trig ▸</button></div>
 <div class="man" id="man" hidden><label for="manR">בהשהיה: הזיזו את המתח של <span class="en">CH1</span> ביד</label>
-<input type="range" id="manR" min="0" max="10" step="0.1" value="0" dir="ltr"><b id="manV" class="en">0.0V</b></div></div>
+<input type="range" id="manR" min="0" max="8" step="0.1" value="0" dir="ltr"><b id="manV" class="en">0.0V</b></div></div>
 <div class="mod"><span class="screw a"></span><span class="screw b"></span><h2>Maths Attenuverters <small>· → SUM</small></h2><div class="knobs" id="kATT"></div></div>
 <div class="mod s2"><span class="screw a"></span><span class="screw b"></span><h2>Maths CH4 <small>· Cycle ON</small></h2><div class="knobs" id="kCH4"></div></div>
 <div class="mod"><span class="screw a"></span><span class="screw b"></span><h2>DPO <small>· Final</small></h2><div class="knobs" id="kDPO"></div>
@@ -204,25 +204,26 @@ th{font-weight:500;color:var(--mute)}
 <details class="s1"><summary><h2>איך זה עובד</h2></summary>
 <ol>
 <li><b>צליל אחד, שני ערוצים.</b> יציאת <span class="en">Final</span> של <span class="en">DPO</span> מפוצלת לשתי כניסות ה־<span class="en">Signal</span> של <span class="en">Optomix</span>. כל ערוץ של <span class="en">Optomix</span> יוצא לרמקול אחר. מה שקובע איפה הצליל נשמע הוא כמה פתוח כל ערוץ.</li>
-<li><b>מתח שעולה ויורד.</b> <span class="en">CH1</span> של <span class="en">Maths</span> במצב <span class="en">Cycle</span>, ולכן הוא חוזר על עצמו כמו <span class="en">LFO</span>: עולה מ־<span class="en">0V</span> ל־<span class="en">10V</span> בזמן ה־<span class="en">Rise</span> ויורד בזמן ה־<span class="en">Fall</span>. היציאה שלו נכנסת ל־<span class="en">Ctrl</span> של ערוץ 1, אז רמקול A מתחזק כש־<span class="en">CH1</span> עולה.</li>
+<li><b>מתח שעולה ויורד.</b> <span class="en">CH1</span> של <span class="en">Maths</span> במצב <span class="en">Cycle</span>, ולכן הוא חוזר על עצמו כמו <span class="en">LFO</span>: עולה מ־<span class="en">0V</span> עד בערך <span class="en">8V</span> (זה המקסימום של יציאת <span class="en">CH1</span>) בזמן ה־<span class="en">Rise</span> ויורד בזמן ה־<span class="en">Fall</span>. היציאה שלו נכנסת ל־<span class="en">Ctrl</span> של ערוץ 1, אז רמקול A מתחזק כש־<span class="en">CH1</span> עולה.</li>
 <li><b>אותו מתח, הפוך.</b> <span class="en">CH1</span> נכנס גם לפס ה־<span class="en">SUM</span>, דרך ה־<span class="en">Attenuverter</span> שלו שמסובב עד הסוף לצד השלילי, כלומר <span class="en">-CH1</span>. בכניסה של <span class="en">CH2</span> אין כבל, אז היא מקבלת מתח קבוע של <span class="en">10V</span>, וה־<span class="en">Attenuverter</span> שלו פתוח עד הסוף. ערוצים 3 ו־4 באמצע, ולא מוסיפים כלום.
 <div class="eq">SUM = 10V − CH1</div>
-כש־<span class="en">CH1</span> עולה, <span class="en">SUM</span> יורד באותה מידה. <span class="en">SUM</span> נכנס ל־<span class="en">Ctrl</span> של ערוץ 2.</li>
+<span class="en">CH1</span> נע בין <span class="en">0V</span> ל־<span class="en">8V</span>, אז <span class="en">SUM</span> נע בין <span class="en">10V</span> ל־<span class="en">2V</span>. כש־<span class="en">CH1</span> עולה, <span class="en">SUM</span> יורד באותה מידה. <span class="en">SUM</span> נכנס ל־<span class="en">Ctrl</span> של ערוץ 2.</li>
 <li><b>התוצאה.</b> שני מתחי שליטה הפוכים: כשאחד פותח, השני סוגר. ב־<span class="en">Rise</span> הצליל נוסע מ־B אל A, וב־<span class="en">Fall</span> הוא חוזר. בצג רואים את הקווים הירוק והכתום מצטלבים.</li>
 </ol>
 </details>
 <details class="s1"><summary><h2>טבלת המתחים</h2></summary>
 <table class="vt" dir="ltr">
-<tr><th>CH1 (speaker A)</th><th>CH1 inverted</th><th>CH2 offset</th><th>SUM (speaker B)</th></tr>
-<tr data-v="0"><td>0V</td><td>0V</td><td>+10V</td><td>10V</td></tr><tr data-v="1"><td>1V</td><td>−1V</td><td>+10V</td><td>9V</td></tr><tr data-v="2"><td>2V</td><td>−2V</td><td>+10V</td><td>8V</td></tr><tr data-v="3"><td>3V</td><td>−3V</td><td>+10V</td><td>7V</td></tr><tr data-v="4"><td>4V</td><td>−4V</td><td>+10V</td><td>6V</td></tr><tr data-v="5"><td>5V</td><td>−5V</td><td>+10V</td><td>5V</td></tr><tr data-v="6"><td>6V</td><td>−6V</td><td>+10V</td><td>4V</td></tr><tr data-v="7"><td>7V</td><td>−7V</td><td>+10V</td><td>3V</td></tr><tr data-v="8"><td>8V</td><td>−8V</td><td>+10V</td><td>2V</td></tr><tr data-v="9"><td>9V</td><td>−9V</td><td>+10V</td><td>1V</td></tr><tr data-v="10"><td>10V</td><td>−10V</td><td>+10V</td><td>0V</td></tr>
+<tr><th>CH1 (speaker A)</th><th>CH1 inverted</th><th>CH2 offset</th><th>SUM (speaker B)</th><th>B open</th></tr>
+<tr data-v="0"><td>0V</td><td>0V</td><td>+10V</td><td>10V</td><td>100%</td></tr><tr data-v="1"><td>1V</td><td>−1V</td><td>+10V</td><td>9V</td><td>100%</td></tr><tr data-v="2"><td>2V</td><td>−2V</td><td>+10V</td><td>8V</td><td>100%</td></tr><tr data-v="3"><td>3V</td><td>−3V</td><td>+10V</td><td>7V</td><td>88%</td></tr><tr data-v="4"><td>4V</td><td>−4V</td><td>+10V</td><td>6V</td><td>75%</td></tr><tr data-v="5"><td>5V</td><td>−5V</td><td>+10V</td><td>5V</td><td>62%</td></tr><tr data-v="6"><td>6V</td><td>−6V</td><td>+10V</td><td>4V</td><td>50%</td></tr><tr data-v="7"><td>7V</td><td>−7V</td><td>+10V</td><td>3V</td><td>38%</td></tr><tr data-v="8"><td>8V</td><td>−8V</td><td>+10V</td><td>2V</td><td>25%</td></tr>
 </table>
-<p class="note">בכל שורה <span class="en">A + B = 10V</span>. ב־<span class="en">5V</span> הצליל באמצע. השורה המודגשת היא המצב עכשיו.</p>
+<p class="note"><span class="en">CH1</span> של <span class="en">Maths</span> מגיע רק ל־<span class="en">8V</span>, אז <span class="en">SUM</span> לא יורד מתחת ל־<span class="en">2V</span> ורמקול B אף פעם לא נסגר לגמרי (בדף <span class="en">Optomix</span> פתוח לגמרי ב־<span class="en">8V</span>, אז <span class="en">2V</span> הם בערך רבע). כדי ש־B ייסגר לגמרי, הורידו את ה־<span class="en">Attenuverter</span> של <span class="en">CH2</span> לבערך <span class="en">80%</span>: אז <span class="en">SUM = 8V − CH1</span>. השורה המודגשת היא המצב עכשיו.</p>
 </details>
 <details class="s1"><summary><h2>נסו</h2></summary>
 <ul>
 <li>קצרו את ה־<span class="en">Rise</span> והאריכו את ה־<span class="en">Fall</span>: הצליל קופץ מהר ל־A וחוזר לאט ל־B.</li>
 <li>הזיזו את ה־<span class="en">Response</span> לכיוון <span class="en">Exp</span> או <span class="en">Log</span>: הצליל נשאר יותר זמן ליד אחד הרמקולים ועובר מהר דרך האמצע.</li>
 <li>הורידו את ה־<span class="en">Attenuverter</span> של <span class="en">CH2</span> ל־<span class="en">50%</span>: עכשיו <span class="en">SUM = 5V − CH1</span>. כש־<span class="en">CH1</span> מעל <span class="en">5V</span>, ה־<span class="en">SUM</span> שלילי ורמקול B שותק לגמרי, אז הצליל "נתקע" ב־A לזמן מה.</li>
+<li>הורידו את ה־<span class="en">Attenuverter</span> של <span class="en">CH2</span> לבערך <span class="en">80%</span>: ה־offset הוא עכשיו <span class="en">8V</span>, בדיוק המקסימום של <span class="en">CH1</span>, ורמקול B נסגר לגמרי כש־A פתוח לגמרי.</li>
 <li>סובבו את ה־<span class="en">Attenuverter</span> של <span class="en">CH1</span> לצד החיובי: אין יותר היפוך, ה־<span class="en">SUM</span> נשאר גבוה ורמקול B פתוח כל הזמן. רק A פועם.</li>
 <li>סובבו את ה־<span class="en">Rise</span> וה־<span class="en">Fall</span> לערכים קצרים מאוד: התנועה מהירה מכדי לשמוע מיקום, והיא נשמעת כמו טרמולו ואחר כך כמו צליל חדש.</li>
 <li>לחצו „השהיית תנועה” (או מקש רווח), ואז הזיזו ביד את המתח של <span class="en">CH1</span> בפס שמופיע מתחת לכפתורי <span class="en">CH1</span>. ה־<span class="en">SUM</span>, הרמקולים, הנקודה בחדר והשורה בטבלה זזים יחד איתו. אם הצליל פועל, שומעים אותו זז בין הרמקולים לפי הפס. „כיבוי צליל” משתיק הכול.
@@ -302,7 +303,8 @@ const M4={ph:0,st:0,step(dt){const cyc=P.stage===2;
   if(this.st===1){this.ph+=dt/T(P.r4);if(this.ph>=1){this.ph=1;this.st=2}}
   else if(this.st===2){this.ph-=dt/T(P.f4);if(this.ph<=0){this.ph=0;this.st=cyc?1:0}}}};
 const V={a:0,b:0,l1:0,l2:0,m1:0,m2:0,osc:0};
-function volts(){const ch1=10*shape(M.ph,P.resp),ch4=10*M4.ph;      // unity outs, 0..10V
+const FULL=8;   // Maths CH1/CH4 unity outs swing 0..8V; Optomix is taken as fully open at 8V
+function volts(){const ch1=FULL*shape(M.ph,P.resp),ch4=FULL*M4.ph;      // unity outs, 0..8V
   const v1=P.att1*ch1,v2=P.att2*10,v4=P.att4*ch4;                   // variable outs; CH2 input normalled to +10V, CH3 at noon = 0
   const sum=clamp(v1+v2+v4,-10,10),or=clamp(Math.max(0,v1,v2,v4),0,10);   // OR = the highest of the four (only positive)
   return{ch1,sum,ch4,or,shp:P.shSrc==='or'?or:ch4}}
@@ -319,9 +321,9 @@ function osc(ph,sp,fp){const t=2*Math.PI*ph,s=Math.sin(t),spk=Math.sign(s)*Math.
 function push(t,v){hist.push({t,ch1:v.ch1,sum:v.sum,shp:v.shp,a:V.a,b:V.b});if(hist.length>30000)hist.splice(0,hist.length-30000)}
 function process(e){const L=e.outputBuffer.getChannelData(0),R=e.outputBuffer.getChannelData(1),sr=ctx.sampleRate,dt=1/sr;
   const f=hz(P.pitch),run=!P.paused;                 // pause freezes Maths (the motion); the sound keeps playing where it is
-  for(let n=0;n<L.length;n++){if(run){M.step(dt);M4.step(dt)}const v=volts();vac(dt,clamp(v.ch1/10,0,1),clamp(v.sum/10,0,1));
+  for(let n=0;n<L.length;n++){if(run){M.step(dt);M4.step(dt)}const v=volts();vac(dt,clamp(v.ch1/FULL,0,1),clamp(v.sum/FULL,0,1));
     V.osc=(V.osc+f*dt)%1;
-    const y=P.stage===2?osc(V.osc,clamp(P.sp+1.6*v.shp/10,0,2),clamp(P.fp+.7*v.ch1/10,0,1)):osc(V.osc,1.5,.3);   // stage 2: Shape in <- OR/CH4, Fold in <- CH1
+    const y=P.stage===2?osc(V.osc,clamp(P.sp+1.6*v.shp/10,0,2),clamp(P.fp+.7*v.ch1/FULL,0,1)):osc(V.osc,1.5,.3);   // stage 2: Shape in <- OR/CH4, Fold in <- CH1
     // each Optomix channel is a low-pass gate: quieter and darker as it closes
     const fa=Math.min(sr*.45,80*Math.pow(2,7.2*V.a)),fb=Math.min(sr*.45,80*Math.pow(2,7.2*V.b));
     V.l1+=(1-Math.exp(-2*Math.PI*fa*dt))*(y-V.l1);V.m1+=(1-Math.exp(-2*Math.PI*fa*dt))*(V.l1-V.m1);
@@ -337,7 +339,7 @@ $('snd').onclick=()=>{if(!init())return;on=!on;ctx.resume().catch(()=>{});master
 // when the audio is not running, the page still animates from the same model
 let last=null;
 function simulate(now){if(P.paused||last===null){last=now;return}let d=Math.min(.1,(now-last)/1000);last=now;
-  const N=Math.ceil(d/.0005),dt=d/N;for(let i=0;i<N;i++){M.step(dt);M4.step(dt);const v=volts();vac(dt,clamp(v.ch1/10,0,1),clamp(v.sum/10,0,1));simT+=dt;if(i%4===0)push(simT,v)}}
+  const N=Math.ceil(d/.0005),dt=d/N;for(let i=0;i<N;i++){M.step(dt);M4.step(dt);const v=volts();vac(dt,clamp(v.ch1/FULL,0,1),clamp(v.sum/FULL,0,1));simT+=dt;if(i%4===0)push(simT,v)}}
 
 // ---------- knobs ----------
 const pct=v=>Math.round(v*100)+'%',bip=v=>(v>0?'+':'')+Math.round(v*100)+'%';
@@ -354,7 +356,7 @@ const KN=[
  ['kDPO','sp','Shape',0,2,.3,v=>v<.15?'Sine':v<.85?'→ Spike':v<1.15?'Spike':v<1.85?'→ Triangle':'Triangle',false,'s2'],
  ['kDPO','fp','Fold',0,1,.1,pct,false,'s2']];
 const INFO={kATTatt1:'כמה מ־<span class="en">CH1</span> נכנס לפס ה־<span class="en">SUM</span>, ובאיזה כיוון. ב־<span class="en">-100%</span> הוא נכנס הפוך: כשהיציאה של <span class="en">CH1</span> עולה, ה־<span class="en">SUM</span> יורד. זה מה שהופך את רמקול B לתמונת מראה של רמקול A. היציאה של <span class="en">CH1</span> עצמה (הכבל האדום) לא מושפעת מהכפתור הזה.',
- kATTatt2:'אין כבל בכניסה של <span class="en">CH2</span>, אז היא מחוברת בפנים למתח קבוע של <span class="en">10V</span>. ה־<span class="en">Attenuverter</span> קובע כמה מהמתח הקבוע הזה מתווסף ל־<span class="en">SUM</span>. ב־<span class="en">100%</span> הוא מרים את <span class="en">-CH1</span> בדיוק לטווח <span class="en">0V</span> עד <span class="en">10V</span>.'};
+ kATTatt2:'אין כבל בכניסה של <span class="en">CH2</span>, אז היא מחוברת בפנים למתח קבוע של <span class="en">10V</span>. ה־<span class="en">Attenuverter</span> קובע כמה מהמתח הקבוע הזה מתווסף ל־<span class="en">SUM</span>. ב־<span class="en">100%</span> ה־<span class="en">SUM</span> נע בין <span class="en">10V</span> ל־<span class="en">2V</span>, כי <span class="en">CH1</span> מגיע רק ל־<span class="en">8V</span>. בערך <span class="en">80%</span> נותן <span class="en">8V</span> והתנועה מלאה מצד לצד.'};
 const ARC=(a0,a1)=>{const p=a=>[29+22*Math.sin(a*Math.PI/180),29-22*Math.cos(a*Math.PI/180)];const[x0,y0]=p(a0),[x1,y1]=p(a1);return`M${x0} ${y0}A22 22 0 ${Math.abs(a1-a0)>180?1:0} ${a1>a0?1:0} ${x1} ${y1}`};
 const knobs={},KM={};let faceDirty=true;
 for(const[box,k,name,min,max,def,fmt,bp,cls]of KN){
@@ -381,7 +383,7 @@ function togglePause(){P.paused=!P.paused;$('pause').setAttribute('aria-pressed'
   $('man').hidden=!P.paused;if(P.paused){const v=volts().ch1;$('manR').value=v.toFixed(1);$('manV').textContent=v.toFixed(1)+'V'}}
 // manual CH1 while paused: put Maths CH1 at the chosen voltage and update everything at once (no vactrol lag)
 function unshape(y,r){if(Math.abs(r)<.02)return y;const n=1+3*Math.abs(r);return r>0?Math.pow(y,1/n):1-Math.pow(1-y,1/n)}
-function setManual(v){M.ph=unshape(clamp(v/10,0,1),P.resp);const o=volts();V.a=clamp(o.ch1/10,0,1);V.b=clamp(o.sum/10,0,1);push(simT,o);trail=[];$('manV').textContent=o.ch1.toFixed(1)+'V'}
+function setManual(v){M.ph=unshape(clamp(v/FULL,0,1),P.resp);const o=volts();V.a=clamp(o.ch1/FULL,0,1);V.b=clamp(o.sum/FULL,0,1);push(simT,o);trail=[];$('manV').textContent=o.ch1.toFixed(1)+'V'}
 $('manR').addEventListener('input',e=>setManual(+e.target.value));
 $('pause').onclick=togglePause;
 addEventListener('keydown',e=>{if(e.code==='Space'&&!e.target.closest('button,.knob,input')){e.preventDefault();togglePause()}});
@@ -463,13 +465,13 @@ function tick(now){
   const h=hist[hist.length-1]||{ch1:0,sum:10,a:0,b:0};
   drawRoom(h.a,h.b);drawScope();
   $('r1').textContent=h.ch1.toFixed(1)+'V';$('rS').textContent=h.sum.toFixed(1)+'V';$('rA').textContent=Math.round(h.a*100)+'%';$('rB').textContent=Math.round(h.b*100)+'%';
-  {const r=Math.round(clamp(h.ch1,0,10));if(r!==curRow){curRow=r;for(const tr of document.querySelectorAll('.vt tr[data-v]'))tr.classList.toggle('cur',+tr.dataset.v===r)}}
+  {const r=Math.round(clamp(h.ch1,0,8));if(r!==curRow){curRow=r;for(const tr of document.querySelectorAll('.vt tr[data-v]'))tr.classList.toggle('cur',+tr.dataset.v===r)}}
   if(P.stage===2){const o=h.shp==null?0:h.shp;$('vOT').textContent=(P.shSrc==='or'?'OR ':'CH4 ')+o.toFixed(1)+'V';$('cOr').setAttribute('stroke-opacity',.35+.65*o/10);$('cF').setAttribute('stroke-opacity',.35+.65*h.ch1/10);$('led4').setAttribute('fill-opacity',.15+.85*M4.ph)}
   $('vAT').textContent='CH1 '+h.ch1.toFixed(1)+'V';$('vST').textContent='SUM '+h.sum.toFixed(1)+'V';
-  $('cA').setAttribute('stroke-opacity',.35+.65*h.ch1/10);$('cS').setAttribute('stroke-opacity',.35+.65*clamp(Math.abs(h.sum)/10,0,1));
+  $('cA').setAttribute('stroke-opacity',.35+.65*h.ch1/FULL);$('cS').setAttribute('stroke-opacity',.35+.65*clamp(Math.abs(h.sum)/10,0,1));
   $('lpg1').setAttribute('fill-opacity',.1+.9*h.a);$('lpg2').setAttribute('fill-opacity',.1+.9*h.b);
   $('oA').setAttribute('stroke-opacity',.2+.8*h.a);$('oB').setAttribute('stroke-opacity',.2+.8*h.b);
-  $('led1').setAttribute('fill-opacity',.15+.85*h.ch1/10);$('ledC').setAttribute('fill-opacity',P.cycle?1:.15);$('ledC4').setAttribute('fill-opacity',P.stage===2?1:.15);$('led4').setAttribute('fill-opacity',.15+.85*M4.ph);
+  $('led1').setAttribute('fill-opacity',.15+.85*h.ch1/FULL);$('ledC').setAttribute('fill-opacity',P.cycle?1:.15);$('ledC4').setAttribute('fill-opacity',P.stage===2?1:.15);$('led4').setAttribute('fill-opacity',.15+.85*M4.ph);
   if(faceDirty){faceDirty=false;for(const[k,id]of FK){const m=KM[k];$(id).setAttribute('transform',`rotate(${-150+300*(P[k]-m[0])/(m[1]-m[0])} ${$(id).dataset.c})`)}}
   requestAnimationFrame(tick)}
 
@@ -492,7 +494,7 @@ function applyTheme(t){document.documentElement.setAttribute('data-theme',t);con
 $('theme').onclick=()=>applyTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark');
 
 for(const[,k,,,,def]of KN)knobs[k](def);
-{const dt=.0005;for(let i=0,N=WIN()/dt;i<N;i++){M.step(dt);M4.step(dt);const v=volts();vac(dt,clamp(v.ch1/10,0,1),clamp(v.sum/10,0,1));simT+=dt;if(i%4===0)push(simT,v)}}   // fill the scope on load
+{const dt=.0005;for(let i=0,N=WIN()/dt;i<N;i++){M.step(dt);M4.step(dt);const v=volts();vac(dt,clamp(v.ch1/FULL,0,1),clamp(v.sum/FULL,0,1));simT+=dt;if(i%4===0)push(simT,v)}}   // fill the scope on load
 requestAnimationFrame(()=>{fit(rc,rx);fit(sc,sx);requestAnimationFrame(tick)});
 }
 </script>
