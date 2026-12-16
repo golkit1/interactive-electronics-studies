@@ -122,7 +122,7 @@ dd{margin:2px 0 0}
 <div class="wrap">
   <h1>שעון, מונה וסיקוונסר</h1>
   <div class="tabs" role="tablist" aria-label="מעגלים">
-    <button role="tab" id="tab-a" aria-controls="panel-a" aria-selected="true">מונה בינארי</button>
+    <button role="tab" id="tab-a" aria-controls="panel-a" aria-selected="true">מחלק תדר</button>
     <button role="tab" id="tab-b" aria-controls="panel-b" aria-selected="false">סיקוונסר שמונה צעדים</button>
     <button role="tab" id="tab-c" aria-controls="panel-c" aria-selected="false">סיקוונסר צלילים</button>
     <button role="tab" id="tab-d" aria-controls="panel-d" aria-selected="false">סיקוונסר CV</button>
@@ -136,12 +136,12 @@ dd{margin:2px 0 0}
   <div role="tabpanel" id="panel-a" aria-labelledby="tab-a">
     <ul class="lede" style="margin-top:0;padding-inline-start:22px">
       <li><b>השעון</b> מייצר רצף קבוע של פולסים חשמליים – המתח עולה ויורד שוב ושוב, כמו פעימות קבועות.</li>
-      <li><b>המונה</b> סופר את הפולסים ומציג את התוצאה בשיטה הבינארית. כל נורה מייצגת ספרה אחת: נורה דולקת מסמנת 1, ונורה כבויה מסמנת 0.</li>
+      <li><b>מחלק התדר</b> <span class="en">(Frequency Divider)</span> מקבל את הפולסים מהשעון. כל נורה מהבהבת בחצי מהקצב של הנורה שלפניה. יחד, הנורות מציגות מספר בשיטה הבינארית: נורה דולקת מסמנת 1, ונורה כבויה מסמנת 0.</li>
     </ul>
-    <p class="lede">הפוטנציומטר קובע את מהירות השעון, ולכן גם כמה מהר הספירה מתקדמת.</p>
+    <p class="lede">הפוטנציומטר קובע את מהירות השעון, ולכן גם כמה מהר הנורות מהבהבות.</p>
 
     <section class="module" aria-label="המעגל בפעולה">
-      <div class="board"><svg id="a-board" viewBox="0 0 960 300" aria-label="תרשים חי של המונה"></svg></div>
+      <div class="board"><svg id="a-board" viewBox="0 0 960 300" aria-label="תרשים חי של מחלק התדר"></svg></div>
       <div class="controls">
         <div class="slider">
           <div class="top"><label for="a-pot">פוטנציומטר: מהירות השעון</label></div>
@@ -159,22 +159,22 @@ dd{margin:2px 0 0}
 
     <section class="module">
       <h2>דיאגרמת תזמון <span class="en">(Timing diagram)</span></h2>
-      <p class="hint">המונה מתקדם בכל פעם שהשעון עובר ממתח גבוה לנמוך. כל יציאה במונה משתנה במחצית הקצב של היציאה שלפניה.</p>
+      <p class="hint">כל יציאה של מחלק התדר משתנה במחצית הקצב של היציאה שלפניה. Q1 משתנה בכל פעם שהשעון עובר ממתח גבוה לנמוך.</p>
       <div class="btns" style="margin-bottom:6px"><button class="bits-toggle" aria-pressed="false">הצגת 0 ו־1</button></div>
       <div class="cvs"><canvas id="a-timing" height="250"></canvas></div>
     </section>
 
     <section class="module">
-      <div class="step-head"><span class="num">1</span><h2>מונה בינארי</h2><span class="chip">CD4040</span></div>
+      <div class="step-head"><span class="num">1</span><h2>מחלק תדר <span class="en">(Frequency Divider)</span></h2><span class="chip">CD4040</span></div>
       <div class="cols">
         <div>
-          <p>מונה הוא מעגל שסופר פולסים.<br>בכל פעם שהוא מקבל פולס שעון, הוא מתקדם במספר אחד:</p>
+          <p>מחלק תדר מקבל פולסים מהשעון ומוציא פולסים איטיים יותר.<br>ל־4040 יש 12 יציאות, Q1 עד Q12. כל יציאה מהבהבת בחצי מהקצב של היציאה שלפניה:</p>
+          <p style="font-weight:500">Q1: חצי מקצב השעון. Q2: רבע. Q3: שמינית.</p>
+          <p>כשמסתכלים על כל היציאות יחד, הן יוצרות מספר בשיטה הבינארית. כל יציאה היא ספרה אחת: מתח גבוה = 1, מתח נמוך = 0. בכל פולס של השעון המספר גדל באחד:</p>
           <p dir="ltr" style="text-align:right;font-weight:500">0 → 1 → 2 → 3 → 4 → ...</p>
-          <p>במונה בינארי, המספרים מיוצגים באמצעות 0 ו־1.<br>לכל ספרה בינארית יש יציאה משלה, והיציאות יחד מייצגות את המספר שהמונה נמצא בו.</p>
-          <p>מונה בינארי של 12 שלבים <span class="en">(12-stage binary counter)</span>. בכל פעם שהשעון יורד מגבוה לנמוך, המונה מתקדם באחד. היציאות Q1 עד Q12 מייצגות את המספר שהמונה נמצא בו באמצעות שילוב של 0 ו־1.</p>
-          <p>אנחנו משתמשים רק בשלוש היציאות הראשונות. שלוש ספרות בינאריות מספיקות כדי לספור מ־0 עד 7. אחרי 7 מגיע שוב 0 (מבחינת שלוש הספרות האלה), והספירה מתחילה מחדש.</p>
+          <p>אנחנו משתמשים רק בשלוש היציאות הראשונות. שלוש ספרות בינאריות מספיקות למספרים 0 עד 7. אחרי 7 מגיע שוב 0, והרצף מתחיל מחדש.</p>
           <h3>רגל האיפוס</h3>
-          <p>כשרגל <code>RESET</code> גבוהה, המונה מתאפס ונשאר באפס. הנגד <b>R21</b> מושך אותה לאדמה, כך שהיא נמוכה בזמן רגיל והמונה יכול לספור. זה נקרא נגד <b>משיכה למטה</b> <span class="en">(Pull-down resistor)</span>. במעגל אין כפתור איפוס. הכפתור "איפוס" בדף מדמה מה קורה כשמעלים את המתח ברגל הזו. כדי להוסיף איפוס אמיתי, מחברים לחצן בין הרגל ל־VCC.</p>
+          <p>כשרגל <code>RESET</code> גבוהה, כל היציאות מתאפסות ונשארות באפס. הנגד <b>R21</b> מושך אותה לאדמה, כך שהיא נמוכה בזמן רגיל ומחלק התדר יכול לעבוד. זה נקרא נגד <b>משיכה למטה</b> <span class="en">(Pull-down resistor)</span>. במעגל אין כפתור איפוס. הכפתור "איפוס" בדף מדמה מה קורה כשמעלים את המתח ברגל הזו. כדי להוסיף איפוס אמיתי, מחברים לחצן בין הרגל ל־VCC.</p>
         </div>
         <div>
           <table id="a-table" aria-label="טבלת ספירה">
@@ -195,8 +195,8 @@ dd{margin:2px 0 0}
         </div>
         <div>
           <h3 style="margin-top:0">מחלק תדר ואוקטבות</h3>
-          <p>כל יציאה של המונה מתהפכת בחצי מהתדר של היציאה שלפניה. LED1 מהבהבת בחצי מתדר השעון, LED2 ברבע, ו־LED3 בשמינית. לכן המונה הוא גם <b>מחלק תדר</b> <span class="en">(Frequency divider)</span>.</p>
-          <p>בצליל, חצי תדר הוא בדיוק <b>אוקטבה</b> <span class="en">(Octave)</span> אחת למטה. אם מזינים את המונה בשעון בתדר שמע, Q1 מפיקה תדר שהוא אוקטבה אחת מתחת לשעון, Q2 שתי אוקטבות מתחת, ו־Q3 שלוש.</p>
+          <p>LED1 מהבהבת בחצי מתדר השעון, LED2 ברבע, ו־LED3 בשמינית.</p>
+          <p>בצליל, חצי תדר הוא בדיוק <b>אוקטבה</b> <span class="en">(Octave)</span> אחת למטה. אם מזינים את מחלק התדר בשעון בתדר שמע, Q1 מפיקה תדר שהוא אוקטבה אחת מתחת לשעון, Q2 שתי אוקטבות מתחת, ו־Q3 שלוש.</p>
           <p class="hint">נסו: הזיזו את המהירות לקצה המהיר. LED1 נראה דולק כל הזמן, אבל LED3 עדיין מהבהב לאט.</p>
         </div>
       </div>
@@ -678,7 +678,7 @@ function updCounter(c,n){for(let b=0;b<3;b++){const v=n>>b&1;c.txt[b].textConten
 
 // ---------- Board A: binary counter ----------
 const svgA=$('a-board');
-title(svgA,95,'1. שעון');title(svgA,325,'2. מונה');title(svgA,660,'3. נורות');
+title(svgA,95,'1. שעון');title(svgA,325,'2. מחלק תדר');title(svgA,660,'3. נורות');
 const clkA=clockBlock(svgA,false), cntA=counterBlock(svgA);
 // Q1 -> LED1 (x=800), Q2 -> LED2 (660), Q3 -> LED3 (520)
 const colX=[800,660,520], rowY=[95,120,145], wA=[], ledA=[], valA=[];
