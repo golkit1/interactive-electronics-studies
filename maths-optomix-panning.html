@@ -192,7 +192,7 @@ th{font-weight:500;color:var(--mute)}
 
 <div class="txt">
 <div class="mod"><span class="screw a"></span><span class="screw b"></span>
-<details open><summary><h2>איך זה עובד</h2></summary>
+<details><summary><h2>איך זה עובד</h2></summary>
 <ol>
 <li><b>צליל אחד, שני ערוצים.</b> יציאת <span class="en">Final</span> של <span class="en">DPO</span> מפוצלת לשתי כניסות ה־<span class="en">Signal</span> של <span class="en">Optomix</span>. כל ערוץ של <span class="en">Optomix</span> יוצא לרמקול אחר. מה שקובע איפה הצליל נשמע הוא כמה פתוח כל ערוץ.</li>
 <li><b>מתח שעולה ויורד.</b> <span class="en">CH1</span> של <span class="en">Maths</span> במצב <span class="en">Cycle</span>, ולכן הוא חוזר על עצמו כמו <span class="en">LFO</span>: עולה מ־<span class="en">0V</span> ל־<span class="en">10V</span> בזמן ה־<span class="en">Rise</span> ויורד בזמן ה־<span class="en">Fall</span>. היציאה שלו נכנסת ל־<span class="en">Ctrl</span> של ערוץ 1, אז רמקול A מתחזק כש־<span class="en">CH1</span> עולה.</li>
@@ -202,7 +202,7 @@ th{font-weight:500;color:var(--mute)}
 <li><b>התוצאה.</b> שני מתחי שליטה הפוכים: כשאחד פותח, השני סוגר. ב־<span class="en">Rise</span> הצליל נוסע מ־B אל A, וב־<span class="en">Fall</span> הוא חוזר. בצג רואים את הקווים הירוק והכתום מצטלבים.</li>
 </ol>
 </details>
-<details open><summary><h2>טבלת המתחים</h2></summary>
+<details><summary><h2>טבלת המתחים</h2></summary>
 <table class="vt" dir="ltr">
 <tr><th>CH1 (speaker A)</th><th>CH1 inverted</th><th>CH2 offset</th><th>SUM (speaker B)</th></tr>
 <tr data-v="0"><td>0V</td><td>0V</td><td>+10V</td><td>10V</td></tr><tr data-v="1"><td>1V</td><td>−1V</td><td>+10V</td><td>9V</td></tr><tr data-v="2"><td>2V</td><td>−2V</td><td>+10V</td><td>8V</td></tr><tr data-v="3"><td>3V</td><td>−3V</td><td>+10V</td><td>7V</td></tr><tr data-v="4"><td>4V</td><td>−4V</td><td>+10V</td><td>6V</td></tr><tr data-v="5"><td>5V</td><td>−5V</td><td>+10V</td><td>5V</td></tr><tr data-v="6"><td>6V</td><td>−6V</td><td>+10V</td><td>4V</td></tr><tr data-v="7"><td>7V</td><td>−7V</td><td>+10V</td><td>3V</td></tr><tr data-v="8"><td>8V</td><td>−8V</td><td>+10V</td><td>2V</td></tr><tr data-v="9"><td>9V</td><td>−9V</td><td>+10V</td><td>1V</td></tr><tr data-v="10"><td>10V</td><td>−10V</td><td>+10V</td><td>0V</td></tr>
@@ -222,7 +222,7 @@ th{font-weight:500;color:var(--mute)}
 </details>
 </div>
 <div class="mod"><span class="screw a"></span><span class="screw b"></span>
-<details open><summary><h2>החיווט</h2></summary>
+<details><summary><h2>החיווט</h2></summary>
 <table>
 <tr><th></th><th>מ־</th><th>אל</th></tr>
 <tr><td><i class="dot" style="background:#8a8a8a"></i></td><td class="en">DPO Final</td><td class="en">Optomix ch 1 in</td></tr>
