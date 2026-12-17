@@ -94,6 +94,7 @@ th{font-weight:500;color:var(--mute)}
 @media(max-width:560px){.read{grid-template-columns:1fr 1fr}}
 .doclink{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:15px;background:var(--bg)}.doclink:hover{border-color:var(--ink)}
 button:disabled{opacity:.45;cursor:default}
+.pop h3{padding-left:48px}
 body:not(.m4) .m4o,body:not(.mboth) .mb,body:not(.mrise) .mr,body:not(.mfall) .mf{display:none}
 </style>
 </head>
@@ -144,7 +145,7 @@ body:not(.m4) .m4o,body:not(.mboth) .mb,body:not(.mrise) .mr,body:not(.mfall) .m
 <rect x="400" y="40" width="140" height="150" rx="4" fill="#dcdcd8" stroke="#9a9a95"/>
 <text x="470" y="66" text-anchor="middle" font-size="18" font-weight="700" fill="#2a2a2a" letter-spacing="2">DPO</text>
 <circle cx="440" cy="115" r="18" fill="#e8e8e4" stroke="#222" stroke-width="1.2"/><line id="fk_p" data-c="440 115" x1="440" y1="115" x2="440" y2="100" stroke="#222" stroke-width="2.6" stroke-linecap="round"/>
-<text x="440" y="146" text-anchor="middle" font-size="8" fill="#333">FREQ A</text>
+<text x="440" y="146" text-anchor="middle" font-size="8" fill="#333">FREQ B</text>
 <circle cx="505" cy="160" r="8" fill="#bdbdb8" stroke="#555"/><circle cx="505" cy="160" r="4" fill="#111"/><text x="505" y="146" text-anchor="middle" font-size="8" fill="#333">FINAL</text>
 </g>
 <!-- Optomix: CH1 (bounces) then CH2 (energy), in series -->
@@ -242,7 +243,7 @@ body:not(.m4) .m4o,body:not(.mboth) .mb,body:not(.mrise) .mr,body:not(.mfall) .m
 </div>
 </div>
 
-<div id="pop" class="pop" hidden><div class="card" role="dialog" aria-modal="true" aria-labelledby="popT"><button class="x" id="popX" aria-label="סגירה">✕</button><h3 id="popT"></h3><div class="imgs" id="popI"></div><a class="more" id="popP" target="_blank" rel="noopener">דף המוצר</a><a class="more" id="popL" target="_blank" rel="noopener">להסבר המלא</a></div></div>
+<div id="pop" class="pop" hidden><div class="card" role="dialog" aria-modal="true" aria-labelledby="popT"><button class="x" id="popX" aria-label="סגירה">✕</button><h3 id="popT"></h3><div class="imgs" id="popI"></div></div></div>
 
 <script>
 {
@@ -407,11 +408,11 @@ function closeInfo(){for(const b of document.querySelectorAll('.kinfo'))b.hidden
 document.addEventListener('click',e=>{if(!e.target.closest('.kinfo'))closeInfo()});addEventListener('keydown',e=>{if(e.key==='Escape')closeInfo()});
 // ---------- module pictures ----------
 const MN='https://www.makenoisemusic.com/modules/',U='https://golkit1.github.io/interactive-electronics-studies/';
-const PARTS={maths:{t:'Maths',i:['img/maths_ch1.png','img/maths_ch4.png'],p:MN+'maths',l:U+'maths-bouncing-ball.html'},dpo:{t:'DPO · VCO A',i:['img/dpo_vcoa_full.jpg'],p:MN+'dpo',l:U+'dpo-final-circuit.html'},
+const PARTS={maths:{t:'Maths',i:['img/maths_ch1.png','img/maths_ch4.png'],p:MN+'maths',l:U+'maths-bouncing-ball.html'},dpo:{t:'DPO · VCO B + Final',i:['img/dpo_vcob_full.jpg'],p:MN+'dpo',l:U+'dpo-final-circuit.html'},
  opto:{t:'Optomix · CH1 + CH2',i:['img/optomix_ch1.png','img/optomix_ch2.png'],p:MN+'optomix'},brains:{t:'Brains · T-Gate',i:['img/brains.png'],p:MN+'brains'}};
 function openPart(k){const p=PARTS[k];if(!p)return;$('popT').textContent=p.t;const box=$('popI');box.innerHTML='';
   for(const src of p.i){const im=new Image();im.src=src;im.alt=p.t;box.appendChild(im)}
-  $('popP').href=p.p;const L=$('popL');if(p.l){L.href=p.l;L.style.display=''}else L.style.display='none';$('pop').hidden=false;$('popX').focus()}
+  $('pop').hidden=false;$('popX').focus()}
 function closePop(){$('pop').hidden=true}
 for(const el of document.querySelectorAll('#patch .lk'))el.addEventListener('click',()=>openPart(el.dataset.part));
 $('popX').onclick=closePop;$('pop').addEventListener('click',e=>{if(e.target.id==='pop')closePop()});addEventListener('keydown',e=>{if(e.key==='Escape')closePop()});
