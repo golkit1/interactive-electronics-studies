@@ -102,7 +102,7 @@ body:not(.m4) .m4o,body:not(.mboth) .mb,body:not(.mrise) .mr,body:not(.mfall) .m
 <div class="top">
 <div>
 <h1>שיעור 8 · הכדור המקפץ כמחשב</h1>
-<p class="lede">יחסים מקבילים: פיתוח. פאץ' אחד שגדל משלב לשלב. בשלב 1: הכדור עצמו, ואיך הציור של <span class="en">CH1</span> מותח את הקפיצות של <span class="en">CH4</span></p>
+<p class="lede">יחסים מקבילים: פיתוח. פאץ' אחד שגדל משלב לשלב. בשלב 1: הכדור עצמו (הגרסה בלי <span class="en">EOR</span>), ואיך הציור של <span class="en">CH1</span> מותח את הקפיצות של <span class="en">CH4</span></p>
 </div>
 <div class="btns">
 <button class="go" id="trig" title="אפשר גם מקש רווח">טריגר ▸ CH1</button>
@@ -116,23 +116,22 @@ body:not(.m4) .m4o,body:not(.mboth) .mb,body:not(.mrise) .mr,body:not(.mfall) .m
 <div class="tabs" role="group" aria-label="שלב בפאץ'" id="tabs"><button data-s="1" aria-pressed="true">1 · הכדור + אלסטיות</button><button data-s="2" aria-pressed="false" disabled title="בקרוב">2 · + SUM (בקרוב)</button><button data-s="3" aria-pressed="false" disabled title="בקרוב">3 · + INV (בקרוב)</button></div>
 <div class="main">
 <div class="mod dia"><span class="screw a"></span><span class="screw b"></span>
-<svg id="patch" direction="ltr" viewBox="0 0 690 520" role="img" aria-label="תרשים הפאץ': Brains T-Gate לכניסת הטריגר של ערוץ 1 ב־Maths. EOR של ערוץ 1 לכניסת Cycle של ערוץ 4. היציאה המשתנה של ערוץ 1 לכניסת Both של ערוץ 4. יציאת ה־unity של ערוץ 4 לכניסת השליטה של Optomix. DPO Final לכניסת הסיגנל של Optomix, ומשם למיקסר.">
+<svg id="patch" direction="ltr" viewBox="0 0 690 520" role="img" aria-label="תרשים הפאץ': Brains T-Gate לכניסת הטריגר של ערוץ 1 ב־Maths. ערוץ 4 במצב Cycle. היציאה המשתנה של ערוץ 1 לכניסת Fall CV של ערוץ 4. יציאת ה־unity של ערוץ 4 לשליטה של Optomix ערוץ 1, ויציאת ה־unity של ערוץ 1 לשליטה של Optomix ערוץ 2. DPO Final עובר דרך ערוץ 1 ואז ערוץ 2 של Optomix, ומשם למיקסר.">
 <defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.6"/></marker></defs>
 <!-- Maths: full faceplate (same drawing as maths-bouncing-ball.html) -->
 <g class="lk" data-part="maths"><title>תמונה מהמודול</title>
 <rect x="20" y="30" width="280" height="361" rx="4" fill="#dcdcd8" stroke="#9a9a95"/>
 <text x="160" y="58" text-anchor="middle" font-size="22" font-weight="700" fill="#2a2a2a" letter-spacing="2">MATHS</text>
 <g id="mFace"></g>
-<g font-size="8" fill="#333" text-anchor="middle">
-<text x="71" y="59">TRIG</text><text x="249" y="59">TRIG</text>
-<text x="35" y="140">CYCLE</text><text x="281" y="140">CYCLE</text>
-<text x="262" y="232" font-size="6.5">BOTH</text><text x="262" y="268" font-size="6.5">CYC</text>
-<text x="102" y="286">CH1</text><text x="217" y="286">CH4</text>
-<text x="38" y="369">EOR</text><text x="57" y="337">CH1</text><text x="127" y="337" font-weight="700">OR</text><text x="159" y="337" font-weight="700">SUM</text><text x="191" y="337">INV</text><text x="244" y="337">CH4</text><text x="277" y="369">EOC</text>
-<text x="102" y="145">RISE</text><text x="102" y="208">FALL</text><text x="102" y="276" font-size="7">RESPONSE</text>
-<text x="217" y="145">RISE</text><text x="217" y="208">FALL</text><text x="217" y="276" font-size="7">RESPONSE</text>
+<!-- labels exactly as in maths-bouncing-ball.html (shifted), plus the bus outs used in later tabs -->
+<g fill="#333" text-anchor="middle">
+<text x="71" y="59" font-size="8">TRIG</text><text x="249" y="59" font-size="8">TRIG</text>
+<text x="273" y="189" font-size="7.5">FALL</text><text x="273" y="257" font-size="7.5">CYCLE</text>
+<text x="38" y="367" font-size="7.5">EOR</text><text x="277" y="367" font-size="7.5">EOC</text>
+<text x="102" y="286" font-size="7.5">CH1</text><text x="217" y="286" font-size="7.5">CH4</text>
+<text x="127" y="337" font-size="7" font-weight="700">OR</text><text x="159" y="337" font-size="7" font-weight="700">SUM</text><text x="191" y="337" font-size="7" font-weight="700">INV</text>
 </g>
-<g font-size="9" font-weight="700" fill="#333" text-anchor="middle"><text x="110" y="303">1</text><text x="208" y="303">4</text></g>
+<g font-size="9" font-weight="700" fill="#333" text-anchor="middle"><text x="110" y="301">1</text><text x="208" y="301">4</text></g>
 </g>
 <!-- Brains T-Gate -->
 <g class="lk" data-part="brains"><title>תמונה מהמודול</title>
@@ -149,26 +148,30 @@ body:not(.m4) .m4o,body:not(.mboth) .mb,body:not(.mrise) .mr,body:not(.mfall) .m
 <text x="440" y="146" text-anchor="middle" font-size="8" fill="#333">FREQ A</text>
 <circle cx="505" cy="160" r="8" fill="#bdbdb8" stroke="#555"/><circle cx="505" cy="160" r="4" fill="#111"/><text x="505" y="146" text-anchor="middle" font-size="8" fill="#333">FINAL</text>
 </g>
-<!-- Optomix -->
+<!-- Optomix: CH1 (bounces) then CH2 (energy), in series -->
 <g class="lk" data-part="opto"><title>תמונה מהמודול</title>
-<rect x="430" y="240" width="130" height="200" rx="4" fill="#dcdcd8" stroke="#9a9a95"/>
-<text x="495" y="266" text-anchor="middle" font-size="16" font-weight="700" fill="#2a2a2a" letter-spacing="1">OPTOMIX</text>
-<g font-size="9" fill="#333" text-anchor="middle"><text x="495" y="290" font-weight="700">CH 1</text><text x="458" y="320">SIGNAL</text><text x="458" y="384">CTRL</text><text x="532" y="350">OUT</text></g>
-<polygon id="lpg" points="480,348 480,382 508,365" fill="#169a78" stroke="#169a78" fill-opacity=".1"/>
+<rect x="430" y="225" width="130" height="285" rx="4" fill="#dcdcd8" stroke="#9a9a95"/>
+<text x="495" y="248" text-anchor="middle" font-size="16" font-weight="700" fill="#2a2a2a" letter-spacing="1">OPTOMIX</text>
+<g font-size="9" fill="#333" text-anchor="middle"><text x="495" y="266" font-weight="700">CH 1</text><text x="458" y="282">SIGNAL</text><text x="458" y="338">CTRL</text><text x="532" y="310">OUT</text>
+<text x="495" y="396" font-weight="700">CH 2</text><text x="458" y="412">SIGNAL</text><text x="458" y="468">CTRL</text><text x="532" y="440">OUT</text></g>
+<polygon id="lpg" points="480,305 480,339 508,322" fill="#6c5fd6" stroke="#6c5fd6" fill-opacity=".1"/>
+<polygon id="lpg2" points="480,435 480,469 508,452" fill="#e2553a" stroke="#e2553a" fill-opacity=".1"/>
 <g id="oFace"></g>
 </g>
+<g><circle cx="281" cy="119" r="12" fill="none" stroke="#ffd21a" stroke-width="3"/><text x="281" y="145" text-anchor="middle" font-size="9" font-weight="700" fill="#a77c00">CYCLE ON</text></g>
 <!-- cables -->
 <g fill="none" stroke-linecap="round">
 <path id="cT" d="M118 472C170 470 160 400 120 380S60 120 71 75" stroke="#1fae4a" stroke-width="5"/>
-<path id="cE" d="M38 350C30 420 260 420 300 330S290 290 273 272" stroke="#e0a43c" stroke-width="5"/>
-<path id="cB" d="M110 316C110 290 200 300 240 270S270 240 281 236" stroke="#e2553a" stroke-width="6"/>
-<path id="cC" d="M244 350C250 440 400 470 458 398" stroke="#6c5fd6" stroke-width="6"/>
-<path id="cD" d="M505 160C510 230 400 240 420 300S450 334 458 334" stroke="#8a8a8a" stroke-width="5"/>
-<path id="oA" d="M532 365H650" stroke="#169a78" stroke-width="5" marker-end="url(#ar)"/>
+<path id="cB" d="M110 316C110 290 200 300 240 250S265 210 273 204" stroke="#e2553a" stroke-width="6"/>
+<path id="cC" d="M244 350C250 395 380 380 420 362S450 350 458 350" stroke="#6c5fd6" stroke-width="6"/>
+<path id="cU" d="M54 350C54 400 200 405 330 405S430 470 458 480" stroke="#2f7fe0" stroke-width="6"/>
+<path id="cD" d="M505 160C510 230 400 240 420 270S450 294 458 294" stroke="#8a8a8a" stroke-width="5"/>
+<path d="M532 322C600 330 600 400 520 405S470 420 458 424" stroke="#8a8a8a" stroke-width="5"/>
+<path id="oA" d="M532 452H650" stroke="#169a78" stroke-width="5" marker-end="url(#ar)"/>
 </g>
-<g fill="#111"><circle cx="118" cy="472" r="3"/><circle cx="71" cy="75" r="3"/><circle cx="38" cy="350" r="3"/><circle cx="273" cy="272" r="3"/><circle cx="110" cy="316" r="3"/><circle cx="281" cy="236" r="3"/><circle cx="244" cy="350" r="3"/><circle cx="458" cy="398" r="3"/><circle cx="505" cy="160" r="3"/><circle cx="458" cy="334" r="3"/></g>
-<text x="660" y="355" font-size="12" fill="var(--mute)" text-anchor="middle">מיקסר</text>
-<g font-size="12" font-weight="500"><text id="vBT" x="24" y="20" fill="#c2402a">OUT 1 → BOTH 0.0V</text><text id="vET" x="200" y="20" fill="#b07c12">EOR</text><text id="vCT" x="330" y="20" fill="#5a4ec4">CH4 0.0V</text></g>
+<g fill="#111"><circle cx="118" cy="472" r="3"/><circle cx="71" cy="75" r="3"/><circle cx="110" cy="316" r="3"/><circle cx="273" cy="204" r="3"/><circle cx="244" cy="350" r="3"/><circle cx="458" cy="350" r="3"/><circle cx="54" cy="350" r="3"/><circle cx="458" cy="480" r="3"/><circle cx="505" cy="160" r="3"/><circle cx="458" cy="294" r="3"/><circle cx="532" cy="322" r="3"/><circle cx="458" cy="424" r="3"/><circle cx="532" cy="452" r="3"/></g>
+<text x="660" y="442" font-size="12" fill="var(--mute)" text-anchor="middle">מיקסר</text>
+<g font-size="12" font-weight="500"><text id="vBT" x="24" y="20" fill="#c2402a">OUT 1 → FALL 0.0V</text><text id="vUT" x="200" y="20" fill="#1d62b8">CH1 0.0V</text><text id="vCT" x="330" y="20" fill="#5a4ec4">CH4 0.0V</text></g>
 </svg>
 </div>
 <div class="side">
@@ -178,10 +181,10 @@ body:not(.m4) .m4o,body:not(.mboth) .mb,body:not(.mrise) .mr,body:not(.mfall) .m
 <div class="seg" id="pre" role="group" aria-label="ציורים מוכנים"><button data-p="ball">כדור גומי</button><button data-p="pong">פינג‑פונג</button><button data-p="slow">נחיתה רכה</button><button data-p="rev">כדור הפוך</button><button id="ghost" title="הציור הנוכחי נשאר מקווקו, כדי להשוות אליו">📌 שמירה להשוואה</button></div>
 </div>
 <div class="mod"><span class="screw a"></span><span class="screw b"></span>
-<h2>צג: האנרגיה, ה־<span class="en">EOR</span>, והקפיצות</h2>
+<h2>צג: האנרגיה, הקפיצות, ומה שנשמע</h2>
 <div class="scope"><canvas id="scope"></canvas></div>
 <div class="read">
-<div><span>יציאה 1 → <span class="en">Both</span></span><b id="r1">0.0V</b></div>
+<div><span>יציאה 1 → <span class="en">Fall CV</span></span><b id="r1">0.0V</b></div>
 <div><span>קפיצה (<span class="en">Rise+Fall</span> של <span class="en">CH4</span>)</span><b id="rB">0</b></div>
 <div><span>מספר קפיצות</span><b id="rN">0</b></div>
 <div><span><span class="en">Optomix</span></span><b id="rO">0%</b></div>
@@ -192,7 +195,7 @@ body:not(.m4) .m4o,body:not(.mboth) .mb,body:not(.mrise) .mr,body:not(.mfall) .m
 
 <div class="rack" id="rack">
 <div class="mod"><span class="screw a"></span><span class="screw b"></span><h2>Maths CH1 <small>· Cycle OFF · envelope</small></h2><div class="knobs" id="kCH1"></div></div>
-<div class="mod"><span class="screw a"></span><span class="screw b"></span><h2>Maths CH4 <small>· Cycle in ← EOR</small></h2><div class="knobs" id="kCH4"></div></div>
+<div class="mod"><span class="screw a"></span><span class="screw b"></span><h2>Maths CH4 <small>· Cycle ON</small></h2><div class="knobs" id="kCH4"></div></div>
 <div class="mod"><span class="screw a"></span><span class="screw b"></span><h2>DPO · Brains <small>· Final → Optomix</small></h2><div class="knobs" id="kDPO"></div></div>
 </div>
 <p class="hint">גוררים כפתור למעלה או למטה (או גלגלת, או חיצים במקלדת). לחיצה כפולה מחזירה לערך מהפאץ'. מקש רווח שולח טריגר. כדאי להקשיב באוזניות.</p>
@@ -202,29 +205,32 @@ body:not(.m4) .m4o,body:not(.mboth) .mb,body:not(.mrise) .mr,body:not(.mfall) .m
 <details><summary><h2>הפאץ'</h2></summary>
 <table dir="ltr" style="text-align:left">
 <tr><td>Brains T‑Gate out → Maths ch 1 trig in</td></tr>
-<tr><td>Maths ch 1 EOR out → Maths ch 4 cycle in</td></tr>
-<tr><td>Maths ch 1 variable out → Maths ch 4 both in</td></tr>
+<tr><td>Maths ch 1 variable out → Maths ch 4 fall cv in</td></tr>
 <tr><td>Maths ch 4 unity out → Optomix ch 1 ctrl in</td></tr>
+<tr><td>Maths ch 1 unity out → Optomix ch 2 ctrl in</td></tr>
 <tr><td>DPO Final out → Optomix ch 1 in</td></tr>
-<tr><td>Optomix ch 1 out → main mixer</td></tr>
+<tr><td>Optomix ch 1 out → Optomix ch 2 in</td></tr>
+<tr><td>Optomix ch 2 out → main mixer</td></tr>
 </table>
-<p class="note">שני הערוצים של <span class="en">Maths</span> במצב <span class="en">Cycle OFF</span>. ל־<span class="en">CH4</span> יוצאים מה־<span class="en">unity out</span> (ליד ה־<span class="en">EOC</span>), כדי שהיציאה המשתנה של 4 תישאר פנויה ותמשיך להיכנס ל־<span class="en">SUM</span> בשלבים הבאים. לפי המדריך של <span class="en">Maths</span>, כבל ביציאה המשתנה מוציא את הערוץ מה־<span class="en">SUM</span> ומה־<span class="en">OR</span>.</p>
+<p class="note"><span class="en">CH1</span> במצב <span class="en">Cycle OFF</span>, וכפתור ה־<span class="en">Cycle</span> של <span class="en">CH4</span> לחוץ. אין כבל מה־<span class="en">EOR</span>. ל־<span class="en">CH4</span> יוצאים מה־<span class="en">unity out</span> (ליד ה־<span class="en">EOC</span>), כדי שהיציאה המשתנה של 4 תישאר פנויה ותמשיך להיכנס ל־<span class="en">SUM</span> בשלבים הבאים. לפי המדריך של <span class="en">Maths</span>, כבל ביציאה המשתנה מוציא את הערוץ מה־<span class="en">SUM</span> ומה־<span class="en">OR</span>.</p>
 </details>
 <details><summary><h2>איך זה עובד</h2></summary>
 <ol>
-<li><b>האנרגיה.</b> טריגר מ־<span class="en">Brains</span> מפעיל את <span class="en">CH1</span>: עלייה מהירה ל־<span class="en">8V</span> וירידה ארוכה. זו ה"אנרגיה" של הכדור, ואורך הירידה הוא כמה זמן הכדור קופץ.</li>
-<li><b>הקפיצות.</b> ה־<span class="en">EOR</span> של <span class="en">CH1</span> גבוה כל זמן הירידה, והוא נכנס ל־<span class="en">Cycle in</span> של <span class="en">CH4</span>. אז <span class="en">CH4</span> רץ במחזוריות רק כל עוד יש אנרגיה. כל מחזור של <span class="en">CH4</span> הוא קפיצה אחת, והוא פותח את ה־<span class="en">Optomix</span>: שומעים "טוק".</li>
-<li><b>ציור שמותח ציור.</b> היציאה המשתנה של <span class="en">CH1</span> נכנסת ל־<span class="en">Both CV</span> של <span class="en">CH4</span>. לפי המדריך, מתח חיובי שם מקצר את הזמן הכולל ומתח שלילי מאריך אותו. ה־<span class="en">Attenuverter</span> של 1 בצד השלילי: בהתחלה האנרגיה גבוהה, המתח שלילי מאוד, והקפיצות ארוכות. ככל שהאנרגיה יורדת, הקפיצות מתקצרות ומאיצות. זה הכדור.</li>
-<li><b>אלסטיות.</b> אותו פאץ', בלי לגעת בכבלים: <span class="en">Fall</span> של <span class="en">CH1</span> קובע כמה זמן הכדור קופץ, <span class="en">Response</span> של <span class="en">CH1</span> קובע אם ההאטה הדרגתית או פתאומית, ו־<span class="en">Response</span> של <span class="en">CH4</span> משנה את "החומר" של כל קפיצה. בסקופ רואים כל שינוי.</li>
-<li><b>כפל.</b> ה־<span class="en">Optomix</span> מכפיל את הצליל של <span class="en">DPO</span> בציור של <span class="en">CH4</span>: הצליל נשמע רק כשהקפיצה פותחת אותו.</li>
+<li><b>האנרגיה.</b> טריגר מ־<span class="en">Brains</span> מפעיל את <span class="en">CH1</span>: עלייה מהירה ל־<span class="en">8V</span> וירידה ארוכה. זו ה"אנרגיה" של הכדור.</li>
+<li><b>הקפיצות.</b> כפתור ה־<span class="en">Cycle</span> של <span class="en">CH4</span> לחוץ, אז <span class="en">CH4</span> קופץ כל הזמן. כל מחזור הוא קפיצה אחת, והוא פותח את ערוץ 1 של <span class="en">Optomix</span>: שומעים "טוק".</li>
+<li><b>ציור שמותח ציור.</b> היציאה המשתנה של <span class="en">CH1</span> נכנסת ל־<span class="en">Fall CV</span> של <span class="en">CH4</span>. לפי המדריך, מתח חיובי שם מאריך את הירידה. בהתחלה האנרגיה גבוהה והקפיצות ארוכות. ככל שהיא יורדת, הקפיצות מתקצרות ומאיצות. זה הכדור.</li>
+<li><b>מי משתיק את הכדור.</b> בלי <span class="en">EOR</span> שום דבר לא עוצר את <span class="en">CH4</span>. לכן ה־<span class="en">unity out</span> של <span class="en">CH1</span> שולט בערוץ 2 של <span class="en">Optomix</span>, שמחובר בטור אחרי ערוץ 1 ועובד כ־<span class="en">VCA</span>. ככל שהאנרגיה יורדת, הקפיצות נהיות שקטות ונעלמות.</li>
+<li><b>כפל.</b> הצליל מוכפל פעמיים: בקפיצה (<span class="en">CH4</span>) ובאנרגיה (<span class="en">CH1</span>). שני ציורים, אחד בתוך השני. בצג, הפס התחתון הוא התוצאה.</li>
+<li><b>אלסטיות.</b> בלי לגעת בכבלים: <span class="en">Fall</span> של <span class="en">CH1</span> קובע כמה זמן הכדור נשמע, <span class="en">Response</span> של <span class="en">CH1</span> קובע אם ההאטה הדרגתית או פתאומית, ו־<span class="en">Response</span> של <span class="en">CH4</span> משנה את "החומר" של כל קפיצה.</li>
 </ol>
 </details>
 <details><summary><h2>נסו</h2></summary>
 <ul>
 <li>לחצו על <b>כדור גומי</b>, <b>פינג‑פונג</b> ו<b>נחיתה רכה</b>. אותם כבלים, ציור אחר.</li>
 <li>לחצו <b>📌 שמירה להשוואה</b> ואז סובבו רק את ה־<span class="en">Response</span> של <span class="en">CH1</span>. בצג, ההאצה של הקפיצות משתנה גם אם המספר שלהן דומה.</li>
-<li>האריכו את ה־<span class="en">Fall</span> של <span class="en">CH1</span>: יותר קפיצות. קצרו אותו: הכדור נעצר מהר.</li>
-<li>סובבו את ה־<span class="en">Attenuverter</span> של 1 לצד החיובי (<b>כדור הפוך</b>): הקפיצות מתחילות מהר ומאטות. אותו חומר, כיוון הפוך בזמן.</li>
+<li>האריכו את ה־<span class="en">Fall</span> של <span class="en">CH1</span>: יותר קפיצות. קצרו אותו: הכדור נעלם מהר.</li>
+<li>שימו לב שבין טריגרים <span class="en">CH4</span> ממשיך לקפוץ (רואים בצג), רק לא שומעים אותו, כי ערוץ 2 של <span class="en">Optomix</span> סגור.</li>
+<li>סובבו את ה־<span class="en">Attenuverter</span> של 1 לצד השלילי (<b>כדור הפוך</b>): הקפיצות מתחילות מהר ומאטות. אותו חומר, כיוון הפוך בזמן.</li>
 <li>סובבו את ה־<span class="en">Attenuverter</span> של 1 לאמצע: אין מתיחה. כל הקפיצות באותו אורך, כמו שעון.</li>
 <li>הזיזו את ה־<span class="en">Response</span> של <span class="en">CH4</span> ל־<span class="en">Exp</span> או ל־<span class="en">Log</span> ושמעו איך ה"טוק" משתנה.</li>
 </ul>
@@ -244,13 +250,13 @@ body:not(.m4) .m4o,body:not(.mboth) .mb,body:not(.mrise) .mr,body:not(.mfall) .m
 const $=id=>document.getElementById(id);
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
 // ---------- parameters ----------
-const P={rise:.05,fall:.82,resp:0,att1:-.7,r4:.3,f4:.38,resp4:.4,pitch:.45,trate:.5};
+const P={rise:.05,fall:.82,resp:0,att1:.7,r4:.3,f4:.38,resp4:.4,pitch:.45,trate:.5};
 const T=p=>.001*Math.pow(10,4.3*Math.max(0,p));      // knob 0..1 -> seconds, 1 ms .. 20 s
 const hz=v=>55*Math.pow(16,v);
 function secs(t){return t<1?Math.round(t*1000)+' ms':t.toFixed(2)+' s'}
 function shape(x,r){if(Math.abs(r)<.02)return x;const n=1+3*Math.abs(r);return r>0?Math.pow(x,n):1-Math.pow(1-x,n)}
 const FULL=8;                        // Maths CH1 / CH4 unity outs swing 0..8V
-// Maths manual: Both CV in, positive = shorter total time, negative = longer. Here 8V moves the time by 35% of the knob's travel
+// Maths manual: Fall CV in, positive = longer fall, negative = shorter. Here 8V moves the time by 35% of the knob's travel
 const KCV=.35/FULL;
 
 // ---------- Maths ----------
@@ -258,30 +264,29 @@ const M1={st:0,ph:0,trig(){this.st=1},step(dt){
   if(this.st===1){this.ph+=dt/T(P.rise);if(this.ph>=1){this.ph=1;this.st=2}}
   else if(this.st===2){this.ph-=dt/T(P.fall);if(this.ph<=0){this.ph=0;this.st=0}}}};
 const u1=()=>FULL*shape(M1.ph,P.resp),v1=()=>P.att1*u1();   // unity and variable out 1
-const eor=()=>M1.st===2;                                     // EOR: high from the end of the rise until the end of the fall
-const e4r=()=>clamp(P.r4-KCV*v1(),0,1),e4f=()=>clamp(P.f4-KCV*v1(),0,1);   // CH4 times with Both CV from out 1
+const e4r=()=>P.r4,e4f=()=>clamp(P.f4+KCV*v1(),0,1);   // CH4 fall time with Fall CV from out 1
 let bounces=0;
-const M4={st:0,ph:0,step(dt){
-  if(this.st===0&&eor()){this.st=1;bounces++}
+const M4={st:1,ph:0,step(dt){                               // Cycle ON: always bouncing
   if(this.st===1){this.ph+=dt/T(e4r());if(this.ph>=1){this.ph=1;this.st=2}}
-  else if(this.st===2){this.ph-=dt/T(e4f());if(this.ph<=0){this.ph=0;if(eor()){this.st=1;bounces++}else this.st=0}}}};
+  else{this.ph-=dt/T(e4f());if(this.ph<=0){this.ph=0;this.st=1;if(u1()>.4)bounces++}}}};
 const u4=()=>FULL*shape(M4.ph,P.resp4);
 // Brains T-Gate, automatic mode
 let auto=true,tg=0,tgLed=0;const TP=v=>1+7*v;   // seconds between triggers
 function fire(){M1.trig();bounces=0;tgLed=1}
-const V={a:0,l:0,m:0,osc:0};
-function vac(dt,c){const k=c>V.a?1-Math.exp(-dt/.006):1-Math.exp(-dt/.09);V.a+=(c-V.a)*k}   // vactrol: fast on, slow off
+const V={a:0,b:0,l:0,m:0,osc:0};
+const vk=(c,x,dt)=>c>x?1-Math.exp(-dt/.006):1-Math.exp(-dt/.09);   // vactrol: fast on, slow off
+function vac(dt,c,d){V.a+=(c-V.a)*vk(c,V.a,dt);V.b+=(d-V.b)*vk(d,V.b,dt)}
 
 // ---------- audio ----------
 let ctx=null,node=null,master=null,on=false,hist=[],simT=0;
 function osc(ph){const t=2*Math.PI*ph,s=Math.sin(t),spk=Math.sign(s)*Math.pow(Math.abs(s),.35);let v=(.4*s+.6*spk)*1.4,i=0;while((v>1||v<-1)&&i<12){if(v>1)v=2-v;if(v<-1)v=-2-v;i++}return v}
-function stepAll(dt){if(auto){tg+=dt;if(tg>=TP(P.trate)){tg=0;fire()}}M1.step(dt);M4.step(dt);vac(dt,clamp(u4()/FULL,0,1))}
-function snap(){return{u1:u1(),v1:v1(),e:eor()?1:0,u4:u4(),a:V.a,st:M1.st}}
+function stepAll(dt){if(auto){tg+=dt;if(tg>=TP(P.trate)){tg=0;fire()}}M1.step(dt);M4.step(dt);vac(dt,clamp(u4()/FULL,0,1),clamp(u1()/FULL,0,1))}
+function snap(){return{u1:u1(),v1:v1(),u4:u4(),a:V.a,b:V.b,ab:V.a*V.b,st:M1.st}}
 function push(t){hist.push(Object.assign({t},snap()));if(hist.length>40000)hist.splice(0,hist.length-40000)}
 function process(e){const L=e.outputBuffer.getChannelData(0),R=e.outputBuffer.getChannelData(1),sr=ctx.sampleRate,dt=1/sr,f=hz(P.pitch);
   for(let n=0;n<L.length;n++){stepAll(dt);V.osc=(V.osc+f*dt)%1;const y=osc(V.osc);
     const fc=Math.min(sr*.45,80*Math.pow(2,7.2*V.a)),k=1-Math.exp(-2*Math.PI*fc*dt);V.l+=k*(y-V.l);V.m+=k*(V.l-V.m);   // Optomix: low-pass gate
-    const o=V.m*V.a*.4;L[n]=o;R[n]=o;simT+=dt;if((n&31)===0)push(simT)}}
+    const o=V.m*V.a*V.b*.45;L[n]=o;R[n]=o;simT+=dt;if((n&31)===0)push(simT)}}
 function init(){if(ctx)return true;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;
   ctx=new AC();node=ctx.createScriptProcessor(1024,0,2);node.onaudioprocess=process;
   master=ctx.createGain();master.gain.value=0;node.connect(master);master.connect(ctx.destination);return true}
@@ -301,17 +306,17 @@ const KN=[
  ['kCH1','rise','Rise',0,1,.05,v=>pct(v)+' · '+secs(T(v))],
  ['kCH1','fall','Fall',0,1,.82,v=>pct(v)+' · '+secs(T(v))],
  ['kCH1','resp','Response',-1,1,0,RSP,true],
- ['kCH1','att1','Attenuverter 1',-1,1,-.7,v=>bip(v)+' · '+(v*FULL).toFixed(1)+'V',true],
+ ['kCH1','att1','Attenuverter 1',-1,1,.7,v=>bip(v)+' · '+(v*FULL).toFixed(1)+'V',true],
  ['kCH4','r4','Rise',0,1,.3,v=>pct(v)+' · '+secs(T(v))],
  ['kCH4','f4','Fall',0,1,.38,v=>pct(v)+' · '+secs(T(v))],
  ['kCH4','resp4','Response',-1,1,.4,RSP,true],
  ['kDPO','pitch','DPO Freq',0,1,.45,v=>Math.round(hz(v))+' Hz'],
  ['kDPO','trate','T‑Gate',0,1,.5,v=>'every '+TP(v).toFixed(1)+' s']];
 const INFO={
- kCH1fall:'כמה זמן האנרגיה יורדת, כלומר כמה זמן ה־<span class="en">EOR</span> גבוה ו־<span class="en">CH4</span> קופץ.',
+ kCH1fall:'כמה זמן האנרגיה יורדת, כלומר כמה זמן שומעים את הכדור.',
  kCH1resp:'העקומה של האנרגיה. <span class="en">Log</span>: יורדת מהר ואז לאט, ולכן הקפיצות מאיצות מהר ואז נשארות מהירות. <span class="en">Exp</span>: יורדת לאט ואז מהר, ולכן הכדור "מחזיק" ואז נעצר פתאום.',
- kCH1att1:'כמה מהאנרגיה נכנס ל־<span class="en">Both CV</span> של <span class="en">CH4</span>, ובאיזה כיוון. בצד השלילי: אנרגיה גבוהה = קפיצות ארוכות, וכשהיא יורדת הן מתקצרות (כדור). בצד החיובי: הפוך. באמצע: כל הקפיצות שוות.',
- kCH4r4:'הזמן הבסיסי של העלייה בכל קפיצה, לפני שה־<span class="en">Both CV</span> מותח אותו.',
+ kCH1att1:'כמה מהאנרגיה נכנס ל־<span class="en">Fall CV</span> של <span class="en">CH4</span>, ובאיזה כיוון. בצד החיובי: אנרגיה גבוהה = קפיצות ארוכות, וכשהיא יורדת הן מתקצרות (כדור). בצד השלילי: הפוך. באמצע: כל הקפיצות שוות.',
+ kCH4r4:'הזמן של העלייה בכל קפיצה. ה־<span class="en">Fall CV</span> לא משנה אותו.',
  kCH4resp4:'הצורה של כל קפיצה. משנה את ה"טוק" שנשמע דרך ה־<span class="en">Optomix</span>.'};
 const ARC=(a0,a1)=>{const p=a=>[29+22*Math.sin(a*Math.PI/180),29-22*Math.cos(a*Math.PI/180)];const[x0,y0]=p(a0),[x1,y1]=p(a1);return`M${x0} ${y0}A22 22 0 ${Math.abs(a1-a0)>180?1:0} ${a1>a0?1:0} ${x1} ${y1}`};
 const knobs={},KM={};let faceDirty=true;
@@ -334,8 +339,8 @@ for(const[box,k,name,min,max,def,fmt,bp]of KN){
   el.addEventListener('keydown',e=>{const s={ArrowUp:.01,ArrowRight:.01,ArrowDown:-.01,ArrowLeft:-.01,PageUp:.1,PageDown:-.1}[e.key];
     if(s){e.preventDefault();set(P[k]+s*span)}else if(e.key==='Home'){e.preventDefault();set(min)}else if(e.key==='End'){e.preventDefault();set(max)}});}
 // presets: same cables, different drawing
-const PRE={ball:{rise:.05,fall:.82,resp:0,att1:-.7,r4:.3,f4:.38,resp4:.4},pong:{rise:.05,fall:.72,resp:-.6,att1:-.9,r4:.24,f4:.27,resp4:.8},
- slow:{rise:.05,fall:.88,resp:.6,att1:-.5,r4:.38,f4:.45,resp4:-.3},rev:{rise:.05,fall:.82,resp:0,att1:.7,r4:.3,f4:.38,resp4:.4}};
+const PRE={ball:{rise:.05,fall:.82,resp:0,att1:.7,r4:.3,f4:.38,resp4:.4},pong:{rise:.05,fall:.72,resp:-.6,att1:.9,r4:.24,f4:.27,resp4:.8},
+ slow:{rise:.05,fall:.88,resp:.6,att1:.5,r4:.38,f4:.45,resp4:-.3},rev:{rise:.05,fall:.82,resp:0,att1:-.7,r4:.3,f4:.38,resp4:.4}};
 for(const b of document.querySelectorAll('#pre [data-p]'))b.onclick=()=>{const o=PRE[b.dataset.p];for(const k in o)knobs[k](o[k]);fire()};
 let ghost=null;$('ghost').onclick=()=>{ghost={rise:P.rise,fall:P.fall,resp:P.resp};$('ghost').setAttribute('aria-pressed','true')};
 
@@ -351,7 +356,7 @@ const FK=[['rise','fk_r'],['fall','fk_f'],['resp','fk_s'],['att1','fk_1'],['r4',
  knob(217,123,15,'#2f63c8','fk_r4');knob(217,186,15,'#2f63c8','fk_f4');knob(217,254,15,'#2f63c8','fk_s4');
  knob(159,91,12,'#fff','fk_1');knob(159,149,12,'#fff',null,0);knob(159,204,12,'#fff',null,0);knob(159,259,12,'#fff',null,0);
  $('mFace').innerHTML=h;h='';
- jack(458,334);jack(458,398);jack(532,365);$('oFace').innerHTML=h;}
+ jack(458,294);jack(458,350);jack(532,322);jack(458,424);jack(458,480);jack(532,452);$('oFace').innerHTML=h;}
 
 // ---------- canvases ----------
 const shc=$('shape'),shx=shc.getContext('2d'),sc=$('scope'),sx=sc.getContext('2d');
@@ -371,9 +376,9 @@ function drawShape(){const W=shc.clientWidth,H=shc.clientHeight;if(!W)return;shx
   const one=(g,dash)=>{const r=T(g.rise),f=T(g.fall);curve(g,0,r,true,dash?mute:CR,dash);curve(g,r,f,false,dash?mute:CF,dash);return r};
   if(ghost)one(ghost,true);const r=one(P,false);
   if(M1.st){const now=M1.st===1?M1.ph*T(P.rise):r+(1-M1.ph)*T(P.fall);shx.fillStyle=ink;shx.beginPath();shx.arc(X(now),Y(u1()),5,0,7);shx.fill()}
-  shx.fillStyle=CF;shx.font='12px Rubik,sans-serif';shx.textAlign='center';shx.fillText('Fall '+secs(T(P.fall))+' = EOR',X(r+T(P.fall)*.6),Y(FULL*.75))}
+  shx.fillStyle=CF;shx.font='12px Rubik,sans-serif';shx.textAlign='center';shx.fillText('Fall '+secs(T(P.fall)),X(r+T(P.fall)*.6),Y(FULL*.75))}
 const WIN=()=>clamp(1.15*(T(P.rise)+T(P.fall)),1,20);
-const LANES=[['CH1 unity (energy)','u1','#ff7a5c',FULL],['EOR → CH4 cycle','e','#e0a43c',1.15],['CH4 unity → Optomix','u4','#a49bff',FULL]];
+const LANES=[['CH1 unity → Optomix CH2 (energy)','u1','#5aa9ff',FULL],['CH4 unity → Optomix CH1 (bounces)','u4','#a49bff',FULL],['Optomix CH1 × CH2 (what you hear)','ab','#7cf5ad',1]];
 function drawScope(){const w=sc.clientWidth,H=sc.clientHeight;if(!w||!hist.length)return;sx.clearRect(0,0,w,H);
   const W=WIN(),now=hist[hist.length-1].t,t0=now-W,lh=H/LANES.length;
   let i0=hist.length-1;while(i0>0&&hist[i0].t>t0)i0--;const pts=hist.slice(i0),stp=Math.max(1,Math.floor(pts.length/(w*1.5)));
@@ -390,11 +395,11 @@ function tick(now){
   if(!(on&&ctx&&ctx.state==='running'))simulate(now);else last=null;
   const h=hist[hist.length-1]||Object.assign({t:0},snap());
   drawShape();drawScope();
-  $('r1').textContent=h.v1.toFixed(1)+'V';$('rB').textContent=secs(T(e4r())+T(e4f()));$('rN').textContent=bounces;$('rO').textContent=Math.round(h.a*100)+'%';
-  $('vBT').textContent='OUT 1 → BOTH '+h.v1.toFixed(1)+'V';$('vET').setAttribute('fill-opacity',h.e?1:.3);$('vET').textContent=h.e?'EOR ON':'EOR off';$('vCT').textContent='CH4 '+h.u4.toFixed(1)+'V';
-  $('cB').setAttribute('stroke-opacity',.35+.65*clamp(Math.abs(h.v1)/FULL,0,1));$('cE').setAttribute('stroke-opacity',h.e?1:.3);$('cC').setAttribute('stroke-opacity',.35+.65*h.u4/FULL);
-  $('lpg').setAttribute('fill-opacity',.1+.9*h.a);$('oA').setAttribute('stroke-opacity',.2+.8*h.a);
-  $('led1').setAttribute('fill-opacity',.15+.85*h.u1/FULL);$('led4').setAttribute('fill-opacity',.15+.85*h.u4/FULL);$('ledC4').setAttribute('fill-opacity',h.e?1:.15);
+  $('r1').textContent=h.v1.toFixed(1)+'V';$('rB').textContent=secs(T(e4r())+T(e4f()));$('rN').textContent=bounces;$('rO').textContent=Math.round(h.ab*100)+'%';
+  $('vBT').textContent='OUT 1 → FALL '+h.v1.toFixed(1)+'V';$('vUT').textContent='CH1 '+h.u1.toFixed(1)+'V';$('cU').setAttribute('stroke-opacity',.35+.65*h.u1/FULL);$('lpg2').setAttribute('fill-opacity',.1+.9*h.b);$('vCT').textContent='CH4 '+h.u4.toFixed(1)+'V';
+  $('cB').setAttribute('stroke-opacity',.35+.65*clamp(Math.abs(h.v1)/FULL,0,1));$('cC').setAttribute('stroke-opacity',.35+.65*h.u4/FULL);
+  $('lpg').setAttribute('fill-opacity',.1+.9*h.a);$('oA').setAttribute('stroke-opacity',.2+.8*h.ab);
+  $('led1').setAttribute('fill-opacity',.15+.85*h.u1/FULL);$('led4').setAttribute('fill-opacity',.15+.85*h.u4/FULL);$('ledC4').setAttribute('fill-opacity',1);
   tgLed*=.9;$('tgLed').setAttribute('fill-opacity',.15+.85*tgLed);$('cT').setAttribute('stroke-opacity',.35+.65*tgLed);
   if(faceDirty){faceDirty=false;for(const[k,id]of FK){const m=KM[k];$(id).setAttribute('transform',`rotate(${-150+300*(P[k]-m[0])/(m[1]-m[0])} ${$(id).dataset.c})`)}}
   requestAnimationFrame(tick)}
@@ -404,7 +409,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('.kinfo'))closeInfo()
 // ---------- module pictures ----------
 const MN='https://www.makenoisemusic.com/modules/',U='https://golkit1.github.io/interactive-electronics-studies/';
 const PARTS={maths:{t:'Maths',i:['img/maths_ch1.png','img/maths_ch4.png'],p:MN+'maths',l:U+'maths-bouncing-ball.html'},dpo:{t:'DPO · VCO A',i:['img/dpo_vcoa_full.jpg'],p:MN+'dpo',l:U+'dpo-final-circuit.html'},
- opto:{t:'Optomix · CH1',i:['img/optomix_ch1.png'],p:MN+'optomix'},brains:{t:'Brains · T-Gate',i:['img/brains.png'],p:MN+'brains'}};
+ opto:{t:'Optomix · CH1 + CH2',i:['img/optomix_ch1.png','img/optomix_ch2.png'],p:MN+'optomix'},brains:{t:'Brains · T-Gate',i:['img/brains.png'],p:MN+'brains'}};
 function openPart(k){const p=PARTS[k];if(!p)return;$('popT').textContent=p.t;const box=$('popI');box.innerHTML='';
   for(const src of p.i){const im=new Image();im.src=src;im.alt=p.t;box.appendChild(im)}
   $('popP').href=p.p;const L=$('popL');if(p.l){L.href=p.l;L.style.display=''}else L.style.display='none';$('pop').hidden=false;$('popX').focus()}
