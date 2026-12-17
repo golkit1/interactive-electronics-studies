@@ -95,8 +95,8 @@ th{font-weight:500;color:var(--mute)}
 .doclink{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:15px;background:var(--bg)}.doclink:hover{border-color:var(--ink)}
 button:disabled{opacity:.45;cursor:default}
 .pop h3{padding-left:48px}
-body.st2.lfo .triA,body.st3 .triA,body.st4 .triA{display:inline}
-body:not(.st1) .s1,body:not(.st2) .s2,body.st1 .g2,body:not(.st3) .s3,body:not(.st4) .s4,body.st1 .g3,body.st2 .g3,body.st3 .n3,body.st4 .n3,body.st3 .nS3,body.st4 .n4,.triA,body:not(.lfo) .lfoO,body.lfo .offO{display:none}
+body.st2.lfo .triA,body.st3 .triA,body.st4 .triA,body.st5 .triA{display:inline}
+body:not(.st1) .s1,body:not(.st2) .s2,body.st1 .g2,body:not(.st3) .s3,body:not(.st4) .s4,body.st1 .g3,body.st2 .g3,body.st3 .n3,body.st4 .n3,body.st3 .nS3,body.st4 .n4,body:not(.st5) .s5,body.st5 .n5,body.st1 .g4,body.st2 .g4,body.st3 .g4,body.st5 .n3,.triA,body:not(.lfo) .lfoO,body.lfo .offO{display:none}
 body:not(.m4) .m4o,body:not(.mboth) .mb,body:not(.mrise) .mr,body:not(.mfall) .mf{display:none}
 </style>
 </head>
@@ -116,7 +116,7 @@ body:not(.m4) .m4o,body:not(.mboth) .mb,body:not(.mrise) .mr,body:not(.mfall) .m
 </div>
 </div>
 
-<div class="tabs" role="group" aria-label="שלב בפאץ'" id="tabs"><button data-s="1" aria-pressed="true">1 · הכדור + אלסטיות</button><button data-s="2" aria-pressed="false">2 · + SUM</button><button data-s="3" aria-pressed="false">3 · משב וכדור</button><button data-s="4" aria-pressed="false">4 · שני כדורים במראה</button></div>
+<div class="tabs" role="group" aria-label="שלב בפאץ'" id="tabs"><button data-s="1" aria-pressed="true">1 · הכדור + אלסטיות</button><button data-s="2" aria-pressed="false">2 · + SUM</button><button data-s="3" aria-pressed="false">3 · משב וכדור</button><button data-s="4" aria-pressed="false">4 · שני כדורים במראה</button><button data-s="5" aria-pressed="false">5 · במראה, בשני רמקולים</button></div>
 <div class="main">
 <div class="mod dia"><span class="screw a"></span><span class="screw b"></span>
 <svg id="patch" direction="ltr" viewBox="0 0 690 600" role="img" aria-label="תרשים הפאץ': Brains T-Gate לכניסת הטריגר של ערוץ 1 ב־Maths. ערוץ 4 במצב Cycle. היציאה המשתנה של ערוץ 1 לכניסת Fall CV של ערוץ 4. יציאת ה־unity של ערוץ 4 לשליטה של Optomix ערוץ 1, ויציאת ה־unity של ערוץ 1 לשליטה של Optomix ערוץ 2. DPO Final עובר דרך ערוץ 1 ואז ערוץ 2 של Optomix, ומשם למיקסר.">
@@ -169,7 +169,7 @@ body:not(.m4) .m4o,body:not(.mboth) .mb,body:not(.mrise) .mr,body:not(.mfall) .m
 <g id="oFace"></g>
 </g>
 <!-- stage 3: pink noise and VCO A into a small mixer, then Blinds -->
-<g class="g3">
+<g class="g3 n5">
 <rect x="330" y="450" width="82" height="76" rx="4" fill="#ecece8" stroke="#9a9a95"/><text x="371" y="466" text-anchor="middle" font-size="10" font-weight="700" fill="#2a2a2a">MIXER</text>
 
 <g font-size="7" fill="#333" text-anchor="middle"><text x="379" y="481">1</text><text x="379" y="511">2</text><text x="345" y="512">OUT</text></g>
@@ -179,9 +179,13 @@ body:not(.m4) .m4o,body:not(.mboth) .mb,body:not(.mrise) .mr,body:not(.mfall) .m
 </g>
 <g class="s3"><rect x="330" y="534" width="82" height="44" rx="4" fill="#ecece8" stroke="#9a9a95"/><text x="360" y="552" text-anchor="middle" font-size="10" font-weight="700" fill="#2a2a2a">NOISE</text><text x="360" y="566" text-anchor="middle" font-size="7" fill="#333">PINK</text>
 <circle cx="395" cy="558" r="8" fill="#bdbdb8" stroke="#555"/><circle cx="395" cy="558" r="4" fill="#111"/></g>
-<g class="s4"><circle cx="410" cy="172" r="8" fill="#bdbdb8" stroke="#555"/><circle cx="410" cy="172" r="4" fill="#111"/><text x="412" y="190" text-anchor="middle" font-size="6" fill="#333">1V/OCT A</text></g>
+<g class="g4"><circle cx="410" cy="172" r="8" fill="#bdbdb8" stroke="#555"/><circle cx="410" cy="172" r="4" fill="#111"/><text x="412" y="190" text-anchor="middle" font-size="6" fill="#333">1V/OCT A</text></g>
 <!-- Blinds CH1 (stages 3-4): the second voice -->
 <g class="lk g3" data-part="blinds" transform="translate(0 22)"><title>תמונה מהמודול</title>
+<g class="s5"><rect x="170" y="508" width="140" height="50" rx="4" fill="#f1f1ee" stroke="#9a9a95"/><text x="196" y="534" text-anchor="middle" font-size="8" fill="#333" font-weight="700">CH 2</text>
+<circle cx="232" cy="530" r="8" fill="#bdbdb8" stroke="#555"/><circle cx="232" cy="530" r="4" fill="#111"/><text x="232" y="550" text-anchor="middle" font-size="7" fill="#333">CV</text>
+<circle cx="262" cy="530" r="8" fill="#bdbdb8" stroke="#555"/><circle cx="262" cy="530" r="4" fill="#111"/><text x="262" y="550" text-anchor="middle" font-size="7" fill="#333">IN</text>
+<circle cx="292" cy="530" r="8" fill="#bdbdb8" stroke="#555"/><circle cx="292" cy="530" r="4" fill="#111"/><text x="292" y="550" text-anchor="middle" font-size="7" fill="#333">OUT</text></g>
 <rect x="170" y="410" width="140" height="102" rx="4" fill="#f1f1ee" stroke="#9a9a95"/>
 <text x="240" y="428" text-anchor="middle" font-size="13" font-weight="700" fill="#2a2a2a" letter-spacing="1">BLINDS</text>
 <text x="196" y="446" text-anchor="middle" font-size="8" fill="#333" font-weight="700">CH 1</text>
@@ -204,20 +208,24 @@ body:not(.m4) .m4o,body:not(.mboth) .mb,body:not(.mrise) .mr,body:not(.mfall) .m
 <path class="g2" id="cS" d="M159 350C160 412 370 400 385 300S440 210 494 172" stroke="#e0a43c" stroke-width="6"/>
 <path class="g2 lfoO n3" id="c2" d="M430 172C370 180 380 30 300 30S128 40 118 74" stroke="#1fae4a" stroke-width="5"/>
 <path class="g2" id="c3" d="M72 350C8 330 4 70 60 36S190 46 198 74" stroke="#2f7fe0" stroke-width="5" stroke-dasharray="9 5"/>
-<path class="s4" id="c4" d="M430 172C395 250 380 380 340 405S270 440 262 480" stroke="#2bb3a3" stroke-width="5"/>
+<path class="g4" id="c4" d="M430 172C395 250 380 380 340 405S270 440 262 480" stroke="#2bb3a3" stroke-width="5"/>
 <path class="s3" id="c5" d="M72 350C60 430 200 420 230 470S252 514 262 516" stroke="#2f7fe0" stroke-width="4" stroke-dasharray="4 4"/>
 <path class="s3" id="c4m" d="M430 172C412 260 408 400 404 440S396 470 395 478" stroke="#2bb3a3" stroke-width="5"/>
 <path class="s3" id="cNz" d="M395 558C420 550 415 515 395 508" stroke="#c9a0d8" stroke-width="5"/>
 <path class="s3" id="cMx" d="M345 493C320 500 300 470 262 480" stroke="#8a8a8a" stroke-width="5"/>
-<path class="s4" id="c6" d="M247 350C236 420 312 460 290 500S268 512 262 516" stroke="#6c5fd6" stroke-width="4" stroke-dasharray="4 4"/>
-<path class="s4" id="c7" d="M191 350C196 400 330 380 360 300S404 196 410 172" stroke="#e86fb0" stroke-width="5"/>
+<path class="g4" id="c6" d="M247 350C236 420 312 460 290 500S268 512 262 516" stroke="#6c5fd6" stroke-width="4" stroke-dasharray="4 4"/>
+<path class="g4" id="c7" d="M191 350C196 400 330 380 360 300S404 196 410 172" stroke="#e86fb0" stroke-width="5"/>
+<path class="s5" id="q1" d="M292 480C318 500 300 545 262 552" stroke="#2bb3a3" stroke-width="5"/>
+<path class="s5" id="q2" d="M72 350C58 460 170 565 232 552" stroke="#2f7fe0" stroke-width="4" stroke-dasharray="4 4"/>
+<path class="s5" id="q3" d="M292 552C360 585 600 580 646 512" stroke="#e86fb0" stroke-width="5" marker-end="url(#ar)"/>
+<g class="s5" font-size="13" font-weight="700" fill="var(--ink)"><text x="664" y="470">L</text><text x="664" y="520">R</text></g>
 <path class="s4" id="m1" d="M532 322C600 340 590 420 520 430S420 450 395 478" stroke="#8a8a8a" stroke-width="5"/>
 <path class="s4" id="m2" d="M292 480C320 530 370 530 395 508" stroke="#169a78" stroke-width="5"/>
 <path class="s4" id="m3" d="M345 493C330 440 420 430 440 425S452 424 458 424" stroke="#8a8a8a" stroke-width="5"/>
 <path class="s3" id="oB" d="M292 480C310 520 300 592 430 592S630 560 648 476" stroke="#169a78" stroke-width="5" marker-end="url(#ar)"/>
 <path id="oA" d="M532 452H650" stroke="#169a78" stroke-width="5" marker-end="url(#ar)"/>
 </g>
-<g fill="#111"><g class="s3"><circle cx="395" cy="478" r="3"/><circle cx="395" cy="508" r="3"/><circle cx="395" cy="558" r="3"/><circle cx="345" cy="493" r="3"/><circle cx="72" cy="350" r="3"/></g><g class="s4"><circle cx="191" cy="350" r="3"/><circle cx="410" cy="172" r="3"/></g><g class="s4"><circle cx="395" cy="478" r="3"/><circle cx="395" cy="508" r="3"/><circle cx="345" cy="493" r="3"/></g><g class="g3"><circle cx="430" cy="172" r="3"/><circle cx="262" cy="480" r="3"/><circle cx="262" cy="516" r="3"/><circle cx="292" cy="480" r="3"/></g><circle cx="118" cy="472" r="3"/><circle cx="71" cy="75" r="3"/><circle cx="110" cy="316" r="3"/><circle cx="281" cy="236" r="3"/><circle cx="247" cy="350" r="3"/><circle cx="458" cy="350" r="3"/><circle cx="72" cy="350" r="3"/><circle cx="458" cy="480" r="3"/><circle cx="528" cy="172" r="3"/><circle cx="458" cy="294" r="3"/><circle cx="532" cy="322" r="3"/><circle cx="458" cy="424" r="3"/><circle cx="532" cy="452" r="3"/></g>
+<g fill="#111"><g class="s3"><circle cx="395" cy="478" r="3"/><circle cx="395" cy="508" r="3"/><circle cx="395" cy="558" r="3"/><circle cx="345" cy="493" r="3"/><circle cx="72" cy="350" r="3"/></g><g class="g4"><circle cx="191" cy="350" r="3"/><circle cx="410" cy="172" r="3"/></g><g class="s5"><circle cx="262" cy="552" r="3"/><circle cx="232" cy="552" r="3"/><circle cx="292" cy="552" r="3"/><circle cx="72" cy="350" r="3"/></g><g class="s4"><circle cx="395" cy="478" r="3"/><circle cx="395" cy="508" r="3"/><circle cx="345" cy="493" r="3"/></g><g class="g3"><circle cx="430" cy="172" r="3"/><circle cx="262" cy="480" r="3"/><circle cx="262" cy="516" r="3"/><circle cx="292" cy="480" r="3"/></g><circle cx="118" cy="472" r="3"/><circle cx="71" cy="75" r="3"/><circle cx="110" cy="316" r="3"/><circle cx="281" cy="236" r="3"/><circle cx="247" cy="350" r="3"/><circle cx="458" cy="350" r="3"/><circle cx="72" cy="350" r="3"/><circle cx="458" cy="480" r="3"/><circle cx="528" cy="172" r="3"/><circle cx="458" cy="294" r="3"/><circle cx="532" cy="322" r="3"/><circle cx="458" cy="424" r="3"/><circle cx="532" cy="452" r="3"/></g>
 <text x="660" y="442" font-size="12" fill="var(--mute)" text-anchor="middle">מיקסר</text>
 <text class="g2" id="vST" x="440" y="20" font-size="12" font-weight="500" fill="#b07c12">SUM 0.0V</text>
 <g font-size="12" font-weight="500"><text id="vBT" x="24" y="20" fill="#c2402a">OUT 1 → FALL 0.0V</text><text id="vUT" x="200" y="20" fill="#1d62b8">CH1 0.0V</text><text id="vCT" x="330" y="20" fill="#5a4ec4">CH4 0.0V</text></g>
@@ -369,6 +377,33 @@ body:not(.m4) .m4o,body:not(.mboth) .mb,body:not(.mrise) .mr,body:not(.mfall) .m
 <li>חפשו ב־<span class="en">Freq A</span> נקודה שבה שני הקולות מתחילים באותו גובה: משם הם נפתחים כמו מניפה.</li>
 </ul>
 </details>
+<details class="s5"><summary><h2>הפאץ' · שלב 5</h2></summary>
+<p>כמו שלב 4, אבל בלי המיקסר: כל כדור עובר ב־<span class="en">VCA</span> של האנרגיה משלו ויוצא לרמקול משלו.</p>
+<table dir="ltr" style="text-align:left">
+<tr><td>Maths INV out → DPO VCO A 1V/Oct in</td></tr>
+<tr><td>DPO VCO A triangle out → Blinds ch 1 in</td></tr>
+<tr><td>Maths ch 4 unity out → Blinds ch 1 CV in (mult, also → Optomix ch 1 ctrl)</td></tr>
+<tr><td>Blinds ch 1 out → Blinds ch 2 in</td></tr>
+<tr><td>Maths ch 1 unity out → Blinds ch 2 CV in (mult)</td></tr>
+<tr><td>Blinds ch 2 out → mixer, right</td></tr>
+<tr><td>Optomix ch 1 out → Optomix ch 2 signal in (as in stage 2)</td></tr>
+<tr><td>Optomix ch 2 out → mixer, left</td></tr>
+</table>
+<p class="note">ב־<span class="en">Blinds</span> שני הערוצים עם <span class="en">Gain</span> על 0 ו־<span class="en">CV</span> חיובי. <span class="en">Freq A</span> גבוה (בערך <span class="en">600 Hz</span> בכפתור).</p>
+</details>
+<details class="s5"><summary><h2>איך זה עובד · שלב 5</h2></summary>
+<ol>
+<li><b>אותה מראה, שני מקומות.</b> הגובה של <span class="en">VCO A</span> בא מה־<span class="en">INV</span>, כמו בשלב 4. ההבדל הוא שהכדורים לא מתערבבים: <span class="en">Final</span> משמאל ו־<span class="en">VCO A</span> מימין.</li>
+<li><b>שני <span class="en">VCA</span> בטור.</b> <span class="en">Blinds CH1</span> פותח את הכדור השני בכל קפיצה (<span class="en">CH4</span>), ו־<span class="en">Blinds CH2</span> סוגר אותו עם האנרגיה (<span class="en">CH1</span>). זה אותו תפקיד ש־<span class="en">Optomix CH1</span> ו־<span class="en">CH2</span> עושים לכדור הראשון.</li>
+<li><b>יחסים מקבילים במרחב.</b> כשכל קול ברמקול אחר, קל לשמוע ששני קווים זזים יחד בכיוונים מנוגדים.</li>
+</ol>
+</details>
+<details class="s5"><summary><h2>נסו · שלב 5</h2></summary>
+<ul>
+<li>האזינו באוזניות: כדור אחד באוזן שמאל עולה, והשני באוזן ימין יורד.</li>
+<li>סובבו את ה־<span class="en">Attenuverter</span> של 4 ושמעו איך המרחק בגובה בין הרמקולים נפתח.</li>
+</ul>
+</details>
 </div>
 </div>
 </div>
@@ -417,7 +452,7 @@ const lHz=v=>.5*Math.pow(20,v);   // DPO VCO A as a slow LFO, 0.5 .. 10 Hz
 let lph=0;const lfoV=()=>5*(1-4*Math.abs(lph-.5));   // triangle, -5..+5V
 const ch2V=()=>P.ch2==='lfo'?lfoV():10;   // a cable in CH2 in replaces the internal 10V
 const sumV=()=>clamp(P.att2*ch2V()+P.att3*u1()+P.att4*u4(),-10,10);   // SUM: variable outs 2, 3, 4 (out 1 is patched, so it is off the bus); CH3 in <- CH1 unity
-const freqA=()=>P.stage===4?clamp(hz(P.pa)*Math.pow(2,-sumV()),8,12000):hz(P.pa);   // stage 4: INV = -SUM -> VCO A 1V/Oct
+const freqA=()=>P.stage>=4?clamp(hz(P.pa)*Math.pow(2,-sumV()),8,12000):hz(P.pa);   // stage 4: INV = -SUM -> VCO A 1V/Oct
 const freq=()=>P.stage>=2?clamp(hz(P.pitch)*Math.pow(2,sumV()),8,12000):hz(P.pitch);
 function stepAll(dt){if(auto){tg+=dt;if(tg>=TP(P.trate)){tg=0;fire()}}lph=(lph+lHz(P.lhz)*dt)%1;M1.step(dt);M4.step(dt);vac(dt,clamp(u4()/FULL,0,1),clamp(u1()/FULL,0,1))}
 function snap(){return{u1:u1(),v1:v1(),u4:u4(),a:V.a,b:V.b,ab:V.a*V.b,st:M1.st,sum:sumV(),inv:-sumV(),f:freq()}}
@@ -425,11 +460,12 @@ function push(t){hist.push(Object.assign({t},snap()));if(hist.length>40000)hist.
 function process(e){const L=e.outputBuffer.getChannelData(0),R=e.outputBuffer.getChannelData(1),sr=ctx.sampleRate,dt=1/sr;
   for(let n=0;n<L.length;n++){stepAll(dt);V.osc=(V.osc+freq()*dt)%1;const y=osc(V.osc);
     const fc=Math.min(sr*.45,80*Math.pow(2,7.2*V.a)),k=1-Math.exp(-2*Math.PI*fc*dt);V.l+=k*(y-V.l);V.m+=k*(V.l-V.m);   // Optomix: low-pass gate
-    let o=V.m*V.a*V.b*.45;
+    let o=V.m*V.a*V.b*.45,oR=null;
     if(P.stage>=3){V.oscA=(V.oscA+freqA()*dt)%1;
       if(P.stage===3)o=o*.8+((1-P.nm)*pink()+P.nm*Math.sin(2*Math.PI*V.oscA))*clamp(u1()/FULL,0,1)*.32;   // noise + sine -> mixer -> Blinds (CV = CH1 unity)
+      else if(P.stage===5)oR=(1-4*Math.abs(V.oscA-.5))*clamp(u4()/FULL,0,1)*clamp(u1()/FULL,0,1)*.4;   // stage 5: Blinds ch1 (CV CH4) -> ch2 (CV CH1) -> right; Optomix -> left
       else o=(V.m*V.a+(1-4*Math.abs(V.oscA-.5))*clamp(u4()/FULL,0,1)*.6)*V.b*.4}   // VCO A (pitch from INV) -> Blinds (CV = CH4 unity); mixed with Optomix CH1 out -> Optomix CH2 (energy)
-    L[n]=o;R[n]=o;simT+=dt;if((n&31)===0)push(simT)}}
+    if(oR===null){L[n]=o;R[n]=o}else{L[n]=o;R[n]=oR}simT+=dt;if((n&31)===0)push(simT)}}
 function init(){if(ctx)return true;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;
   ctx=new AC();node=ctx.createScriptProcessor(1024,0,2);node.onaudioprocess=process;
   master=ctx.createGain();master.gain.value=0;node.connect(master);master.connect(ctx.destination);return true}
@@ -556,7 +592,7 @@ function tick(now){
   $('r1').textContent=h.v1.toFixed(1)+'V';$('rB').textContent=secs(T(e4r())+T(e4f()));$('rN').textContent=bounces;$('rO').textContent=P.stage>=2?(h.sum||0).toFixed(1)+'V':Math.round(h.ab*100)+'%';if(P.stage>=2){$('vST').textContent='SUM '+(h.sum||0).toFixed(1)+'V · '+Math.round(h.f)+' Hz';$('cS').setAttribute('stroke-opacity',.35+.65*clamp(Math.abs(h.sum||0)/5,0,1));$('c3').setAttribute('stroke-opacity',.3+.7*Math.abs(P.att3))}
   $('vBT').textContent='OUT 1 → FALL '+h.v1.toFixed(1)+'V';$('vUT').textContent='CH1 '+h.u1.toFixed(1)+'V';$('cU').setAttribute('stroke-opacity',.35+.65*h.u1/FULL);$('lpg2').setAttribute('fill-opacity',.1+.9*h.b);$('vCT').textContent='CH4 '+h.u4.toFixed(1)+'V';
   $('cB').setAttribute('stroke-opacity',.35+.65*clamp(Math.abs(h.v1)/FULL,0,1));$('cC').setAttribute('stroke-opacity',.35+.65*h.u4/FULL);
-  $('lpg').setAttribute('fill-opacity',.1+.9*h.a);$('oA').setAttribute('stroke-opacity',.2+.8*h.ab);
+  $('lpg').setAttribute('fill-opacity',.1+.9*h.a);$('oA').setAttribute('stroke-opacity',.2+.8*h.ab);if(P.stage===5)$('q3').setAttribute('stroke-opacity',.2+.8*h.u4*h.u1/FULL/FULL);
   $('led1').setAttribute('fill-opacity',.15+.85*h.u1/FULL);$('led4').setAttribute('fill-opacity',.15+.85*h.u4/FULL);$('ledC4').setAttribute('fill-opacity',M4.st?1:.15);if(P.stage>=3){if(P.stage===3){$('oB').setAttribute('stroke-opacity',.2+.8*h.u1/FULL);$('c5').setAttribute('stroke-opacity',.35+.65*h.u1/FULL)}else{$('c6').setAttribute('stroke-opacity',.35+.65*h.u4/FULL);$('c7').setAttribute('stroke-opacity',.35+.65*clamp(Math.abs(h.inv||0)/4,0,1))}}
   tgLed*=.9;$('tgLed').setAttribute('fill-opacity',.15+.85*tgLed);$('cT').setAttribute('stroke-opacity',.35+.65*tgLed);
   if(faceDirty){faceDirty=false;for(const[k,id]of FK){const m=KM[k];$(id).setAttribute('transform',`rotate(${-150+300*(P[k]-m[0])/(m[1]-m[0])} ${$(id).dataset.c})`)}}
@@ -581,7 +617,7 @@ function applyTheme(t){document.documentElement.setAttribute('data-theme',t);con
 $('theme').onclick=()=>applyTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark');
 
 for(const[,k,,,,def]of KN)knobs[k](def);
-function setStage(n){P.stage=n;for(const k of[1,2,3,4])document.body.classList.toggle('st'+k,n===k);LANES=n===4?L4:n===3?L3:n>=2?L2:L1;knobs.pa(n===4?.86:.305);if(n>=3&&P.ch2==='lfo')document.querySelector('#ch2Sel [data-v="off"]').click();
+function setStage(n){P.stage=n;for(const k of[1,2,3,4,5])document.body.classList.toggle('st'+k,n===k);LANES=n>=4?L4:n===3?L3:n>=2?L2:L1;knobs.pa(n>=4?.86:.305);if(n>=3&&P.ch2==='lfo')document.querySelector('#ch2Sel [data-v="off"]').click();
   $('rOl').innerHTML=n>=2?'<span class="en">SUM</span>':'<span class="en">Optomix</span>';
   for(const b of document.querySelectorAll('#tabs button'))b.setAttribute('aria-pressed',+b.dataset.s===n)}
 for(const b of document.querySelectorAll('#tabs button'))b.onclick=()=>{if(!b.disabled)setStage(+b.dataset.s)};
