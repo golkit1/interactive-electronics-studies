@@ -105,7 +105,7 @@ body:not(.m4) .m4o,body:not(.mboth) .mb,body:not(.mrise) .mr,body:not(.mfall) .m
 <div class="top">
 <div>
 <h1>שיעור 8 · הכדור המקפץ כמחשב</h1>
-<p class="lede s2">שלב 2: אותו כדור, ועכשיו הוא גם זז בגובה. ה־<span class="en">SUM</span> של <span class="en">Maths</span> מחבר <span class="en">offset</span> מערוץ 2, את האנרגיה דרך ערוץ 3 ואת הקפיצות מערוץ 4, ונכנס ל־<span class="en">1V/Oct</span> של <span class="en">DPO</span></p>
+<p class="lede s2">שלב 2: אותו כדור, ועכשיו הוא גם זז בגובה. ה־<span class="en">SUM</span> של <span class="en">Maths</span> מחבר <span class="en">offset</span> מערוץ 2, את משך הקפיצות (CH1) דרך ערוץ 3 ואת הקפיצות מערוץ 4, ונכנס ל־<span class="en">1V/Oct</span> של <span class="en">DPO</span></p>
 <p class="lede s1">יחסים מקבילים: פיתוח. פאץ' אחד שגדל משלב לשלב. בשלב 1: הכדור עצמו (הגרסה בלי <span class="en">EOR</span>), ואיך הציור של <span class="en">CH1</span> מותח את הקפיצות של <span class="en">CH4</span></p>
 </div>
 <div class="btns">
@@ -232,12 +232,12 @@ body:not(.m4) .m4o,body:not(.mboth) .mb,body:not(.mrise) .mr,body:not(.mfall) .m
 </div>
 <div class="side">
 <div class="mod"><span class="screw a"></span><span class="screw b"></span>
-<h2>הציור של <span class="en">CH1</span> (ה"אנרגיה"): עלייה (<span style="color:#e2553a">כתום</span>) וירידה (<span style="color:#6c5fd6">סגול</span>)</h2>
+<h2>הציור של <span class="en">CH1</span> (משך הקפיצות): עלייה (<span style="color:#e2553a">כתום</span>) וירידה (<span style="color:#6c5fd6">סגול</span>)</h2>
 <div class="room" style="height:170px"><canvas id="shape"></canvas></div>
 <div class="seg" id="pre" role="group" aria-label="ציורים מוכנים"><button data-p="ball">כדור גומי</button><button data-p="rev">כדור הפוך</button><button id="ghost" title="הציור הנוכחי נשאר מקווקו, כדי להשוות אליו">📌 שמירה להשוואה</button></div>
 </div>
 <div class="mod"><span class="screw a"></span><span class="screw b"></span>
-<h2>צג: האנרגיה, הקפיצות, ומה שנשמע</h2>
+<h2>צג: משך הקפיצות, הקפיצות, ומה שנשמע</h2>
 <div class="scope"><canvas id="scope"></canvas></div>
 <div class="read">
 <div><span>יציאה 1 → <span class="en">Fall CV</span></span><b id="r1">0.0V</b></div>
@@ -275,11 +275,11 @@ body:not(.m4) .m4o,body:not(.mboth) .mb,body:not(.mrise) .mr,body:not(.mfall) .m
 </details>
 <details class="s1"><summary><h2>איך זה עובד</h2></summary>
 <ol>
-<li><b>האנרגיה.</b> טריגר מ־<span class="en">Brains</span> מפעיל את <span class="en">CH1</span>: עלייה מהירה ל־<span class="en">8V</span> וירידה ארוכה. זו ה"אנרגיה" של הכדור.</li>
+<li><b>משך הקפיצות.</b> טריגר מ־<span class="en">Brains</span> מפעיל את <span class="en">CH1</span>: עלייה מהירה ל־<span class="en">8V</span> וירידה ארוכה. זה משך הקפיצות של הכדור: כמה זמן הוא ממשיך לקפוץ.</li>
 <li><b>הקפיצות.</b> כפתור ה־<span class="en">Cycle</span> של <span class="en">CH4</span> לחוץ, אז <span class="en">CH4</span> קופץ כל הזמן. כל מחזור הוא קפיצה אחת, והוא פותח את ערוץ 1 של <span class="en">Optomix</span>: שומעים "טוק".</li>
-<li><b>ציור שמותח ציור.</b> היציאה המשתנה של <span class="en">CH1</span> נכנסת ל־<span class="en">Fall CV</span> של <span class="en">CH4</span>. לפי המדריך, מתח חיובי שם מאריך את הירידה. בהתחלה האנרגיה גבוהה והקפיצות ארוכות. ככל שהיא יורדת, הקפיצות מתקצרות ומאיצות. זה הכדור.</li>
-<li><b>מי משתיק את הכדור.</b> בלי <span class="en">EOR</span> שום דבר לא עוצר את <span class="en">CH4</span>. לכן ה־<span class="en">unity out</span> של <span class="en">CH1</span> שולט בערוץ 2 של <span class="en">Optomix</span>, שמחובר בטור אחרי ערוץ 1 ועובד כ־<span class="en">VCA</span>. ככל שהאנרגיה יורדת, הקפיצות נהיות שקטות ונעלמות.</li>
-<li><b>כפל.</b> הצליל מוכפל פעמיים: בקפיצה (<span class="en">CH4</span>) ובאנרגיה (<span class="en">CH1</span>). שני ציורים, אחד בתוך השני. בצג, הפס התחתון הוא התוצאה.</li>
+<li><b>ציור שמותח ציור.</b> היציאה המשתנה של <span class="en">CH1</span> נכנסת ל־<span class="en">Fall CV</span> של <span class="en">CH4</span>. לפי המדריך, מתח חיובי שם מאריך את הירידה. בהתחלה המתח של CH1 גבוה והקפיצות ארוכות. ככל שהיא יורדת, הקפיצות מתקצרות ומאיצות. זה הכדור.</li>
+<li><b>מי משתיק את הכדור.</b> בלי <span class="en">EOR</span> שום דבר לא עוצר את <span class="en">CH4</span>. לכן ה־<span class="en">unity out</span> של <span class="en">CH1</span> שולט בערוץ 2 של <span class="en">Optomix</span>, שמחובר בטור אחרי ערוץ 1 ועובד כ־<span class="en">VCA</span>. ככל שהמתח של CH1 יורד, הקפיצות נהיות שקטות ונעלמות.</li>
+<li><b>כפל.</b> הצליל מוכפל פעמיים: בקפיצה (<span class="en">CH4</span>) ובמשך הקפיצות (<span class="en">CH1</span>). שני ציורים, אחד בתוך השני. בצג, הפס התחתון הוא התוצאה.</li>
 <li><b>אלסטיות.</b> בלי לגעת בכבלים: <span class="en">Fall</span> של <span class="en">CH1</span> קובע כמה זמן הכדור נשמע, <span class="en">Response</span> של <span class="en">CH1</span> קובע אם ההאטה הדרגתית או פתאומית, ו־<span class="en">Response</span> של <span class="en">CH4</span> משנה את "החומר" של כל קפיצה.</li>
 </ol>
 </details>
@@ -308,16 +308,16 @@ body:not(.m4) .m4o,body:not(.mboth) .mb,body:not(.mrise) .mr,body:not(.mfall) .m
 <li><b>מי נכנס ל־<span class="en">SUM</span>.</b> ה־<span class="en">SUM</span> מחבר את היציאות המשתנות של ארבעת הערוצים, חוץ מאלה שיש בהן כבל. ביציאה 1 יש כבל (ל־<span class="en">Fall CV</span>), ולכן <span class="en">CH1</span> לא נכנס ישירות. ל־<span class="en">Optomix</span> יצאנו מה־<span class="en">unity</span> של 4, ולכן היציאה המשתנה של 4 פנויה, ו־<span class="en">CH4</span> כן נכנס.</li>
 <li><b>ערוץ 2 כמקור.</b> בלי כבל בכניסה, ערוץ 2 מקבל מבפנים <span class="en">10V</span> קבועים. ה־<span class="en">Attenuverter</span> שלו קובע כמה מהם נכנס ל־<span class="en">SUM</span>: זה ה"רצפה" של הכדור בגובה.</li>
 <li class="lfoO"><b>וריאציה: <span class="en">LFO</span> לערוץ 2.</b> כבל מ־<span class="en">VCO A</span> של <span class="en">DPO</span> (משולש, בתדר נמוך) נכנס לערוץ 2. הכבל מנתק את ה־<span class="en">10V</span> הפנימיים, אז כבר אין <span class="en">offset</span>: ה"רצפה" היא עכשיו כפתור ה־<span class="en">Freq</span> של <span class="en">DPO B</span>, וה־<span class="en">Attenuverter</span> של 2 הוא העומק של ה־<span class="en">LFO</span>. אותו כפתור, תפקיד אחר: מעבד מקור חיצוני במקום לייצר מתח.</li>
-<li><b>ערוץ 3 כמווסת של מקור חיצוני.</b> לערוץ 3 נכנס מתח שלא נוצר בו: ה־<span class="en">unity</span> של <span class="en">CH1</span>, האנרגיה. ה־<span class="en">Attenuverter</span> של 3 קובע כמה ממנה מגיע ל־<span class="en">SUM</span>, ובאיזה כיוון. ככה גם <span class="en">CH1</span> נכנס לחשבון, למרות שהיציאה 1 תפוסה.</li>
+<li><b>ערוץ 3 כמווסת של מקור חיצוני.</b> לערוץ 3 נכנס מתח שלא נוצר בו: ה־<span class="en">unity</span> של <span class="en">CH1</span>, משך הקפיצות. ה־<span class="en">Attenuverter</span> של 3 קובע כמה ממנה מגיע ל־<span class="en">SUM</span>, ובאיזה כיוון. ככה גם <span class="en">CH1</span> נכנס לחשבון, למרות שהיציאה 1 תפוסה.</li>
 <li><b>ערוץ 4: הקפיצות בגובה.</b> כל קפיצה מוסיפה ל־<span class="en">SUM</span> ציור קטן, וה־<span class="en">DPO</span> עולה ויורד איתה: "ציוץ" בכל קפיצה.</li>
-<li><b>ציור מורכב.</b> ה־<span class="en">SUM</span> הוא ציור חדש משלושה ציורים: קבוע, אנרגיה שדועכת, וקפיצות. הכדור מתחיל גבוה ו"נופל" בגובה תוך כדי שהוא קופץ. רואים את זה בפס התחתון בצג.</li>
+<li><b>ציור מורכב.</b> ה־<span class="en">SUM</span> הוא ציור חדש משלושה ציורים: קבוע, משך הקפיצות שדועך, וקפיצות. הכדור מתחיל גבוה ו"נופל" בגובה תוך כדי שהוא קופץ. רואים את זה בפס התחתון בצג.</li>
 </ol>
 <div class="eq offO">SUM = A2·10V + A3·CH1 + A4·CH4</div><div class="eq lfoO">SUM = A2·LFO + A3·CH1 + A4·CH4</div>
 </details>
 <details class="s2"><summary><h2>נסו · שלב 2</h2></summary>
 <ul>
 <li>סובבו רק את ה־<span class="en">Attenuverter</span> של 2: כל הכדור עולה או יורד בגובה, בלי שהצורה משתנה.</li>
-<li>סובבו את ה־<span class="en">Attenuverter</span> של 3 לאמצע: הכדור כבר לא "נופל" בגובה, רק מצייץ. לצד השלילי: הוא עולה בגובה ככל שהוא מאבד אנרגיה.</li>
+<li>סובבו את ה־<span class="en">Attenuverter</span> של 3 לאמצע: הכדור כבר לא "נופל" בגובה, רק מצייץ. לצד השלילי: הוא עולה בגובה ככל שמשך הקפיצות דועך.</li>
 <li>הפכו את ה־<span class="en">Attenuverter</span> של 4 לצד השלילי: כל קפיצה היא עכשיו צניחה בגובה במקום ציוץ.</li>
 <li>עברו ל־„<span class="en">CH2 ← DPO A (LFO)</span>”: הכדור קופץ על רצפה שרועדת. שנו את קצב ה־<span class="en">LFO</span> ואת ה־<span class="en">Attenuverter</span> של 2, והפכו אותו לצד השלילי.</li>
 <li>שנו את ה־<span class="en">Fall</span> של <span class="en">CH1</span> בין טריגרים: אותו מוטיב, כל פעם בפיתוח אחר.</li>
@@ -364,7 +364,7 @@ body:not(.m4) .m4o,body:not(.mboth) .mb,body:not(.mrise) .mr,body:not(.mfall) .m
 <details class="s4"><summary><h2>איך זה עובד · שלב 4</h2></summary>
 <ol>
 <li><b><span class="en">INV</span> = <span class="en">SUM</span> הפוך.</b> כל מה שמעלה את <span class="en">VCO B</span> מוריד את <span class="en">VCO A</span> באותה מידה. אותו ציור מורכב, במראה.</li>
-<li><b>שני כדורים באותו קצב.</b> ה־<span class="en">unity</span> של <span class="en">CH4</span> פותח גם את <span class="en">Optomix CH1</span> וגם את <span class="en">Blinds</span>, אז שני הקולות קופצים יחד. שניהם עוברים במיקסר אל <span class="en">Optomix CH2</span>, שנסגר עם האנרגיה של <span class="en">CH1</span>, וככה שני הכדורים גם נעצרים יחד.</li>
+<li><b>שני כדורים באותו קצב.</b> ה־<span class="en">unity</span> של <span class="en">CH4</span> פותח גם את <span class="en">Optomix CH1</span> וגם את <span class="en">Blinds</span>, אז שני הקולות קופצים יחד. שניהם עוברים במיקסר אל <span class="en">Optomix CH2</span>, שנסגר עם משך הקפיצות של <span class="en">CH1</span>, וככה שני הכדורים גם נעצרים יחד.</li>
 <li><b>יחסים מקבילים: תנועה מנוגדת.</b> שני קווים בו־זמנית, באותו קצב ובכיוונים הפוכים בגובה. כשאחד "נופל", השני "עולה".</li>
 </ol>
 <div class="eq">INV = −(A2·10V + A3·CH1 + A4·CH4)</div>
@@ -377,7 +377,7 @@ body:not(.m4) .m4o,body:not(.mboth) .mb,body:not(.mrise) .mr,body:not(.mfall) .m
 </ul>
 </details>
 <details class="s5"><summary><h2>הפאץ' · שלב 5</h2></summary>
-<p>כמו שלב 4, אבל בלי המיקסר: כל כדור עובר ב־<span class="en">VCA</span> של האנרגיה משלו ויוצא לרמקול משלו.</p>
+<p>כמו שלב 4, אבל בלי המיקסר: כל כדור עובר ב־<span class="en">VCA</span> משלו שנסגר עם משך הקפיצות ויוצא לרמקול משלו.</p>
 <table dir="ltr" style="text-align:left">
 <tr><td>Maths INV out → DPO VCO A 1V/Oct in</td></tr>
 <tr><td>DPO VCO A triangle out → Blinds ch 1 in</td></tr>
@@ -393,7 +393,7 @@ body:not(.m4) .m4o,body:not(.mboth) .mb,body:not(.mrise) .mr,body:not(.mfall) .m
 <details class="s5"><summary><h2>איך זה עובד · שלב 5</h2></summary>
 <ol>
 <li><b>אותה מראה, שני מקומות.</b> הגובה של <span class="en">VCO A</span> בא מה־<span class="en">INV</span>, כמו בשלב 4. ההבדל הוא שהכדורים לא מתערבבים: <span class="en">Final</span> משמאל ו־<span class="en">VCO A</span> מימין.</li>
-<li><b>שני <span class="en">VCA</span> בטור.</b> <span class="en">Blinds CH1</span> פותח את הכדור השני בכל קפיצה (<span class="en">CH4</span>), ו־<span class="en">Blinds CH2</span> סוגר אותו עם האנרגיה (<span class="en">CH1</span>). זה אותו תפקיד ש־<span class="en">Optomix CH1</span> ו־<span class="en">CH2</span> עושים לכדור הראשון.</li>
+<li><b>שני <span class="en">VCA</span> בטור.</b> <span class="en">Blinds CH1</span> פותח את הכדור השני בכל קפיצה (<span class="en">CH4</span>), ו־<span class="en">Blinds CH2</span> סוגר אותו עם משך הקפיצות (<span class="en">CH1</span>). זה אותו תפקיד ש־<span class="en">Optomix CH1</span> ו־<span class="en">CH2</span> עושים לכדור הראשון.</li>
 <li><b>יחסים מקבילים במרחב.</b> כשכל קול ברמקול אחר, קל לשמוע ששני קווים זזים יחד בכיוונים מנוגדים.</li>
 </ol>
 </details>
@@ -554,9 +554,9 @@ function drawShape(){const W=shc.clientWidth,H=shc.clientHeight;if(!W)return;shx
   if(M1.st){const now=M1.st===1?M1.ph*T(P.rise):r+(1-M1.ph)*T(P.fall);shx.fillStyle=ink;shx.beginPath();shx.arc(X(now),Y(u1()),5,0,7);shx.fill()}
   shx.fillStyle=CF;shx.font='12px Rubik,sans-serif';shx.textAlign='center';shx.fillText('Fall '+secs(T(P.fall)),X(r+T(P.fall)*.6),Y(FULL*.75))}
 const WIN=()=>clamp(1.15*(T(P.rise)+T(P.fall)),1,20);
-const L1=[['CH1 unity → Optomix CH2 (energy)','u1','#5aa9ff',FULL],['CH4 unity → Optomix CH1 (bounces)','u4','#a49bff',FULL],['Optomix CH1 × CH2 (what you hear)','ab','#7cf5ad',1]];
+const L1=[['CH1 unity → Optomix CH2 (bounce time)','u1','#5aa9ff',FULL],['CH4 unity → Optomix CH1 (bounces)','u4','#a49bff',FULL],['Optomix CH1 × CH2 (what you hear)','ab','#7cf5ad',1]];
 const L2=[L1[0],L1[1],['SUM → DPO B 1V/Oct','sum','#e0a43c',6,true]];
-const L3=[['CH1 unity → Optomix CH2 + Blinds CV (energy · the gust)','u1','#5aa9ff',FULL],['CH4 unity → Optomix CH1 (the ball)','u4','#a49bff',FULL],L2[2]];
+const L3=[['CH1 unity → Optomix CH2 + Blinds CV (bounce time · the gust)','u1','#5aa9ff',FULL],['CH4 unity → Optomix CH1 (the ball)','u4','#a49bff',FULL],L2[2]];
 const L4=[['CH4 unity → Optomix CH1 + Blinds CV (both balls)','u4','#a49bff',FULL],L2[2],['INV → DPO A 1V/Oct','inv','#e86fb0',6,true]];
 let LANES=L1;
 function drawScope(){const w=sc.clientWidth,H=sc.clientHeight;if(!w||!hist.length)return;sx.clearRect(0,0,w,H);
