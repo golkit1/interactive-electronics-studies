@@ -94,6 +94,7 @@ th{font-weight:500;color:var(--mute)}
 @media(max-width:560px){.read{grid-template-columns:1fr 1fr}}
 .doclink{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:15px;background:var(--bg)}.doclink:hover{border-color:var(--ink)}
 button:disabled{opacity:.45;cursor:default}
+body:not(.m4) .m4o,body:not(.mboth) .mb,body:not(.mrise) .mr,body:not(.mfall) .mf{display:none}
 </style>
 </head>
 <body>
@@ -101,7 +102,7 @@ button:disabled{opacity:.45;cursor:default}
 <div class="top">
 <div>
 <h1>ה־<span class="en">Maths</span> כמחשב · ציור אלסטי</h1>
-<p class="lede">שיעור 8 · יחסים מקבילים: פאץ' 1. ציור אחד מ־<span class="en">Maths</span> מזיז את הגובה של <span class="en">DPO</span>. משנים רק את צורת הציור, ושומעים את אותו אירוע הופך ממכה לנשיפה</p>
+<p class="lede">שיעור 8 · יחסים מקבילים: פאץ' 1. ציור אחד מ־<span class="en">Maths</span> מזיז את הגובה של <span class="en">DPO</span>. משנים רק את צורת הציור, ביד או במתח מ־<span class="en">CH4</span>, ושומעים את אותו אירוע הופך ממכה לנשיפה</p>
 </div>
 <div class="btns">
 <button class="go" id="snd" aria-pressed="false">▸ הפעלת צליל</button>
@@ -113,7 +114,7 @@ button:disabled{opacity:.45;cursor:default}
 <div class="tabs" role="group" aria-label="פאץ' בשיעור" id="tabs"><button data-s="1" aria-pressed="true">1 · ציור אלסטי</button><button data-s="2" aria-pressed="false" disabled title="בקרוב">2 · תנועה נגדית (בקרוב)</button><button data-s="3" aria-pressed="false" disabled title="בקרוב">3 · ציור שמעצב ציור (בקרוב)</button></div>
 <div class="main">
 <div class="mod dia"><span class="screw a"></span><span class="screw b"></span>
-<svg id="patch" direction="ltr" viewBox="0 0 690 420" role="img" aria-label="תרשים הפאץ': היציאה המשתנה של ערוץ 1 ב־Maths, במצב Cycle, נכנסת ל־1V/Oct של VCO A ב־DPO. יציאת Final של DPO הולכת למיקסר.">
+<svg id="patch" direction="ltr" viewBox="0 0 690 420" role="img" aria-label="תרשים הפאץ': היציאה המשתנה של ערוץ 1 ב־Maths, במצב Cycle, נכנסת ל־1V/Oct של VCO A ב־DPO. יציאת Final של DPO הולכת למיקסר. במצב CH4, היציאה המשתנה של ערוץ 4 נכנסת לכניסת Rise, Fall או Both של ערוץ 1.">
 <defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.6"/></marker></defs>
 <!-- Maths: full faceplate (same drawing as maths-bouncing-ball.html) -->
 <g class="lk" data-part="maths"><title>תמונה מהמודול</title>
@@ -123,7 +124,7 @@ button:disabled{opacity:.45;cursor:default}
 <g font-size="8" fill="#333" text-anchor="middle">
 <text x="71" y="59">TRIG</text><text x="249" y="59">TRIG</text>
 <text x="273" y="189">FALL</text><text x="273" y="257">CYCLE</text>
-<text x="35" y="140">CYCLE</text>
+<text x="35" y="140">CYCLE</text><text x="58" y="168" font-size="6.5">RISE</text><text x="58" y="200" font-size="6.5">FALL</text><text x="58" y="232" font-size="6.5">BOTH</text>
 <text x="102" y="286">CH1</text><text x="217" y="286">CH4</text>
 <text x="38" y="369">EOR</text><text x="57" y="337">CH1</text><text x="127" y="337" font-weight="700">OR</text><text x="159" y="337" font-weight="700">SUM</text><text x="191" y="337">INV</text><text x="244" y="337">CH4</text><text x="277" y="369">EOC</text>
 <text x="102" y="145">RISE</text><text x="102" y="208">FALL</text><text x="102" y="276" font-size="7">RESPONSE</text>
@@ -144,11 +145,15 @@ button:disabled{opacity:.45;cursor:default}
 <!-- cables -->
 <g fill="none" stroke-linecap="round">
 <path id="cA" d="M110 316C120 400 330 400 360 330S390 240 430 240" stroke="#e2553a" stroke-width="6"/>
+<path class="mr" id="c4r" d="M208 316C215 380 0 400 6 300S20 172 38 172" stroke="#e0a43c" stroke-width="6"/>
+<path class="mf" id="c4f" d="M208 316C215 380 0 400 6 300S20 204 38 204" stroke="#e0a43c" stroke-width="6"/>
+<path class="mb" id="c4b" d="M208 316C215 380 0 400 6 300S20 236 38 236" stroke="#e0a43c" stroke-width="6"/>
 <path id="oA" d="M510 310C560 310 580 300 640 300" stroke="#8a8a8a" stroke-width="5" marker-end="url(#ar)"/>
 </g>
 <g fill="#111"><circle cx="110" cy="316" r="3"/><circle cx="430" cy="240" r="3"/><circle cx="510" cy="310" r="3"/></g>
 <text x="650" y="292" font-size="12" fill="var(--mute)" text-anchor="middle">מיקסר</text>
 <text id="vAT" x="24" y="20" font-size="12" font-weight="500" fill="#c2402a">CH1 0.0V</text>
+<text class="m4o" id="v4T" x="180" y="20" font-size="12" font-weight="500" fill="#b07c12">OUT 4 0.0V</text>
 <text id="vPT" x="400" y="20" font-size="12" font-weight="500" fill="var(--ink)">0 Hz</text>
 </svg>
 </div>
@@ -175,6 +180,10 @@ button:disabled{opacity:.45;cursor:default}
 <div class="mod"><span class="screw a"></span><span class="screw b"></span><h2>Maths CH1 <small>· Cycle → variable out 1</small></h2><div class="knobs" id="kCH1"></div>
 <div class="cyc"><button id="cycle" aria-pressed="true">Cycle ON</button><button id="trig">Trig ▸</button></div>
 </div>
+<div class="mod"><span class="screw a"></span><span class="screw b"></span><h2>מה משנה את הזמנים של <span class="en">CH1</span></h2>
+<div class="seg" id="modSel" role="group" aria-label="לאן נכנס CH4" style="direction:ltr;justify-content:center"><button data-m="off" aria-pressed="true">ידני בלבד</button><button data-m="both" aria-pressed="false">CH4 → Both CV</button><button data-m="rise" aria-pressed="false">CH4 → Rise CV</button><button data-m="fall" aria-pressed="false">CH4 → Fall CV</button></div>
+<p class="note" id="modNote">רק הכפתורים. בחרו כבל מ־<span class="en">CH4</span> כדי שמתח ימתח את הציור.</p></div>
+<div class="mod m4o"><span class="screw a"></span><span class="screw b"></span><h2>Maths CH4 <small>· Cycle (slow) → variable out 4</small></h2><div class="knobs" id="kCH4"></div></div>
 <div class="mod"><span class="screw a"></span><span class="screw b"></span><h2>DPO <small>· VCO A → Final</small></h2><div class="knobs" id="kDPO"></div></div>
 </div>
 <div class="man" style="margin-bottom:10px" id="man" hidden><label for="manR">בהשהיה: הזיזו ביד את המתח של <span class="en">CH1</span> (לפני ה־<span class="en">Attenuverter</span>)</label>
@@ -192,6 +201,16 @@ button:disabled{opacity:.45;cursor:default}
 <li><b>אלסטיות.</b> אפשר למתוח את הציור (להאריך), לכווץ אותו, להטות אותו (עלייה קצרה וירידה ארוכה) או לעקם אותו. כל אלה הם אותו ציור, ולכן אותו חומר, בגרסאות שונות. זה הבסיס ליחס בין אירועים: אותו דבר, אחרת.</li>
 </ol>
 </details>
+<details><summary><h2>מתח שמותח את הציור (<span class="en">CH4</span>)</h2></summary>
+<ol>
+<li><b>הפאץ'.</b> <span class="en">CH4</span> במצב <span class="en">Cycle</span>, איטי הרבה יותר מ־<span class="en">CH1</span> (כמה שניות לכל מחזור). היציאה המשתנה של ערוץ 4 נכנסת לאחת מכניסות הזמן של <span class="en">CH1</span>, משמאל לכפתורים.</li>
+<li><b><span class="en">Both CV</span>.</b> מתח חיובי מקצר את ה־<span class="en">Rise</span> וגם את ה־<span class="en">Fall</span>, ומתח שלילי מאריך אותם. כש־<span class="en">CH4</span> עולה, הציור של <span class="en">CH1</span> מתכווץ ומאיץ. כשהוא יורד, הציור נמתח ומאט. הצורה נשארת, רק הקנה מידה בזמן משתנה.</li>
+<li><b><span class="en">Rise CV</span> או <span class="en">Fall CV</span>.</b> כאן הכיוון הפוך: מתח חיובי מאריך. ורק צד אחד של הציור זז, אז היחס בין העלייה לירידה משתנה. ב־<span class="en">Fall CV</span> אותו אירוע עובר ממכה קצרה לנפילה ארוכה, בלי לגעת בכפתור.</li>
+<li><b>מה רואים.</b> בחלון של הציור למעלה הצורה נמתחת ומתכווצת בזמן אמת, ובצג רואים את הקו הכתום של <span class="en">CH4</span> מעל הציור של <span class="en">CH1</span>, שמתקרב ומתרחק.</li>
+<li><b>עקומה.</b> ל־<span class="en">Response</span> אין כניסת מתח ב־<span class="en">Maths</span>, אז את העקומה משנים רק ביד.</li>
+</ol>
+<p class="note">בעמוד, <span class="en">8V</span> בכניסה מזיזים את הזמן בערך כמו שליש סיבוב של הכפתור. על המודול עצמו הכמות יכולה להיות קצת אחרת, ולכן כדאי להתחיל עם ה־<span class="en">Attenuverter</span> של 4 נמוך.</p>
+</details>
 <details><summary><h2>נסו</h2></summary>
 <ul>
 <li>לחצו על <b>מכה</b> ואחר כך על <b>נשיפה</b>. אותו כבל, אותם גבהים. ההבדל הוא רק בזמנים ובעקומה.</li>
@@ -200,6 +219,9 @@ button:disabled{opacity:.45;cursor:default}
 <li>קצרו את שניהם מאוד: מתחת לבערך <span class="en">50 ms</span> כבר לא שומעים תנועה בגובה, אלא צבע חדש (זה כבר <span class="en">FM</span>, משיעור 4).</li>
 <li>כבו את ה־<span class="en">Cycle</span> ולחצו <span class="en">Trig</span>: ציור אחד בלבד, אירוע עם התחלה וסוף.</li>
 <li>לחצו „השהיית תנועה” (או מקש רווח) והזיזו את הפס ביד. כך שומעים כל וולט כגובה, בלי הזמן.</li>
+<li>בחרו <span class="en">CH4 → Fall CV</span> ולחצו <b>📌 שמירה להשוואה</b>: רואים את הירידה נמתחת הרחק מהקו המקווקו וחוזרת.</li>
+<li>עם <span class="en">CH4 → Both CV</span>, הפכו את ה־<span class="en">Attenuverter</span> של 4 לצד השלילי: עכשיו כש־<span class="en">CH4</span> עולה, הציור מאט.</li>
+<li>קצרו את <span class="en">CH4</span> עד שהוא כמעט מהיר כמו <span class="en">CH1</span>: המתיחה כבר לא נשמעת כפיתוח, אלא כמו קצב לא סדיר.</li>
 <li>הזיזו את ה־<span class="en">Attenuverter</span> לצד השלילי: הציור מתהפך, והצליל יורד במקום לעלות. זו ההכנה לפאץ' 2, תנועה נגדית.</li>
 </ul>
 </details>
@@ -218,7 +240,7 @@ button:disabled{opacity:.45;cursor:default}
 const $=id=>document.getElementById(id);
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
 // ---------- parameters ----------
-const P={rise:.62,fall:.62,resp:0,att1:.3,pitch:.3,cycle:true,paused:false};
+const P={rise:.62,fall:.62,resp:0,att1:.3,pitch:.3,cycle:true,paused:false,mod:'off',r4:.8,f4:.8,att4:.6};
 const T=p=>.001*Math.pow(10,4.3*Math.max(0,p));      // knob 0..1 -> seconds, 1 ms .. 20 s
 const hz=v=>55*Math.pow(16,v);                        // DPO Freq knob -> 55 .. 880 Hz
 function secs(t){return t<1?Math.round(t*1000)+' ms':t.toFixed(2)+' s'}
@@ -229,18 +251,26 @@ const FULL=8;   // Maths CH1 swings 0..8V
 const M={st:1,ph:0,             // st: 0 idle, 1 rise, 2 fall
   step(dt){
     if(this.st===0&&P.cycle)this.st=1;
-    if(this.st===1){this.ph+=dt/T(P.rise);if(this.ph>=1){this.ph=1;this.st=2}}
-    else if(this.st===2){this.ph-=dt/T(P.fall);if(this.ph<=0){this.ph=0;this.st=P.cycle?1:0}}}};
+    if(this.st===1){this.ph+=dt/T(effR());if(this.ph>=1){this.ph=1;this.st=2}}
+    else if(this.st===2){this.ph-=dt/T(effF());if(this.ph<=0){this.ph=0;this.st=P.cycle?1:0}}}};
+// CH4: slow cycle whose variable out goes to one of CH1's time CV inputs
+const M4={st:1,ph:0,step(dt){if(P.mod==='off'){this.st=1;return}
+  if(this.st===1){this.ph+=dt/T(P.r4);if(this.ph>=1){this.ph=1;this.st=2}}else{this.ph-=dt/T(P.f4);if(this.ph<=0){this.ph=0;this.st=1}}}};
+const cv4=()=>P.mod==='off'?0:P.att4*FULL*M4.ph;   // variable out 4, -8..+8V
+// Maths manual: Rise / Fall CV in, positive = longer; Both CV in, positive = shorter. Here 8V moves the time by 35% of the knob's travel
+const KCV=.35/FULL;
+const effR=()=>clamp(P.rise+(P.mod==='rise'?KCV*cv4():P.mod==='both'?-KCV*cv4():0),0,1);
+const effF=()=>clamp(P.fall+(P.mod==='fall'?KCV*cv4():P.mod==='both'?-KCV*cv4():0),0,1);
 function volts(){const u=FULL*shape(M.ph,P.resp),v=P.att1*u;   // unity 0..8V, variable out = unity x attenuverter
-  return{u,v,f:clamp(hz(P.pitch)*Math.pow(2,v),8,12000),st:M.st}}
+  return{u,v,f:clamp(hz(P.pitch)*Math.pow(2,v),8,12000),st:M.st,c4:cv4()}}
 
 // ---------- audio ----------
 let ctx=null,node=null,master=null,on=false,hist=[],simT=0,oph=0;
 function osc(ph){const t=2*Math.PI*ph,s=Math.sin(t),spk=Math.sign(s)*Math.pow(Math.abs(s),.35);
   let v=(.5*s+.5*spk)*1.2,i=0;while((v>1||v<-1)&&i<12){if(v>1)v=2-v;if(v<-1)v=-2-v;i++}return v}   // Final-like: a little shape and fold
-function push(t,o){hist.push({t,u:o.u,v:o.v,f:o.f,st:o.st});if(hist.length>30000)hist.splice(0,hist.length-30000)}
+function push(t,o){hist.push({t,u:o.u,v:o.v,f:o.f,st:o.st,c4:o.c4});if(hist.length>30000)hist.splice(0,hist.length-30000)}
 function process(e){const L=e.outputBuffer.getChannelData(0),R=e.outputBuffer.getChannelData(1),dt=1/ctx.sampleRate,run=!P.paused;
-  for(let n=0;n<L.length;n++){if(run)M.step(dt);const o=volts();oph=(oph+o.f*dt)%1;const y=osc(oph)*.22;L[n]=y;R[n]=y;
+  for(let n=0;n<L.length;n++){if(run){M4.step(dt);M.step(dt)}const o=volts();oph=(oph+o.f*dt)%1;const y=osc(oph)*.22;L[n]=y;R[n]=y;
     if(run){simT+=dt;if((n&31)===0)push(simT,o)}}}
 function init(){if(ctx)return true;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;
   ctx=new AC();node=ctx.createScriptProcessor(1024,0,2);node.onaudioprocess=process;
@@ -250,7 +280,7 @@ $('snd').onclick=()=>{if(!init())return;on=!on;ctx.resume().catch(()=>{});master
 // when the audio is not running, the page still animates from the same model
 let last=null;
 function simulate(now){if(P.paused||last===null){last=now;return}let d=Math.min(.1,(now-last)/1000);last=now;
-  const N=Math.ceil(d/.0005),dt=d/N;for(let i=0;i<N;i++){M.step(dt);simT+=dt;if(i%4===0)push(simT,volts())}}
+  const N=Math.ceil(d/.0005),dt=d/N;for(let i=0;i<N;i++){M4.step(dt);M.step(dt);simT+=dt;if(i%4===0)push(simT,volts())}}
 
 // ---------- knobs ----------
 const pct=v=>Math.round(v*100)+'%',bip=v=>(v>0?'+':'')+Math.round(v*100)+'%';
@@ -259,12 +289,16 @@ const KN=[
  ['kCH1','fall','Fall',0,1,.62,v=>pct(v)+' · '+secs(T(v))],
  ['kCH1','resp','Response',-1,1,0,v=>Math.abs(v)<.02?'Linear':v<0?'Log '+Math.round(-v*100)+'%':'Exp '+Math.round(v*100)+'%',true],
  ['kCH1','att1','Attenuverter 1',-1,1,.3,v=>bip(v)+' · '+(v*FULL).toFixed(1)+'V',true],
- ['kDPO','pitch','Freq',0,1,.3,v=>Math.round(hz(v))+' Hz']];
+ ['kDPO','pitch','Freq',0,1,.3,v=>Math.round(hz(v))+' Hz'],
+ ['kCH4','r4','Rise',0,1,.8,v=>pct(v)+' · '+secs(T(v))],
+ ['kCH4','f4','Fall',0,1,.8,v=>pct(v)+' · '+secs(T(v))],
+ ['kCH4','att4','Attenuverter 4',-1,1,.6,v=>bip(v)+' · '+(v*FULL).toFixed(1)+'V',true]];
 const INFO={
  kCH1rise:'כמה זמן לוקח לציור לעלות מ־<span class="en">0V</span> ל־<span class="en">8V</span>. מימין לשמאל: מ־<span class="en">1 ms</span> ועד בערך <span class="en">20</span> שניות.',
  kCH1fall:'כמה זמן לוקח לציור לרדת חזרה ל־<span class="en">0V</span>.',
  kCH1resp:'העקומה של העלייה והירידה. <span class="en">Log</span>: מהר בהתחלה ואז לאט. <span class="en">Exp</span>: לאט בהתחלה ואז מהר. באמצע: קו ישר. הכפתור משפיע על שני החלקים יחד.',
  kCH1att1:'כמה מהציור יוצא ביציאה המשתנה של ערוץ 1, ובאיזה כיוון. כל וולט הוא אוקטבה ב־<span class="en">DPO</span>. בצד השלילי הציור מתהפך, והצליל יורד במקום לעלות.',
+ kCH4att4:'כמה מתח מ־<span class="en">CH4</span> מגיע לכניסת הזמן של <span class="en">CH1</span>, כלומר כמה חזק הציור נמתח. בצד השלילי הכיוון מתהפך: מה שהאריך עכשיו מקצר.',
  kDPOpitch:'הגובה של <span class="en">VCO A</span> כשהציור ב־<span class="en">0V</span>, כלומר הצליל הנמוך ביותר של התנועה.'};
 const ARC=(a0,a1)=>{const p=a=>[29+22*Math.sin(a*Math.PI/180),29-22*Math.cos(a*Math.PI/180)];const[x0,y0]=p(a0),[x1,y1]=p(a1);return`M${x0} ${y0}A22 22 0 ${Math.abs(a1-a0)>180?1:0} ${a1>a0?1:0} ${x1} ${y1}`};
 const knobs={},KM={};let faceDirty=true;
@@ -292,6 +326,13 @@ $('trig').onclick=()=>{if(M.st===0||M.st===2)M.st=1};
 // presets: same cable, same voltages, different drawing
 const PRE={hit:[.05,.64,.6],blow:[.6,.3,-.6],siren:[.62,.62,0],breath:[.78,.8,-.35]};
 for(const b of document.querySelectorAll('#pre [data-p]'))b.onclick=()=>{const[r,f,s]=PRE[b.dataset.p];knobs.rise(r);knobs.fall(f);knobs.resp(s);if(!P.cycle&&!P.paused)$('trig').onclick()};
+const NOTES={off:'רק הכפתורים. בחרו כבל מ־<span class="en">CH4</span> כדי שמתח ימתח את הציור.',
+ both:'<span class="en">Both CV</span>: מתח חיובי מקצר גם את העלייה וגם את הירידה. כל הציור מתכווץ ונמתח יחד.',
+ rise:'<span class="en">Rise CV</span>: מתח חיובי מאריך רק את העלייה. הירידה לא זזה.',
+ fall:'<span class="en">Fall CV</span>: מתח חיובי מאריך רק את הירידה. העלייה לא זזה.'};
+function setMod(m){P.mod=m;for(const k of['both','rise','fall'])document.body.classList.toggle('m'+k,m===k);document.body.classList.toggle('m4',m!=='off');
+  for(const b of document.querySelectorAll('#modSel button'))b.setAttribute('aria-pressed',b.dataset.m===m);$('modNote').innerHTML=NOTES[m];M4.ph=0;M4.st=1}
+for(const b of document.querySelectorAll('#modSel button'))b.onclick=()=>setMod(b.dataset.m);
 let ghost=null;$('ghost').onclick=()=>{ghost={rise:P.rise,fall:P.fall,resp:P.resp};$('ghost').setAttribute('aria-pressed','true')};
 function togglePause(){P.paused=!P.paused;$('pause').setAttribute('aria-pressed',P.paused);$('pause').textContent=P.paused?'▸ המשך תנועה':'⏸ השהיית תנועה';
   $('man').hidden=!P.paused;if(P.paused){const u=volts().u;$('manR').value=u.toFixed(2);$('manV').textContent=u.toFixed(1)+'V'}}
@@ -302,16 +343,16 @@ $('pause').onclick=togglePause;
 addEventListener('keydown',e=>{if(e.code==='Space'&&!e.target.closest('button,.knob,input')){e.preventDefault();togglePause()}});
 
 // ---------- Maths faceplate ----------
-const FK=[['rise','fk_r'],['fall','fk_f'],['resp','fk_s'],['att1','fk_1'],['pitch','fk_p']];
+const FK=[['rise','fk_r'],['fall','fk_f'],['resp','fk_s'],['att1','fk_1'],['pitch','fk_p'],['r4','fk_r4'],['f4','fk_f4'],['att4','fk_4']];
 {let h='';const jack=(x,y)=>h+=`<circle cx="${x}" cy="${y}" r="8" fill="#bdbdb8" stroke="#555"/><circle cx="${x}" cy="${y}" r="4" fill="#111"/>`;
  const knob=(x,y,r,col,id,rot)=>h+=`<circle cx="${x}" cy="${y}" r="${r}" fill="${col}" stroke="#222" stroke-width="1.2"/><line ${id?`id="${id}" data-c="${x} ${y}"`:`transform="rotate(${rot||0} ${x} ${y})"`} x1="${x}" y1="${y}" x2="${x}" y2="${y-r+2}" stroke="${col==='#fff'?'#222':'#fff'}" stroke-width="2.4" stroke-linecap="round"/>`;
  const O=(x,y)=>[x-150,y-10];   // positions from maths-bouncing-ball.html, shifted into this drawing
  for(const[x,y]of[[188,84],[221,85],[268,84],[348,84],[399,85],[431,84],[188,182],[188,214],[188,246],[188,282],[431,182],[423,214],[431,246],[423,282],[260,326],[294,326],[326,326],[358,326],[188,360],[204,360],[277,360],[309,360],[341,360],[394,360],[427,360]])jack(...O(x,y));
- h+='<circle cx="35" cy="119" r="9" fill="#222"/><circle id="ledC" cx="35" cy="119" r="4" fill="#ff3030"/><circle cx="281" cy="119" r="9" fill="#222"/><circle cx="281" cy="119" r="4" fill="#ff3030" fill-opacity=".15"/>';
- h+='<circle id="led1" cx="56" cy="90" r="3.5" fill="#ff3030"/><circle cx="265" cy="90" r="3.5" fill="#ff3030" fill-opacity=".15"/>';
+ h+='<circle cx="35" cy="119" r="9" fill="#222"/><circle id="ledC" cx="35" cy="119" r="4" fill="#ff3030"/><circle cx="281" cy="119" r="9" fill="#222"/><circle id="ledC4" cx="281" cy="119" r="4" fill="#ff3030" fill-opacity=".15"/>';
+ h+='<circle id="led1" cx="56" cy="90" r="3.5" fill="#ff3030"/><circle id="led4" cx="265" cy="90" r="3.5" fill="#ff3030" fill-opacity=".15"/>';
  knob(102,123,15,'#2f63c8','fk_r');knob(102,186,15,'#2f63c8','fk_f');knob(102,254,15,'#2f63c8','fk_s');
- knob(217,123,15,'#2f63c8',null,-60);knob(217,186,15,'#2f63c8',null,0);knob(217,254,15,'#2f63c8',null,0);
- knob(159,91,12,'#fff','fk_1');knob(159,149,12,'#fff',null,0);knob(159,204,12,'#fff',null,0);knob(159,259,12,'#fff',null,0);
+ knob(217,123,15,'#2f63c8','fk_r4');knob(217,186,15,'#2f63c8','fk_f4');knob(217,254,15,'#2f63c8',null,0);
+ knob(159,91,12,'#fff','fk_1');knob(159,149,12,'#fff',null,0);knob(159,204,12,'#fff',null,0);knob(159,259,12,'#fff','fk_4');
  $('mFace').innerHTML=h;}
 
 // ---------- canvases ----------
@@ -324,7 +365,7 @@ const CR='#e2553a',CF='#6c5fd6';
 // one cycle of the drawing, rise then fall, on a time axis shared with the saved one
 function drawShape(){const W=shc.clientWidth,H=shc.clientHeight;if(!W)return;shx.clearRect(0,0,W,H);
   const ink=css('--ink'),mute=css('--mute'),line=css('--line'),pl=34,pr=10,pt=14,pb=26,w=W-pl-pr,h=H-pt-pb;
-  const dur=g=>T(g.rise)+T(g.fall),D=Math.max(dur(P),ghost?dur(ghost):0),X=t=>pl+t/D*w,Y=v=>pt+h-v/FULL*h;
+  const E={rise:effR(),fall:effF(),resp:P.resp},dur=g=>T(g.rise)+T(g.fall),D=Math.max(dur(E),ghost?dur(ghost):0),X=t=>pl+t/D*w,Y=v=>pt+h-v/FULL*h;
   shx.strokeStyle=line;shx.lineWidth=1;shx.beginPath();shx.moveTo(pl,pt);shx.lineTo(pl,pt+h);shx.lineTo(pl+w,pt+h);shx.stroke();
   shx.fillStyle=mute;shx.font='11px Rubik,sans-serif';shx.textAlign='right';shx.fillText('8V',pl-5,pt+4);shx.fillText('0V',pl-5,pt+h+3);
   shx.textAlign='left';shx.direction='ltr';shx.fillText('0',pl,H-8);shx.textAlign='right';shx.fillText(secs(D),pl+w,H-8);shx.direction='inherit';
@@ -332,27 +373,27 @@ function drawShape(){const W=shc.clientWidth,H=shc.clientHeight;if(!W)return;shx
     for(let i=0;i<=80;i++){const x=i/80,v=FULL*shape(up?x:1-x,g.resp),px=X(t0+x*len);i?shx.lineTo(px,Y(v)):shx.moveTo(px,Y(v))}shx.stroke();shx.setLineDash([])};
   const one=(g,dash)=>{const r=T(g.rise),f=T(g.fall);curve(g,0,r,true,dash?mute:CR,dash);curve(g,r,f,false,dash?mute:CF,dash);return r};
   if(ghost)one(ghost,true);
-  const r=one(P,false);
+  const r=one(E,false);
   // where the drawing is now
-  const now=M.st===1?M.ph*T(P.rise):M.st===2?T(P.rise)+(1-M.ph)*T(P.fall):0,u=FULL*shape(M.ph,P.resp);
-  if(M.st!==0||P.paused){shx.fillStyle=ink;shx.beginPath();shx.arc(X(P.paused?(M.ph*T(P.rise)):now),Y(u),5,0,7);shx.fill()}
-  shx.fillStyle=CR;shx.font='12px Rubik,sans-serif';shx.textAlign='center';shx.fillText('Rise '+secs(T(P.rise)),X(r/2),pt+h-6>Y(FULL/2)?Y(FULL*.15):pt+h-6);
-  shx.fillStyle=CF;shx.fillText('Fall '+secs(T(P.fall)),X(r+T(P.fall)/2),Y(FULL*.15))}
-const WIN=()=>clamp(2.4*(T(P.rise)+T(P.fall)),.05,12);
+  const now=M.st===1?M.ph*T(E.rise):M.st===2?T(E.rise)+(1-M.ph)*T(E.fall):0,u=FULL*shape(M.ph,P.resp);
+  if(M.st!==0||P.paused){shx.fillStyle=ink;shx.beginPath();shx.arc(X(P.paused?(M.ph*T(E.rise)):now),Y(u),5,0,7);shx.fill()}
+  shx.fillStyle=CR;shx.font='12px Rubik,sans-serif';shx.textAlign='center';shx.fillText('Rise '+secs(T(E.rise)),X(r/2),pt+h-6>Y(FULL/2)?Y(FULL*.15):pt+h-6);
+  shx.fillStyle=CF;shx.fillText('Fall '+secs(T(E.fall)),X(r+T(E.fall)/2),Y(FULL*.15))}
+const WIN=()=>P.mod==='off'?clamp(2.4*(T(P.rise)+T(P.fall)),.05,12):clamp(1.1*(T(P.r4)+T(P.f4)),.5,20);
 function drawScope(){const w=sc.clientWidth,H=sc.clientHeight;if(!w||!hist.length)return;sx.clearRect(0,0,w,H);
-  const W=WIN(),now=hist[hist.length-1].t,t0=now-W,lh=H/2;
+  const W=WIN(),now=hist[hist.length-1].t,t0=now-W,NL=P.mod==='off'?2:3,lh=H/NL;
   let i0=hist.length-1;while(i0>0&&hist[i0].t>t0)i0--;const pts=hist.slice(i0),stp=Math.max(1,Math.floor(pts.length/(w*1.5)));
   const X=t=>(t-t0)/W*w;
   // lane 1: variable out 1, coloured by rise / fall; lane 2: pitch on an octave scale
   const fmin=hz(P.pitch)/2,oct=Math.max(1,Math.abs(P.att1)*FULL+1.5);
-  const lanes=[['Maths variable out 1',p=>clamp(p.v,-8,8),-Math.min(0,P.att1)*FULL,Math.max(.5,Math.abs(P.att1)*FULL)],['DPO pitch (octaves)',p=>Math.log2(p.f/fmin),0,oct]];
+  const lanes=[...(NL===3?[['Maths variable out 4 → CH1 '+{both:'Both',rise:'Rise',fall:'Fall'}[P.mod],p=>p.c4||0,Math.max(0,-P.att4)*FULL,Math.max(.5,Math.abs(P.att4)*FULL)]]:[]),['Maths variable out 1',p=>clamp(p.v,-8,8),-Math.min(0,P.att1)*FULL,Math.max(.5,Math.abs(P.att1)*FULL)],['DPO pitch (octaves)',p=>Math.log2(p.f/fmin),0,oct]];
   lanes.forEach(([lab,get,lo,rng],i)=>{const top=i*lh,bot=top+lh-8,hh=lh-28,Y=v=>bot-(v+lo)/rng*hh;
     sx.strokeStyle='rgba(124,245,173,.14)';sx.lineWidth=1;sx.beginPath();sx.moveTo(0,top+lh);sx.lineTo(w,top+lh);sx.stroke();
     sx.lineWidth=2;let prev=null;
     for(let j=0;j<pts.length;j+=stp){const p=pts[j],x=X(p.t),y=Y(get(p));
-      if(prev){sx.strokeStyle=i?'#7cf5ad':(p.st===1?'#ff7a5c':p.st===2?'#a49bff':'#7cf5ad');sx.beginPath();sx.moveTo(prev[0],prev[1]);sx.lineTo(x,y);sx.stroke()}prev=[x,y]}
+      if(prev){const ln=lanes[i][0];sx.strokeStyle=ln.includes('out 4')?'#e0a43c':ln.includes('pitch')?'#7cf5ad':(p.st===1?'#ff7a5c':p.st===2?'#a49bff':'#7cf5ad');sx.beginPath();sx.moveTo(prev[0],prev[1]);sx.lineTo(x,y);sx.stroke()}prev=[x,y]}
     sx.font='12px Rubik,sans-serif';const tw=sx.measureText(lab).width;sx.fillStyle='rgba(8,17,13,.85)';sx.fillRect(w-tw-14,top+2,tw+10,17);
-    sx.fillStyle=i?'#7cf5ad':'#ff7a5c';sx.textAlign='right';sx.fillText(lab,w-9,top+14)});
+    sx.fillStyle=lab.includes('out 4')?'#e0a43c':lab.includes('pitch')?'#7cf5ad':'#ff7a5c';sx.textAlign='right';sx.fillText(lab,w-9,top+14)});
   sx.fillStyle='rgba(124,245,173,.55)';sx.font='11px Rubik,sans-serif';sx.textAlign='left';sx.direction='ltr';sx.fillText('← '+secs(W),4,H-4);sx.direction='inherit'}
 
 // ---------- loop ----------
@@ -360,9 +401,10 @@ function tick(now){
   if(!(on&&ctx&&ctx.state==='running'))simulate(now);else last=null;
   const h=hist[hist.length-1]||volts();
   drawShape();drawScope();
-  $('r1').textContent=h.v.toFixed(2)+'V';$('rP').textContent=Math.round(h.f)+' Hz';$('rR').textContent=secs(T(P.rise));$('rF').textContent=secs(T(P.fall));
+  $('r1').textContent=h.v.toFixed(2)+'V';$('rP').textContent=Math.round(h.f)+' Hz';$('rR').textContent=secs(T(effR()));$('rF').textContent=secs(T(effF()));
   $('vAT').textContent='VAR OUT 1 · '+h.v.toFixed(1)+'V';$('vPT').textContent='DPO '+Math.round(h.f)+' Hz';
   $('cA').setAttribute('stroke-opacity',.35+.65*clamp(Math.abs(h.v)/(Math.abs(P.att1)*FULL||1),0,1));
+  if(P.mod!=='off'){const c=h.c4||0;$('v4T').textContent='OUT 4 '+c.toFixed(1)+'V';for(const id of['c4r','c4f','c4b'])$(id).setAttribute('stroke-opacity',.35+.65*clamp(Math.abs(c)/FULL,0,1));$('led4').setAttribute('fill-opacity',.15+.85*M4.ph)}$('ledC4').setAttribute('fill-opacity',P.mod!=='off'?1:.15);
   $('led1').setAttribute('fill-opacity',.15+.85*h.u/FULL);$('ledC').setAttribute('fill-opacity',P.cycle?1:.15);
   if(faceDirty){faceDirty=false;for(const[k,id]of FK){const m=KM[k];$(id).setAttribute('transform',`rotate(${-150+300*(P[k]-m[0])/(m[1]-m[0])} ${$(id).dataset.c})`)}}
   requestAnimationFrame(tick)}
@@ -385,7 +427,7 @@ function applyTheme(t){document.documentElement.setAttribute('data-theme',t);con
 $('theme').onclick=()=>applyTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark');
 
 for(const[,k,,,,def]of KN)knobs[k](def);
-{const dt=.0005;for(let i=0,N=WIN()/dt;i<N;i++){M.step(dt);simT+=dt;if(i%4===0)push(simT,volts())}}   // fill the scope on load
+{const dt=.0005;for(let i=0,N=WIN()/dt;i<N;i++){M4.step(dt);M.step(dt);simT+=dt;if(i%4===0)push(simT,volts())}}   // fill the scope on load
 requestAnimationFrame(()=>{fit(shc,shx);fit(sc,sx);requestAnimationFrame(tick)});
 }
 </script>
