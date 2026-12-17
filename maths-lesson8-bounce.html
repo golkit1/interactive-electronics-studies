@@ -125,15 +125,17 @@ body:not(.m4) .m4o,body:not(.mboth) .mb,body:not(.mrise) .mr,body:not(.mfall) .m
 <rect x="20" y="30" width="280" height="361" rx="4" fill="#dcdcd8" stroke="#9a9a95"/>
 <text x="160" y="58" text-anchor="middle" font-size="22" font-weight="700" fill="#2a2a2a" letter-spacing="2">MATHS</text>
 <g id="mFace"></g>
-<!-- labels exactly as in maths-bouncing-ball.html (shifted), plus the bus outs used in later tabs -->
-<g fill="#333" text-anchor="middle">
-<text x="71" y="59" font-size="8">TRIG</text><text x="249" y="59" font-size="8">TRIG</text>
-<text x="273" y="189" font-size="7.5">FALL</text><text x="273" y="257" font-size="7.5">CYCLE</text>
-<text x="38" y="367" font-size="7.5">EOR</text><text x="277" y="367" font-size="7.5">EOC</text>
+<!-- every jack labelled as on the real Maths panel -->
+<g fill="#333" font-size="7">
+<g text-anchor="middle"><text x="38" y="59">IN</text><text x="71" y="59">TRIG</text><text x="249" y="59">TRIG</text><text x="281" y="59">IN</text>
+<text x="118" y="95">IN 2</text><text x="198" y="95">IN 3</text>
+<text x="38" y="368">EOR</text><text x="72" y="368">UNITY</text><text x="247" y="368">UNITY</text><text x="281" y="368">EOC</text>
 <text x="102" y="286" font-size="7.5">CH1</text><text x="217" y="286" font-size="7.5">CH4</text>
-<text x="127" y="337" font-size="7" font-weight="700">OR</text><text x="159" y="337" font-size="7" font-weight="700">SUM</text><text x="191" y="337" font-size="7" font-weight="700">INV</text>
+<text x="127" y="337" font-weight="700">OR</text><text x="159" y="337" font-weight="700">SUM</text><text x="191" y="337" font-weight="700">INV</text></g>
+<g text-anchor="start"><text x="50" y="175">RISE</text><text x="57" y="207">BOTH</text><text x="50" y="239">FALL</text><text x="59" y="275">CYCLE</text></g>
+<g text-anchor="end"><text x="269" y="175">RISE</text><text x="262" y="207">BOTH</text><text x="269" y="239">FALL</text><text x="260" y="275">CYCLE</text></g>
 </g>
-<g font-size="9" font-weight="700" fill="#333" text-anchor="middle"><text x="110" y="301">1</text><text x="208" y="301">4</text></g>
+<g font-size="9" font-weight="700" fill="#333" text-anchor="middle"><text x="110" y="301">1</text><text x="144" y="301">2</text><text x="176" y="301">3</text><text x="208" y="301">4</text></g>
 </g>
 <!-- Brains T-Gate -->
 <g class="lk" data-part="brains"><title>תמונה מהמודול</title>
@@ -169,17 +171,17 @@ body:not(.m4) .m4o,body:not(.mboth) .mb,body:not(.mrise) .mr,body:not(.mfall) .m
 <!-- cables -->
 <g fill="none" stroke-linecap="round">
 <path id="cT" d="M118 472C170 470 160 400 120 380S60 120 71 75" stroke="#1fae4a" stroke-width="5"/>
-<path id="cB" d="M110 316C110 290 200 300 240 250S265 210 273 204" stroke="#e2553a" stroke-width="6"/>
-<path id="cC" d="M244 350C250 395 380 380 420 362S450 350 458 350" stroke="#6c5fd6" stroke-width="6"/>
-<path id="cU" d="M54 350C54 400 200 405 330 405S430 470 458 480" stroke="#2f7fe0" stroke-width="6"/>
+<path id="cB" d="M110 316C110 290 200 300 240 268S270 240 281 236" stroke="#e2553a" stroke-width="6"/>
+<path id="cC" d="M247 350C250 395 380 380 420 362S450 350 458 350" stroke="#6c5fd6" stroke-width="6"/>
+<path id="cU" d="M72 350C72 400 200 405 330 405S430 470 458 480" stroke="#2f7fe0" stroke-width="6"/>
 <path id="cD" d="M528 172C540 240 400 240 420 270S450 294 458 294" stroke="#8a8a8a" stroke-width="5"/>
 <path d="M532 322C600 330 600 400 520 405S470 420 458 424" stroke="#8a8a8a" stroke-width="5"/>
 <path class="s2" id="cS" d="M159 350C160 412 370 400 385 300S440 210 494 172" stroke="#e0a43c" stroke-width="6"/>
 <path class="s2 lfoO" id="c2" d="M430 172C370 180 380 30 300 30S128 40 118 74" stroke="#1fae4a" stroke-width="5"/>
-<path class="s2" id="c3" d="M54 350C8 330 4 70 60 36S190 46 198 74" stroke="#2f7fe0" stroke-width="5" stroke-dasharray="9 5"/>
+<path class="s2" id="c3" d="M72 350C8 330 4 70 60 36S190 46 198 74" stroke="#2f7fe0" stroke-width="5" stroke-dasharray="9 5"/>
 <path id="oA" d="M532 452H650" stroke="#169a78" stroke-width="5" marker-end="url(#ar)"/>
 </g>
-<g fill="#111"><circle cx="118" cy="472" r="3"/><circle cx="71" cy="75" r="3"/><circle cx="110" cy="316" r="3"/><circle cx="273" cy="204" r="3"/><circle cx="244" cy="350" r="3"/><circle cx="458" cy="350" r="3"/><circle cx="54" cy="350" r="3"/><circle cx="458" cy="480" r="3"/><circle cx="528" cy="172" r="3"/><circle cx="458" cy="294" r="3"/><circle cx="532" cy="322" r="3"/><circle cx="458" cy="424" r="3"/><circle cx="532" cy="452" r="3"/></g>
+<g fill="#111"><circle cx="118" cy="472" r="3"/><circle cx="71" cy="75" r="3"/><circle cx="110" cy="316" r="3"/><circle cx="281" cy="236" r="3"/><circle cx="247" cy="350" r="3"/><circle cx="458" cy="350" r="3"/><circle cx="72" cy="350" r="3"/><circle cx="458" cy="480" r="3"/><circle cx="528" cy="172" r="3"/><circle cx="458" cy="294" r="3"/><circle cx="532" cy="322" r="3"/><circle cx="458" cy="424" r="3"/><circle cx="532" cy="452" r="3"/></g>
 <text x="660" y="442" font-size="12" fill="var(--mute)" text-anchor="middle">מיקסר</text>
 <text class="s2" id="vST" x="440" y="20" font-size="12" font-weight="500" fill="#b07c12">SUM 0.0V</text>
 <g font-size="12" font-weight="500"><text id="vBT" x="24" y="20" fill="#c2402a">OUT 1 → FALL 0.0V</text><text id="vUT" x="200" y="20" fill="#1d62b8">CH1 0.0V</text><text id="vCT" x="330" y="20" fill="#5a4ec4">CH4 0.0V</text></g>
@@ -403,8 +405,7 @@ let ghost=null;$('ghost').onclick=()=>{ghost={rise:P.rise,fall:P.fall,resp:P.res
 const FK=[['att2','fk_2'],['att3','fk_3'],['att4','fk_4'],['rise','fk_r'],['fall','fk_f'],['resp','fk_s'],['att1','fk_1'],['r4','fk_r4'],['f4','fk_f4'],['resp4','fk_s4'],['pitch','fk_p']];
 {let h='';const jack=(x,y)=>h+=`<circle cx="${x}" cy="${y}" r="8" fill="#bdbdb8" stroke="#555"/><circle cx="${x}" cy="${y}" r="4" fill="#111"/>`;
  const knob=(x,y,r,col,id,rot)=>h+=`<circle cx="${x}" cy="${y}" r="${r}" fill="${col}" stroke="#222" stroke-width="1.2"/><line ${id?`id="${id}" data-c="${x} ${y}"`:`transform="rotate(${rot||0} ${x} ${y})"`} x1="${x}" y1="${y}" x2="${x}" y2="${y-r+2}" stroke="${col==='#fff'?'#222':'#fff'}" stroke-width="2.4" stroke-linecap="round"/>`;
- const O=(x,y)=>[x-150,y-10];   // positions from maths-bouncing-ball.html, shifted into this drawing
- for(const[x,y]of[[188,84],[221,85],[268,84],[348,84],[399,85],[431,84],[188,182],[188,214],[188,246],[188,282],[431,182],[423,214],[431,246],[423,282],[260,326],[294,326],[326,326],[358,326],[188,360],[204,360],[277,360],[309,360],[341,360],[394,360],[427,360]])jack(...O(x,y));
+ for(const[x,y]of[[38,74],[71,75],[118,74],[198,74],[249,75],[281,74],[38,172],[45,204],[38,236],[47,272],[281,172],[274,204],[281,236],[272,272],[110,316],[144,316],[176,316],[208,316],[38,350],[72,350],[127,350],[159,350],[191,350],[247,350],[281,350]])jack(x,y);
  h+='<circle cx="35" cy="119" r="9" fill="#222"/><circle cx="35" cy="119" r="4" fill="#ff3030" fill-opacity=".15"/><circle cx="281" cy="119" r="9" fill="#222"/><circle id="ledC4" cx="281" cy="119" r="4" fill="#ff3030" fill-opacity=".15"/>';
  h+='<circle id="led1" cx="56" cy="90" r="3.5" fill="#ff3030"/><circle id="led4" cx="265" cy="90" r="3.5" fill="#ff3030"/>';
  knob(102,123,15,'#2f63c8','fk_r');knob(102,186,15,'#2f63c8','fk_f');knob(102,254,15,'#2f63c8','fk_s');
