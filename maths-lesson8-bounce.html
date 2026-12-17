@@ -109,9 +109,8 @@ body:not(.m4) .m4o,body:not(.mboth) .mb,body:not(.mrise) .mr,body:not(.mfall) .m
 <p class="lede s1">יחסים מקבילים: פיתוח. פאץ' אחד שגדל משלב לשלב. בשלב 1: הכדור עצמו (הגרסה בלי <span class="en">EOR</span>), ואיך הציור של <span class="en">CH1</span> מותח את הקפיצות של <span class="en">CH4</span></p>
 </div>
 <div class="btns">
-<button class="go" id="trig" title="אפשר גם מקש רווח">טריגר ▸ CH1</button>
+<button class="go" id="trig" title="כמו לחיצה על T‑Gate ב־Brains. אפשר גם מקש רווח">T‑Gate ▸ CH1</button>
 <button id="snd" aria-pressed="false">▸ הפעלת צליל</button>
-<button id="auto" aria-pressed="true" title="Brains T-Gate שולח טריגר כל כמה שניות">T‑Gate אוטומטי</button>
 <button id="theme" aria-pressed="false">מצב כהה</button>
 </div>
 </div>
@@ -256,7 +255,7 @@ body:not(.m4) .m4o,body:not(.mboth) .mb,body:not(.mrise) .mr,body:not(.mfall) .m
 <div class="mod g2"><span class="screw a"></span><span class="screw b"></span><h2>Maths SUM <small>· attenuverters 2, 3, 4 → DPO B 1V/Oct</small></h2>
 <div class="seg n3" id="ch2Sel" role="group" aria-label="מה נכנס לערוץ 2" style="direction:ltr;justify-content:center;margin-bottom:6px"><button data-v="off" aria-pressed="true">CH2: offset (no cable)</button><button data-v="lfo" aria-pressed="false">CH2 ← DPO A (LFO)</button></div>
 <div class="knobs" id="kSUM"></div></div>
-<div class="mod"><span class="screw a"></span><span class="screw b"></span><h2>DPO · Brains <small>· Final → Optomix</small></h2><div class="knobs" id="kDPO"></div></div>
+<div class="mod"><span class="screw a"></span><span class="screw b"></span><h2>DPO <small>· Final → Optomix</small></h2><div class="knobs" id="kDPO"></div></div>
 </div>
 <p class="hint">גוררים כפתור למעלה או למטה (או גלגלת, או חיצים במקלדת). לחיצה כפולה מחזירה לערך מהפאץ'. מקש רווח שולח טריגר. כדאי להקשיב באוזניות.</p>
 
@@ -415,7 +414,7 @@ body:not(.m4) .m4o,body:not(.mboth) .mb,body:not(.mrise) .mr,body:not(.mfall) .m
 const $=id=>document.getElementById(id);
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
 // ---------- parameters ----------
-const P={rise:.05,fall:.82,resp:0,att1:.7,r4:.3,f4:.38,resp4:.4,pitch:.45,trate:.5,stage:1,att2:.16,att3:-.4,att4:.25,ch2:'off',lhz:.4,pa:.305,nm:.5};
+const P={rise:.05,fall:.82,resp:0,att1:.7,r4:.3,f4:.38,resp4:.4,pitch:.45,stage:1,att2:.16,att3:-.4,att4:.25,ch2:'off',lhz:.4,pa:.305,nm:.5};
 const T=p=>.001*Math.pow(10,4.3*Math.max(0,p));      // knob 0..1 -> seconds, 1 ms .. 20 s
 const hz=v=>55*Math.pow(16,v);
 function secs(t){return t<1?Math.round(t*1000)+' ms':t.toFixed(2)+' s'}
@@ -437,8 +436,8 @@ const M4={st:1,ph:0,step(dt){
   if(this.st===1){this.ph+=dt/T(e4r());if(this.ph>=1){this.ph=1;this.st=2}}
   else{this.ph-=dt/T(e4f());if(this.ph<=0){this.ph=0;this.st=cyc4()?1:0;if(u1()>.4)bounces++}}}};
 const u4=()=>FULL*shape(M4.ph,P.resp4);
-// Brains T-Gate, automatic mode
-let auto=true,tg=0,tgLed=0;const TP=v=>1+7*v;   // seconds between triggers
+// Brains T-Gate: pressed by hand (button / space)
+let tgLed=0;
 function fire(){M1.trig();bounces=0;tgLed=1}
 const V={a:0,b:0,l:0,m:0,osc:0,l2:0,m2:0,oscA:0};
 const PK=[0,0,0,0,0,0,0];function pink(){const w=Math.random()*2-1,b=PK;b[0]=.99886*b[0]+w*.0555179;b[1]=.99332*b[1]+w*.0750759;b[2]=.969*b[2]+w*.153852;b[3]=.8665*b[3]+w*.3104856;b[4]=.55*b[4]+w*.5329522;b[5]=-.7616*b[5]-w*.016898;const o=b[0]+b[1]+b[2]+b[3]+b[4]+b[5]+b[6]+w*.5362;b[6]=w*.115926;return o*.11}
@@ -454,7 +453,7 @@ const ch2V=()=>P.ch2==='lfo'?lfoV():10;   // a cable in CH2 in replaces the inte
 const sumV=()=>clamp(P.att2*ch2V()+P.att3*u1()+P.att4*u4(),-10,10);   // SUM: variable outs 2, 3, 4 (out 1 is patched, so it is off the bus); CH3 in <- CH1 unity
 const freqA=()=>P.stage>=4?clamp(hz(P.pa)*Math.pow(2,-sumV()),8,12000):hz(P.pa);   // stage 4: INV = -SUM -> VCO A 1V/Oct
 const freq=()=>P.stage>=2?clamp(hz(P.pitch)*Math.pow(2,sumV()),8,12000):hz(P.pitch);
-function stepAll(dt){if(auto){tg+=dt;if(tg>=TP(P.trate)){tg=0;fire()}}lph=(lph+lHz(P.lhz)*dt)%1;M1.step(dt);M4.step(dt);vac(dt,clamp(u4()/FULL,0,1),clamp(u1()/FULL,0,1))}
+function stepAll(dt){lph=(lph+lHz(P.lhz)*dt)%1;M1.step(dt);M4.step(dt);vac(dt,clamp(u4()/FULL,0,1),clamp(u1()/FULL,0,1))}
 function snap(){return{u1:u1(),v1:v1(),u4:u4(),a:V.a,b:V.b,ab:V.a*V.b,st:M1.st,sum:sumV(),inv:-sumV(),f:freq()}}
 function push(t){hist.push(Object.assign({t},snap()));if(hist.length>40000)hist.splice(0,hist.length-40000)}
 function process(e){const L=e.outputBuffer.getChannelData(0),R=e.outputBuffer.getChannelData(1),sr=ctx.sampleRate,dt=1/sr;
@@ -475,7 +474,6 @@ let last=null;
 function simulate(now){if(last===null){last=now;return}let d=Math.min(.1,(now-last)/1000);last=now;
   const N=Math.ceil(d/.0005),dt=d/N;for(let i=0;i<N;i++){stepAll(dt);simT+=dt;if(i%4===0)push(simT)}}
 $('trig').onclick=fire;
-$('auto').onclick=()=>{auto=!auto;tg=0;$('auto').setAttribute('aria-pressed',auto);if(auto)fire()};
 addEventListener('keydown',e=>{if(e.code==='Space'&&!e.target.closest('button,.knob,input')){e.preventDefault();fire()}});
 
 // ---------- knobs ----------
@@ -495,8 +493,7 @@ const KN=[
  ['kSUM','att4','4 · CH4',-1,1,.25,v=>(v>0?'+':'')+Math.round(v*100)+'%',true],
  ['kDPO','pitch','DPO Freq B',0,1,.45,v=>Math.round(hz(v))+' Hz'],
  ['kDPO','pa','DPO Freq A',0,1,.305,v=>Math.round(hz(v))+' Hz',false,'g3'],
- ['kDPO','nm','Mixer: noise ↔ sine',0,1,.5,v=>v<.03?'noise':v>.97?'sine':Math.round((1-v)*100)+'% noise · '+Math.round(v*100)+'% sine',false,'s3'],
- ['kDPO','trate','T‑Gate',0,1,.5,v=>'every '+TP(v).toFixed(1)+' s']];
+ ['kDPO','nm','Mixer: noise ↔ sine',0,1,.5,v=>v<.03?'noise':v>.97?'sine':Math.round((1-v)*100)+'% noise · '+Math.round(v*100)+'% sine',false,'s3']];
 const INFO={
  kCH1fall:'כמה זמן האנרגיה יורדת, כלומר כמה זמן שומעים את הכדור.',
  kCH1resp:'העקומה של האנרגיה. <span class="en">Log</span>: יורדת מהר ואז לאט, ולכן הקפיצות מאיצות מהר ואז נשארות מהירות. <span class="en">Exp</span>: יורדת לאט ואז מהר, ולכן הכדור "מחזיק" ואז נעצר פתאום.',
