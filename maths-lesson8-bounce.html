@@ -486,8 +486,9 @@ function setStage(n){P.stage=n;for(const k of[1,2,3])document.body.classList.tog
   for(const b of document.querySelectorAll('#tabs button'))b.setAttribute('aria-pressed',+b.dataset.s===n)}
 for(const b of document.querySelectorAll('#tabs button'))b.onclick=()=>{if(!b.disabled)setStage(+b.dataset.s)};
 setStage(1);
+const TIP2L='יש כבל בכניסה של ערוץ 2 (<span class="en">LFO</span> מ־<span class="en">DPO A</span>), אז ה־<span class="en">10V</span> הפנימיים מתנתקים. הכפתור קובע עכשיו את העומק של ה־<span class="en">LFO</span> שנכנס ל־<span class="en">SUM</span>, ובצד השלילי הוא הופך אותו. באמצע: אין <span class="en">LFO</span>.';
 for(const b of document.querySelectorAll('#ch2Sel button'))b.onclick=()=>{P.ch2=b.dataset.v;document.body.classList.toggle('lfo',P.ch2==='lfo');
-  for(const x of document.querySelectorAll('#ch2Sel button'))x.setAttribute('aria-pressed',x===b);if(P.ch2==='lfo'&&Math.abs(P.att2)<.2)knobs.att2(.25);else knobs.att2(P.att2)};
+  for(const x of document.querySelectorAll('#ch2Sel button'))x.setAttribute('aria-pressed',x===b);$('kSUM').querySelector('.kinfo').innerHTML=P.ch2==='lfo'?TIP2L:INFO.kSUMatt2;if(P.ch2==='lfo'&&Math.abs(P.att2)<.2)knobs.att2(.25);else knobs.att2(P.att2)};
 fire();{const dt=.0005;for(let i=0,N=Math.min(WIN(),4)/dt;i<N;i++){stepAll(dt);simT+=dt;if(i%4===0)push(simT)}}   // start with a ball already bouncing
 requestAnimationFrame(()=>{fit(shc,shx);fit(sc,sx);requestAnimationFrame(tick)});
 }
