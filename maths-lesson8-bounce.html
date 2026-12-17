@@ -494,17 +494,7 @@ const KN=[
  ['kDPO','pa','DPO Freq A',0,1,.305,v=>Math.round(hz(v))+' Hz',false,'g3'],
  ['kDPO','pitch','DPO Freq B',0,1,.45,v=>Math.round(hz(v))+' Hz'],
  ['kDPO','nm','Mixer: noise ↔ sine',0,1,.5,v=>v<.03?'noise':v>.97?'sine':Math.round((1-v)*100)+'% noise · '+Math.round(v*100)+'% sine',false,'s3']];
-const INFO={
- kCH1fall:'כמה זמן האנרגיה יורדת, כלומר כמה זמן שומעים את הכדור.',
- kCH1resp:'העקומה של האנרגיה. <span class="en">Log</span>: יורדת מהר ואז לאט, ולכן הקפיצות מאיצות מהר ואז נשארות מהירות. <span class="en">Exp</span>: יורדת לאט ואז מהר, ולכן הכדור "מחזיק" ואז נעצר פתאום.',
- kCH1att1:'כמה מהאנרגיה נכנס ל־<span class="en">Fall CV</span> של <span class="en">CH4</span>, ובאיזה כיוון. בצד החיובי: אנרגיה גבוהה = קפיצות ארוכות, וכשהיא יורדת הן מתקצרות (כדור). בצד השלילי: הפוך. באמצע: כל הקפיצות שוות.',
- kCH4r4:'הזמן של העלייה בכל קפיצה. ה־<span class="en">Fall CV</span> לא משנה אותו.',
- kSUMatt2:'אין כבל בכניסה של ערוץ 2, אז הוא מקבל <span class="en">10V</span> קבועים מבפנים. הכפתור קובע כמה מהם נכנס ל־<span class="en">SUM</span>: ה&quot;רצפה&quot; של הכדור בגובה.',
- kSUMatt3:'כמה מהאנרגיה של <span class="en">CH1</span> (דרך הכניסה של ערוץ 3) נכנס ל־<span class="en">SUM</span>, ובאיזה כיוון. באמצע: כלום.',
- kSUMatt4:'כמה מכל קפיצה של <span class="en">CH4</span> נכנס ל־<span class="en">SUM</span>, כלומר כמה גבוה הציוץ. בצד השלילי הקפיצה יורדת בגובה.',
- kDPOpa:'הגובה של הקול השני. בשלב 3 הוא קבוע. בשלב 4 ה־<span class="en">INV</span> מזיז אותו, והכפתור קובע רק מאיפה הוא מתחיל.',
- kDPOnm:'היחס במיקסר בין הרעש הוורוד לסינוס של <span class="en">VCO A</span>, לפני ה־<span class="en">Blinds</span>.',
- kCH4resp4:'הצורה של כל קפיצה. משנה את ה"טוק" שנשמע דרך ה־<span class="en">Optomix</span>.'};
+const INFO={};
 const ARC=(a0,a1)=>{const p=a=>[29+22*Math.sin(a*Math.PI/180),29-22*Math.cos(a*Math.PI/180)];const[x0,y0]=p(a0),[x1,y1]=p(a1);return`M${x0} ${y0}A22 22 0 ${Math.abs(a1-a0)>180?1:0} ${a1>a0?1:0} ${x1} ${y1}`};
 const knobs={},KM={};let faceDirty=true;
 for(const[box,k,name,min,max,def,fmt,bp,cls]of KN){
@@ -619,9 +609,8 @@ function setStage(n){P.stage=n;for(const k of[1,2,3,4,5])document.body.classList
   for(const b of document.querySelectorAll('#tabs button'))b.setAttribute('aria-pressed',+b.dataset.s===n)}
 for(const b of document.querySelectorAll('#tabs button'))b.onclick=()=>{if(!b.disabled)setStage(+b.dataset.s)};
 setStage(1);
-const TIP2L='יש כבל בכניסה של ערוץ 2 (<span class="en">LFO</span> מ־<span class="en">DPO A</span>), אז ה־<span class="en">10V</span> הפנימיים מתנתקים. הכפתור קובע עכשיו את העומק של ה־<span class="en">LFO</span> שנכנס ל־<span class="en">SUM</span>, ובצד השלילי הוא הופך אותו. באמצע: אין <span class="en">LFO</span>.';
 for(const b of document.querySelectorAll('#ch2Sel button'))b.onclick=()=>{P.ch2=b.dataset.v;document.body.classList.toggle('lfo',P.ch2==='lfo');
-  for(const x of document.querySelectorAll('#ch2Sel button'))x.setAttribute('aria-pressed',x===b);$('kSUM').querySelector('.kinfo').innerHTML=P.ch2==='lfo'?TIP2L:INFO.kSUMatt2;if(P.ch2==='lfo'&&Math.abs(P.att2)<.2)knobs.att2(.25);else knobs.att2(P.att2)};
+  for(const x of document.querySelectorAll('#ch2Sel button'))x.setAttribute('aria-pressed',x===b);if(P.ch2==='lfo'&&Math.abs(P.att2)<.2)knobs.att2(.25);else knobs.att2(P.att2)};
 fire();{const dt=.0005;for(let i=0,N=Math.min(WIN(),4)/dt;i<N;i++){stepAll(dt);simT+=dt;if(i%4===0)push(simT)}}   // start with a ball already bouncing
 requestAnimationFrame(()=>{fit(shc,shx);fit(sc,sx);requestAnimationFrame(tick)});
 }
