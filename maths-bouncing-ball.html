@@ -131,11 +131,17 @@ th{font-weight:500;color:var(--mute)}
 <rect x="170" y="40" width="280" height="361" rx="4" fill="#dcdcd8" stroke="#9a9a95"/>
 <text x="310" y="68" text-anchor="middle" font-size="22" font-weight="700" fill="#2a2a2a" letter-spacing="2">MATHS</text>
 <g id="mFace"></g>
-<text x="221" y="69" text-anchor="middle" font-size="8" fill="#333">TRIG</text><text x="399" y="69" text-anchor="middle" font-size="8" fill="#333">TRIG</text>
-<text x="423" y="199" text-anchor="middle" font-size="7.5" fill="#333">FALL</text><text x="423" y="267" text-anchor="middle" font-size="7.5" fill="#333">CYCLE</text>
-<text x="188" y="377" text-anchor="middle" font-size="7.5" fill="#333">EOR</text><text x="427" y="377" text-anchor="middle" font-size="7.5" fill="#333">EOC</text>
-<text x="260" y="311" text-anchor="middle" font-size="9" font-weight="700" fill="#333">1</text><text x="358" y="311" text-anchor="middle" font-size="9" font-weight="700" fill="#333">4</text>
-<text x="252" y="296" text-anchor="middle" font-size="7.5" fill="#333">CH1</text><text x="367" y="296" text-anchor="middle" font-size="7.5" fill="#333">CH4</text>
+<g transform="translate(150 10)"><!-- every jack labelled as on the real Maths panel -->
+<g fill="#333" font-size="7">
+<g text-anchor="middle"><text x="38" y="59">IN</text><text x="71" y="59">TRIG</text><text x="249" y="59">TRIG</text><text x="281" y="59">IN</text>
+<text x="118" y="95">IN 2</text><text x="198" y="95">IN 3</text>
+<text x="38" y="368">EOR</text><text x="72" y="368">UNITY</text><text x="247" y="368">UNITY</text><text x="281" y="368">EOC</text>
+<text x="102" y="286" font-size="7.5">CH1</text><text x="217" y="286" font-size="7.5">CH4</text>
+</g>
+<g text-anchor="start"><text x="50" y="175">RISE</text><text x="57" y="207">BOTH</text><text x="50" y="239">FALL</text><text x="59" y="275">CYCLE</text></g>
+<g text-anchor="end"><text x="269" y="175">RISE</text><text x="262" y="207">BOTH</text><text x="269" y="239">FALL</text><text x="260" y="275">CYCLE</text></g>
+</g>
+<g font-size="9" font-weight="700" fill="#333" text-anchor="middle"><text x="110" y="301">1</text><text x="144" y="301">2</text><text x="176" y="301">3</text><text x="208" y="301">4</text></g></g>
 </g>
 <g class="m2-only"><circle cx="431" cy="129" r="12" fill="none" stroke="#ffd21a" stroke-width="3"/><text x="431" y="155" text-anchor="middle" font-size="9" font-weight="700" fill="#a77c00">CYCLE ON</text></g>
 <text class="m2-only" x="300" y="420" text-anchor="middle" font-size="11" fill="#1d62b8" font-weight="500" id="uniT">CH1 unity out → Optomix CH2</text>
@@ -155,12 +161,12 @@ th{font-weight:500;color:var(--mute)}
 <!-- cables (colors as in the manual) -->
 <g fill="none" stroke-linecap="round" stroke-width="6">
 <path id="cGate" d="M132 61C175 58 190 62 205 72S216 80 221 85" stroke="#1fae4a"/>
-<path id="cVar" d="M260 326C258 290 300 285 360 265S420 240 423 214" stroke="#1fae4a"/>
-<path id="cEor" class="m1-only" d="M188 360C200 392 300 386 390 380S424 330 423 282" stroke="#f2b705"/>
+<path id="cVar" d="M260 326C258 290 300 285 360 265S425 250 431 246" stroke="#1fae4a"/>
+<path id="cEor" class="m1-only" d="M188 360C200 392 300 386 390 380S424 330 422 282" stroke="#f2b705"/>
 <path id="cCh4" d="M358 326C358 300 430 296 456 316S446 400 446 436" stroke="#e5261e"/>
-<path id="cUni" class="m2-only" d="M204 360C204 398 260 404 380 406S562 404 562 436" stroke="#2f7fe0"/>
+<path id="cUni" class="m2-only" d="M222 360C222 398 260 404 380 406S562 404 562 436" stroke="#2f7fe0"/>
 </g>
-<g fill="#111"><circle cx="221" cy="85" r="3"/><circle cx="423" cy="214" r="3"/><circle cx="260" cy="326" r="3"/><circle class="m1-only" cx="188" cy="360" r="3"/><circle class="m1-only" cx="423" cy="282" r="3"/><circle class="m2-only" cx="204" cy="360" r="3"/><circle cx="358" cy="326" r="3"/></g>
+<g fill="#111"><circle cx="221" cy="85" r="3"/><circle cx="431" cy="246" r="3"/><circle cx="260" cy="326" r="3"/><circle class="m1-only" cx="188" cy="360" r="3"/><circle class="m1-only" cx="422" cy="282" r="3"/><circle class="m2-only" cx="222" cy="360" r="3"/><circle cx="358" cy="326" r="3"/></g>
 <text id="varT" x="440" y="236" font-size="11" fill="#14823a" font-weight="500">0.0V</text>
 <text id="eorT" class="m1-only" x="310" y="420" text-anchor="middle" font-size="11" fill="#a77c00" font-weight="500">EOR 0V</text>
 <!-- DPO -> Optomix -->
@@ -419,7 +425,7 @@ const FK=[['r1','fk_r1'],['p1','fk_p1'],['att','fk_a1'],['r4','fk_r4'],['p4','fk
 {const NS='http://www.w3.org/2000/svg',g=$('mFace');let h='';
  const jack=(x,y)=>h+=`<circle cx="${x}" cy="${y}" r="8" fill="#bdbdb8" stroke="#555"/><circle cx="${x}" cy="${y}" r="4" fill="#111"/>`;
  const knob=(x,y,r,col,id)=>h+=`<circle cx="${x}" cy="${y}" r="${r}" fill="${col}" stroke="#222" stroke-width="1.2"/><line ${id?`id="${id}" data-c="${x} ${y}"`:''} x1="${x}" y1="${y}" x2="${x}" y2="${y-r+2}" stroke="${col==='#fff'?'#222':'#fff'}" stroke-width="2.4" stroke-linecap="round"/>`;
- for(const[x,y]of[[188,84],[221,85],[268,84],[348,84],[399,85],[431,84],[188,182],[188,214],[188,246],[188,282],[431,182],[423,214],[431,246],[423,282],[260,326],[294,326],[326,326],[358,326],[188,360],[204,360],[277,360],[309,360],[341,360],[394,360],[427,360]])jack(x,y);
+ for(const[x,y]of[[188,84],[221,85],[268,84],[348,84],[399,85],[431,84],[188,182],[195,214],[188,246],[197,282],[431,182],[424,214],[431,246],[422,282],[260,326],[294,326],[326,326],[358,326],[188,360],[222,360],[277,360],[309,360],[341,360],[397,360],[431,360]])jack(x,y);
  h+='<circle cx="185" cy="129" r="9" fill="#222"/><circle cx="431" cy="129" r="9" fill="#222"/>';
  h+='<circle id="led1" cx="206" cy="100" r="3.5" fill="#ff3030"/><circle id="led4" cx="415" cy="100" r="3.5" fill="#ff3030"/><circle id="ledEor" cx="207" cy="337" r="3.5" fill="#ffd21a"/>';
  knob(252,133,15,'#2f63c8','fk_r1');knob(252,196,15,'#2f63c8','fk_p1');knob(252,264,15,'#2f63c8');
