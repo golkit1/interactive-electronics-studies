@@ -491,8 +491,8 @@ const KN=[
  ['kSUM','lhz','LFO rate',0,1,.4,v=>lHz(v).toFixed(1)+' Hz',false,'lfoO'],
  ['kSUM','att3','3 · CH1 unity',-1,1,-.4,v=>(v>0?'+':'')+Math.round(v*100)+'%',true],
  ['kSUM','att4','4 · CH4',-1,1,.25,v=>(v>0?'+':'')+Math.round(v*100)+'%',true],
- ['kDPO','pitch','DPO Freq B',0,1,.45,v=>Math.round(hz(v))+' Hz'],
  ['kDPO','pa','DPO Freq A',0,1,.305,v=>Math.round(hz(v))+' Hz',false,'g3'],
+ ['kDPO','pitch','DPO Freq B',0,1,.45,v=>Math.round(hz(v))+' Hz'],
  ['kDPO','nm','Mixer: noise ↔ sine',0,1,.5,v=>v<.03?'noise':v>.97?'sine':Math.round((1-v)*100)+'% noise · '+Math.round(v*100)+'% sine',false,'s3']];
 const INFO={
  kCH1fall:'כמה זמן האנרגיה יורדת, כלומר כמה זמן שומעים את הכדור.',
