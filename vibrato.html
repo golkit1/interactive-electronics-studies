@@ -344,7 +344,7 @@ vmode('fix');
 last=now();
 function tick(){WIN=Math.max(8,Math.max(Vs.A+Vs.D1,Vs.T2+Vs.D2)+1);const t=now(),dt=Math.min(.1,Math.max(0,t-last));last=t;tickV(t,dt);requestAnimationFrame(tick)}
 requestAnimationFrame(()=>{sizeV();tick()});
-const PARTS={brains:{t:'Brains · T-Gate',i:['img/brains.png']},m1:{t:'Maths · Ch1',i:['img/maths_ch1.png']},m4:{t:'Maths · Ch4',i:['img/maths_ch4.png']},
+const PARTS={brains:{t:'Brains · T-Gate',i:['img/brains.png']},m1:{t:'Maths',i:['img/maths_full.jpg']},m4:{t:'Maths',i:['img/maths_full.jpg']},
  vcoa:{t:'DPO · VCO A',i:['img/dpo_vcoa_full.jpg']},vcob:{t:'DPO · VCO B',i:['img/dpo_vcob_full.jpg']},
  o1v:{t:'Optomix · Ch1',i:['img/optomix_ch1.png']},o1t:{t:'Optomix · Ch1',i:['img/optomix_ch1.png']},o2:{t:'Optomix · Ch2',i:['img/optomix_ch2.png']},blinds:{t:'Blinds · Ch1',i:['img/blinds_ch1.png']}};
 function openPart(k){const p=PARTS[k];if(!p)return;$('popT').textContent=p.t;const box=$('popI');box.innerHTML='';for(const src of p.i){const im=new Image();im.src=src;im.alt=p.t;box.appendChild(im)}$('pop').hidden=false;$('popX').focus()}

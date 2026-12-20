@@ -529,7 +529,7 @@ for(const b of document.querySelectorAll('#tabs button'))b.onclick=()=>setMode(b
 for(const b of document.querySelectorAll('#sub1 [data-m],#sub2 [data-m]'))b.onclick=()=>setMode(b.dataset.m);
 
 // ---------- module pictures ----------
-const PARTS={maths:{t:'Maths',i:['img/maths_ch1.png','img/maths_ch4.png']},dpo:{t:'DPO',i:['img/dpo_vcoa_full.jpg','img/dpo_vcob_full.jpg']},opto:{t:'Optomix · CH1',i:['img/optomix_ch1.png']},brains:{t:'Brains · T-Gate',i:['img/brains.png']}};
+const PARTS={maths:{t:'Maths',i:['img/maths_full.jpg']},dpo:{t:'DPO',i:['img/dpo_vcoa_full.jpg','img/dpo_vcob_full.jpg']},opto:{t:'Optomix · CH1',i:['img/optomix_ch1.png']},brains:{t:'Brains · T-Gate',i:['img/brains.png']}};
 function openPart(k){const p=PARTS[k];if(!p)return;$('popT').textContent=p.t;const box=$('popI');box.innerHTML='';
   for(const src of p.i){const im=new Image();im.src=src;im.alt=p.t;box.appendChild(im)}$('pop').hidden=false;$('popX').focus()}
 function closePop(){$('pop').hidden=true}

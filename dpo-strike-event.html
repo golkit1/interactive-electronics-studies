@@ -191,7 +191,7 @@ function tick(){const t=now(),dt=Math.min(.1,t-last);last=t;const d=t0==null?nul
   $('vS').textContent=pc(st.s);$('vF').textContent=pc(st.f);$('vA').textContent=pc(S.an);$('faT').textContent=S.fa.toFixed(1)+' הרץ';$('fbT').textContent=Math.round(S.fb)+' הרץ';
   $('r1').textContent=E.toFixed(2);$('r2').textContent=pc(st.s);$('r3').textContent=pc(st.f);draw(t,st);requestAnimationFrame(tick)}
 const U='https://golkit1.github.io/interactive-electronics-studies/';
-const PARTS={brains:{t:'Brains · T-Gate',i:['img/brains.png']},m1:{t:'Maths · Ch1',i:['img/maths_ch1.png']},vcoa:{t:'DPO · VCO A',i:['img/dpo_vcoa_full.jpg']},vcob:{t:'DPO · VCO B',i:['img/dpo_vcob_full.jpg']},
+const PARTS={brains:{t:'Brains · T-Gate',i:['img/brains.png']},m1:{t:'Maths',i:['img/maths_full.jpg']},vcoa:{t:'DPO · VCO A',i:['img/dpo_vcoa_full.jpg']},vcob:{t:'DPO · VCO B',i:['img/dpo_vcob_full.jpg']},
  shape:{t:'Shape',i:['img/dpo_shape.png'],l:U+'dpo-final-circuit.html'},angle:{t:'Angle',i:['img/dpo_angle.png'],l:U+'dpo-final-circuit.html'},fold:{t:'Fold · Strike',i:['img/dpo_fold.png'],l:U+'dpo-final-circuit.html'}};
 function openPart(k){const p=PARTS[k];if(!p)return;$('popT').textContent=p.t;const box=$('popI');box.innerHTML='';for(const src of p.i){const im=new Image();im.src=src;im.alt=p.t;box.appendChild(im)}
   const L=$('popL');if(p.l){L.href=p.l;L.style.display=''}else L.style.display='none';$('pop').hidden=false;$('popX').focus()}
