@@ -116,7 +116,7 @@ body:not(.m4) .m4o,body:not(.mboth) .mb,body:not(.mrise) .mr,body:not(.mfall) .m
 </div>
 </div>
 
-<div class="tabs" role="group" aria-label="שלב בפאץ'" id="tabs"><button data-s="0" aria-pressed="true">1 · אלסטיות</button><button data-s="1" aria-pressed="false">2 · הכדור המקפץ</button><button data-s="-1" aria-pressed="false">3 · ערוצים 2 ו־3</button><button data-s="2" aria-pressed="false">4 · ציור מורכב: SUM</button><button data-s="4" aria-pressed="false">5 · INV: תנועה מנוגדת</button></div>
+<div class="tabs" role="group" aria-label="שלב בפאץ'" id="tabs"><button data-s="0" aria-pressed="true">1 · אלסטיות</button><button data-s="-1" aria-pressed="false">2 · ערוצים 2 ו־3</button><button data-s="1" aria-pressed="false">3 · הכדור המקפץ</button><button data-s="2" aria-pressed="false">4 · ציור מורכב: SUM</button><button data-s="4" aria-pressed="false">5 · INV: תנועה מנוגדת</button></div>
 <div class="main">
 <div class="mod dia"><span class="screw a"></span><span class="screw b"></span>
 <svg id="patch" direction="ltr" viewBox="0 0 690 600" role="img" aria-label="תרשים הפאץ': Brains T-Gate לכניסת הטריגר של ערוץ 1 ב־Maths. ערוץ 4 במצב Cycle. היציאה המשתנה של ערוץ 1 לכניסת Fall CV של ערוץ 4. יציאת ה־unity של ערוץ 4 לשליטה של Optomix ערוץ 1, ויציאת ה־unity של ערוץ 1 לשליטה של Optomix ערוץ 2. DPO Final עובר דרך ערוץ 1 ואז ערוץ 2 של Optomix, ומשם למיקסר.">
@@ -347,13 +347,13 @@ body:not(.m4) .m4o,body:not(.mboth) .mb,body:not(.mrise) .mr,body:not(.mfall) .m
 </ul>
 </details>
 <details class="s2"><summary><h2>הפאץ' · ציור מורכב</h2></summary>
-<p>כל החיבורים מהכדור המקפץ (לשונית 2), ועוד:</p>
+<p>כל החיבורים מהכדור המקפץ (לשונית 3), ועוד:</p>
 <table dir="ltr" style="text-align:left">
 <tr><td>Maths SUM out → DPO VCO B 1V/Oct in</td></tr>
 <tr><td>Maths ch 1 unity out → Maths ch 3 in (mult, also still → Optomix ch 2 ctrl)</td></tr>
 <tr class="lfoO"><td>DPO VCO A triangle out → Maths ch 2 in (LFO variation)</td></tr>
 </table>
-<p class="note">ערוץ 2 בלי כבל בכניסה. ה־<span class="en">Attenuverter</span> של 2 על בערך <span class="en">+10%</span> (<span class="en">1V</span>), של 3 על בערך <span class="en">−40%</span> (הפוך, כמו בלשונית 3), ושל 4 על בערך <span class="en">+25%</span>.</p>
+<p class="note">ערוץ 2 בלי כבל בכניסה. ה־<span class="en">Attenuverter</span> של 2 על בערך <span class="en">+10%</span> (<span class="en">1V</span>), של 3 על בערך <span class="en">−40%</span> (הפוך, כמו בלשונית 2), ושל 4 על בערך <span class="en">+25%</span>.</p>
 </details>
 <details class="s2"><summary><h2>איך זה עובד · ציור מורכב</h2></summary>
 <ol>
