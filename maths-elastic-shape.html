@@ -413,7 +413,7 @@ function closeInfo(){for(const b of document.querySelectorAll('.kinfo'))b.hidden
 document.addEventListener('click',e=>{if(!e.target.closest('.kinfo'))closeInfo()});addEventListener('keydown',e=>{if(e.key==='Escape')closeInfo()});
 // ---------- module pictures ----------
 const MN='https://www.makenoisemusic.com/modules/',U='https://golkit1.github.io/interactive-electronics-studies/';
-const PARTS={maths:{t:'Maths',i:['img/maths_ch1.png'],p:MN+'maths'},dpo:{t:'DPO · VCO A',i:['img/dpo_vcoa_full.jpg'],p:MN+'dpo',l:U+'dpo-final-circuit.html'}};
+const PARTS={maths:{t:'Maths',i:['img/maths_full.jpg'],p:MN+'maths'},dpo:{t:'DPO · VCO A',i:['img/dpo_vcoa_full.jpg'],p:MN+'dpo',l:U+'dpo-final-circuit.html'}};
 function openPart(k){const p=PARTS[k];if(!p)return;$('popT').textContent=p.t;const box=$('popI');box.innerHTML='';
   for(const src of p.i){const im=new Image();im.src=src;im.alt=p.t;box.appendChild(im)}
   $('popP').href=p.p;const L=$('popL');if(p.l){L.href=p.l;L.style.display=''}else L.style.display='none';$('pop').hidden=false;$('popX').focus()}

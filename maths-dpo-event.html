@@ -250,7 +250,7 @@ function tick(){const t=now(),dt=Math.min(.1,t-last);last=t;
 const U='https://golkit1.github.io/interactive-electronics-studies/';
 const PARTS={vcoa:{t:'DPO · VCO A',i:['img/dpo_vcoa_full.jpg']},vcob:{t:'DPO · VCO B',i:['img/dpo_vcob_full.jpg']},
  fm:{t:'FM Bus Index',i:['img/dpo_fm_bus.jpg'],l:U+'dpo-fm-bus.html'},mod:{t:'Mod Bus Index',i:['img/dpo_modbus.png'],l:U+'dpo-mod-bus.html'},
- brains:{t:'Brains · T-Gate',i:['img/brains.png']},m1:{t:'Maths · Ch1',i:['img/maths_ch1.png']},m4:{t:'Maths · Ch4',i:['img/maths_ch4.png']},opto:{t:'Optomix · Ch1',i:['img/optomix_ch1.png']},
+ brains:{t:'Brains · T-Gate',i:['img/brains.png']},m1:{t:'Maths',i:['img/maths_full.jpg']},m4:{t:'Maths',i:['img/maths_full.jpg']},opto:{t:'Optomix · Ch1',i:['img/optomix_ch1.png']},
  final:{t:'Final · Shape · Angle · Fold',i:['img/dpo_shape.png','img/dpo_angle.png','img/dpo_fold.png'],l:U+'dpo-final-circuit.html'}};
 function openPart(k){const p=PARTS[k];if(!p)return;$('popT').textContent=p.t;const box=$('popI');box.innerHTML='';
   for(const src of p.i){const im=new Image();im.src=src;im.alt=p.t;box.appendChild(im)}

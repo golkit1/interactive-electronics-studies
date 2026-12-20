@@ -588,7 +588,7 @@ function closeInfo(){for(const b of document.querySelectorAll('.kinfo'))b.hidden
 document.addEventListener('click',e=>{if(!e.target.closest('.kinfo'))closeInfo()});addEventListener('keydown',e=>{if(e.key==='Escape')closeInfo()});
 // ---------- module pictures ----------
 const MN='https://www.makenoisemusic.com/modules/',U='https://golkit1.github.io/interactive-electronics-studies/';
-const PARTS={maths:{t:'Maths',i:['img/maths_ch1.png','img/maths_ch4.png'],p:MN+'maths',l:U+'maths-bouncing-ball.html'},dpo:{t:'DPO · VCO B + Final',i:['img/dpo_vcob_full.jpg'],p:MN+'dpo',l:U+'dpo-final-circuit.html'},
+const PARTS={maths:{t:'Maths',i:['img/maths_full.jpg'],p:MN+'maths',l:U+'maths-bouncing-ball.html'},dpo:{t:'DPO · VCO B + Final',i:['img/dpo_vcob_full.jpg'],p:MN+'dpo',l:U+'dpo-final-circuit.html'},
  opto:{t:'Optomix · CH1 + CH2',i:['img/optomix_ch1.png','img/optomix_ch2.png'],p:MN+'optomix'},brains:{t:'Brains · T-Gate',i:['img/brains.png'],p:MN+'brains'},blinds:{t:'Blinds · CH1',i:['img/blinds_ch1.png']}};
 function openPart(k){const p=PARTS[k];if(!p)return;$('popT').textContent=p.t;const box=$('popI');box.innerHTML='';
   for(const src of p.i){const im=new Image();im.src=src;im.alt=p.t;box.appendChild(im)}
