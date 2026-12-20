@@ -238,15 +238,16 @@ body:not(.m4) .m4o,body:not(.mboth) .mb,body:not(.mrise) .mr,body:not(.mfall) .m
 <h2><span class="s124">הציור של <span class="en">CH1</span> (משך הקפיצות):</span><span class="s0">הציור של <span class="en">CH4</span> (עם ה־<span class="en">CV</span>, ברגע זה):</span><span class="sC">הציור של <span class="en">CH1</span>, נכנס לערוץ 3:</span> עלייה (<span style="color:#e2553a">כתום</span>) וירידה (<span style="color:#6c5fd6">סגול</span>)</h2>
 <div class="room" style="height:170px"><canvas id="shape"></canvas></div>
 <div class="seg" id="pre" role="group" aria-label="ציורים מוכנים"><button data-p="ball">כדור גומי</button><button data-p="rev">כדור הפוך</button><button id="ghost" title="הציור הנוכחי נשאר מקווקו, כדי להשוות אליו">📌 שמירה להשוואה</button></div>
-<div class="seg s0" id="extSel" role="group" aria-label="לאן נכנסת יציאה 1" style="direction:ltr"><button data-v="fall" aria-pressed="true">out 1 → CH4 Fall CV</button><button data-v="rise" aria-pressed="false">out 1 → CH4 Rise CV</button><button data-v="off" aria-pressed="false">no cable</button></div>
+<div class="seg s0" id="extSel" role="group" aria-label="לאן נכנסת יציאה 1" style="direction:ltr"><button data-v="off" aria-pressed="true">1 · ידני (no cable)</button><button data-v="rise" aria-pressed="false">2 · out 1 → CH4 Rise CV</button><button data-v="fall" aria-pressed="false">out 1 → CH4 Fall CV</button></div>
+<div class="seg s0" id="sgnSel" role="group" aria-label="כיוון המתח מיציאה 1" style="direction:ltr"><button data-a="0.7">Attenuverter 1: + (מאריך)</button><button data-a="-0.7">Attenuverter 1: − (מקצר)</button></div>
 </div>
 <div class="mod"><span class="screw a"></span><span class="screw b"></span>
 <h2>צג: משך הקפיצות, הקפיצות, ומה שנשמע</h2>
 <div class="scope"><canvas id="scope"></canvas></div>
 <div class="read">
-<div><span>יציאה 1 → <span class="en">Fall CV</span></span><b id="r1">0.0V</b></div>
-<div><span>קפיצה (<span class="en">Rise+Fall</span> של <span class="en">CH4</span>)</span><b id="rB">0</b></div>
-<div><span>מספר קפיצות</span><b id="rN">0</b></div>
+<div><span>יציאה 1 → <span class="en" id="r1l">Fall CV</span></span><b id="r1">0.0V</b></div>
+<div><span><span class="s0">מחזור</span><span class="s124">קפיצה</span> (<span class="en">Rise+Fall</span> של <span class="en">CH4</span>)</span><b id="rB">0</b></div>
+<div><span><span class="s0">מספר מחזורים</span><span class="s124">מספר קפיצות</span></span><b id="rN">0</b></div>
 <div><span id="rOl"><span class="en">Optomix</span></span><b id="rO">0%</b></div>
 </div>
 </div>
@@ -267,28 +268,28 @@ body:not(.m4) .m4o,body:not(.mboth) .mb,body:not(.mrise) .mr,body:not(.mfall) .m
 <div class="mod"><span class="screw a"></span><span class="screw b"></span>
 <details class="s0"><summary><h2>הפאץ' · אלסטיות</h2></summary>
 <table dir="ltr" style="text-align:left">
-<tr><td>Maths ch 4 unity out → Optomix ch 1 ctrl in</td></tr>
 <tr><td>DPO Final out → Optomix ch 1 in</td></tr>
+<tr><td>Maths ch 4 unity out → Optomix ch 1 ctrl in</td></tr>
 <tr><td>Optomix ch 1 out → main mixer</td></tr>
-<tr><td>Brains T‑Gate out → Maths ch 1 trig in</td></tr>
-<tr><td>Maths ch 1 variable out → Maths ch 4 fall cv in (or rise cv in)</td></tr>
+<tr><td>Brains T‑Gate out → Maths ch 1 trig in (part 2)</td></tr>
+<tr><td>Maths ch 1 variable out → Maths ch 4 rise cv in (part 2)</td></tr>
 </table>
-<p class="note">כפתור ה־<span class="en">Cycle</span> של <span class="en">CH4</span> לחוץ. <span class="en">CH1</span> במצב <span class="en">Cycle OFF</span>, ומופעל ב־<span class="en">T‑Gate</span>.</p>
+<p class="note">כפתור ה־<span class="en">Cycle</span> של <span class="en">CH4</span> לחוץ. בחלק 1 אין עוד כבלים: מסובבים את הכפתורים של <span class="en">CH4</span> ביד. בחלק 2 <span class="en">CH1</span> במצב <span class="en">Cycle OFF</span>, ומופעל ב־<span class="en">T‑Gate</span>.</p>
 </details>
 <details class="s0"><summary><h2>איך זה עובד · אלסטיות</h2></summary>
 <ol>
-<li><b>ציור.</b> <span class="en">Rise</span> קובע כמה זמן המתח עולה, <span class="en">Fall</span> כמה זמן הוא יורד, ו־<span class="en">Response</span> את העקומה (<span class="en">Log</span>, ליניארי, <span class="en">Exp</span>). בצג רואים את הצורה של <span class="en">CH4</span>, ושומעים אותה ב־<span class="en">Optomix</span>.</li>
-<li><b>כפתור ה־<span class="en">Cycle</span>.</b> כש־<span class="en">Cycle</span> לחוץ, בסוף הירידה הערוץ מפעיל את עצמו מחדש. הציור חוזר שוב ושוב, בלי טריגר.</li>
-<li><b>מתח חיצוני.</b> לכל ערוץ יש כניסות <span class="en">CV</span> ל־<span class="en">Rise</span> ול־<span class="en">Fall</span>. לפי המדריך של <span class="en">Maths</span>, מתח חיובי ב־<span class="en">Fall CV</span> מאריך את הירידה ושלילי מקצר. כאן המתח החיצוני הוא המעטפה של <span class="en">CH1</span>, דרך יציאה 1. ה־<span class="en">Attenuverter</span> של 1 קובע כמה ובאיזה כיוון.</li>
-<li><b>אלסטיות.</b> הציור של <span class="en">CH4</span> נמתח ומתכווץ לפי הציור של <span class="en">CH1</span>: ציור שמשנה ציור. בצג רואים את המחזורים של <span class="en">CH4</span> מתארכים בזמן ש־<span class="en">CH1</span> גבוה, וחוזרים לקצב שלהם כשהוא דועך.</li>
+<li><b><span class="en">CH4</span> כקונטרול של האודיו.</b> ה־<span class="en">Final</span> של <span class="en">DPO</span> עובר ב־<span class="en">Optomix</span>, ו־<span class="en">CH4</span> פותח וסוגר אותו. כפתור ה־<span class="en">Cycle</span> לחוץ, אז בסוף כל ירידה <span class="en">CH4</span> מתחיל מחדש: הציור חוזר שוב ושוב, בלי טריגר.</li>
+<li><b>חלק 1: ידני.</b> <span class="en">Rise</span> קובע כמה זמן הצליל נפתח, <span class="en">Fall</span> כמה זמן הוא נסגר, ו־<span class="en">Response</span> את העקומה. מסובבים ושומעים איך כל מחזור משנה אופי, ורואים את הצורה למעלה ובצג.</li>
+<li><b>חלק 2: <span class="en">CH1</span> משנה את זמן העלייה.</b> יציאה 1 נכנסת ל־<span class="en">Rise CV</span> של <span class="en">CH4</span>. בכל לחיצה על <span class="en">T‑Gate</span> המעטפה של <span class="en">CH1</span> עולה ודועכת, ומשנה את ה־<span class="en">Rise</span> של <span class="en">CH4</span> בזמן שהוא ממשיך לנגן.</li>
+<li><b>מתח חיובי מאריך, מתח שלילי מקצר.</b> ה־<span class="en">Attenuverter</span> של 1 בצד החיובי: העלייה של <span class="en">CH4</span> מתארכת, הצליל נכנס לאט והמחזורים מאטים. בצד השלילי: העלייה מתקצרת, הצליל נהיה חד והמחזורים מאיצים. כש־<span class="en">CH1</span> דועך, <span class="en">CH4</span> חוזר לאט למה שהכפתור שלו קובע.</li>
 </ol>
 </details>
 <details class="s0"><summary><h2>נסו · אלסטיות</h2></summary>
 <ul>
-<li>בחרו <b>no cable</b> ושנו את <span class="en">Rise</span>, <span class="en">Fall</span> ו־<span class="en">Response</span> של <span class="en">CH4</span>. שימו לב איך הצורה בצג משנה את ה"טוק".</li>
-<li>חזרו ל־<span class="en">Fall CV</span> ולחצו <span class="en">T‑Gate</span>: הירידות מתארכות ואחר כך חוזרות.</li>
-<li>עברו ל־<span class="en">Rise CV</span>: עכשיו העלייה נמתחת, והצליל מאבד את המתקף.</li>
-<li>הפכו את ה־<span class="en">Attenuverter</span> של 1 לצד השלילי: המחזורים מתקצרים ומאיצים במקום להתארך.</li>
+<li>בחלק 1 סובבו את <span class="en">Rise</span> של <span class="en">CH4</span> מהתחלה עד הסוף: מ"טוק" חד לצליל שמתנפח.</li>
+<li>עברו לחלק 2, לחצו <b>+ (מאריך)</b> ואז <span class="en">T‑Gate</span>: המחזורים נמתחים ואחר כך חוזרים.</li>
+<li>לחצו <b>− (מקצר)</b> ואז <span class="en">T‑Gate</span>: אותו ציור, הפוך. המחזורים נעשים חדים ומהירים.</li>
+<li>שנו את ה־<span class="en">Fall</span> של <span class="en">CH1</span>: כמה זמן נמשכת ההשפעה.</li>
 </ul>
 </details>
 <details class="sC"><summary><h2>הפאץ' · ערוצים 2 ו־3</h2></summary>
@@ -434,7 +435,7 @@ const cyc4=()=>true;   // Cycle button ON
 const M4={st:1,ph:0,step(dt){
   if(this.st===0){if(cyc4())this.st=1;else return}
   if(this.st===1){this.ph+=dt/T(e4r());if(this.ph>=1){this.ph=1;this.st=2}}
-  else{this.ph-=dt/T(e4f());if(this.ph<=0){this.ph=0;this.st=cyc4()?1:0;if(u1()>.4)bounces++}}}};
+  else{this.ph-=dt/T(e4f());if(this.ph<=0){this.ph=0;this.st=cyc4()?1:0;if(P.stage===0||u1()>.4)bounces++}}}};
 const u4=()=>FULL*shape(M4.ph,P.resp4);
 // Brains T-Gate: pressed by hand (button / space)
 let tgLed=0;
@@ -581,7 +582,7 @@ function tick(now){
   const h=hist[hist.length-1]||Object.assign({t:0},snap());
   drawShape();drawScope();
   $('r1').textContent=h.v1.toFixed(1)+'V';$('rB').textContent=secs(T(e4r())+T(e4f()));$('rN').textContent=bounces;$('rO').textContent=P.stage>=2?(h.sum||0).toFixed(1)+'V':Math.round(h.ab*100)+'%';if(P.stage>=2){$('vST').textContent='SUM '+(h.sum||0).toFixed(1)+'V · '+Math.round(h.f)+' Hz';$('cS').setAttribute('stroke-opacity',.35+.65*clamp(Math.abs(h.sum||0)/5,0,1));$('c3').setAttribute('stroke-opacity',.3+.7*Math.abs(P.att3))}
-  $('vBT').textContent='OUT 1 → FALL '+h.v1.toFixed(1)+'V';$('vUT').textContent='CH1 '+h.u1.toFixed(1)+'V';$('cU').setAttribute('stroke-opacity',.35+.65*h.u1/FULL);$('lpg2').setAttribute('fill-opacity',.1+.9*h.b);$('vCT').textContent='CH4 '+h.u4.toFixed(1)+'V';
+  {const x=P.stage===0?(P.ext==='rise'?'RISE':P.ext==='fall'?'FALL':''):'FALL';$('vBT').textContent=x?'OUT 1 → '+x+' '+h.v1.toFixed(1)+'V':'';$('r1l').textContent=x?(x==='RISE'?'Rise CV':'Fall CV'):'—'}$('vUT').textContent='CH1 '+h.u1.toFixed(1)+'V';$('cU').setAttribute('stroke-opacity',.35+.65*h.u1/FULL);$('lpg2').setAttribute('fill-opacity',.1+.9*h.b);$('vCT').textContent='CH4 '+h.u4.toFixed(1)+'V';
   $('cB').setAttribute('stroke-opacity',.35+.65*clamp(Math.abs(h.v1)/FULL,0,1));$('cC').setAttribute('stroke-opacity',.35+.65*h.u4/FULL);
   $('lpg').setAttribute('fill-opacity',.1+.9*h.a);$('oA').setAttribute('stroke-opacity',.2+.8*h.ab);if(P.stage===5)$('q3').setAttribute('stroke-opacity',.2+.8*h.u4*h.u1/FULL/FULL);
   $('led1').setAttribute('fill-opacity',.15+.85*h.u1/FULL);$('led4').setAttribute('fill-opacity',.15+.85*h.u4/FULL);$('ledC4').setAttribute('fill-opacity',M4.st?1:.15);if(P.stage>=3){if(P.stage===3){$('oB').setAttribute('stroke-opacity',.2+.8*h.u1/FULL);$('c5').setAttribute('stroke-opacity',.35+.65*h.u1/FULL)}else{$('c6').setAttribute('stroke-opacity',.35+.65*h.u4/FULL);$('c7').setAttribute('stroke-opacity',.35+.65*clamp(Math.abs(h.inv||0)/4,0,1))}}
@@ -608,11 +609,12 @@ function applyTheme(t){document.documentElement.setAttribute('data-theme',t);con
 $('theme').onclick=()=>applyTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark');
 
 for(const[,k,,,,def]of KN)knobs[k](def);
-function setStage(n){P.stage=n;for(const k of[1,2,3,4,5])document.body.classList.toggle('st'+k,n===k);document.body.classList.toggle('st0',n===0);document.body.classList.toggle('stC',n===-1);LANES=n===0?L0():n===-1?LC:n>=4?L4:n===3?L3:n>=2?L2:L1;knobs.pa(n>=4?.86:.305);if(n===-1&&P.ch2==='lfo')document.querySelector('#ch2Sel [data-v="off"]').click();if(n>=3&&P.ch2==='lfo')document.querySelector('#ch2Sel [data-v="off"]').click();
+function setStage(n){const was=P.stage;P.stage=n;if(n===0){knobs.r4(.5);knobs.f4(.5)}else if(was===0){knobs.r4(.3);knobs.f4(.38)}for(const k of[1,2,3,4,5])document.body.classList.toggle('st'+k,n===k);document.body.classList.toggle('st0',n===0);document.body.classList.toggle('stC',n===-1);LANES=n===0?L0():n===-1?LC:n>=4?L4:n===3?L3:n>=2?L2:L1;knobs.pa(n>=4?.86:.305);if(n===-1&&P.ch2==='lfo')document.querySelector('#ch2Sel [data-v="off"]').click();if(n>=3&&P.ch2==='lfo')document.querySelector('#ch2Sel [data-v="off"]').click();
   $('rOl').innerHTML=n>=2?'<span class="en">SUM</span>':'<span class="en">Optomix</span>';
   for(const b of document.querySelectorAll('#tabs button'))b.setAttribute('aria-pressed',+b.dataset.s===n)}
 function setExt(v){P.ext=v;document.body.classList.toggle('xf',v==='fall');document.body.classList.toggle('xr',v==='rise');for(const b of document.querySelectorAll('#extSel button'))b.setAttribute('aria-pressed',b.dataset.v===v);if(P.stage===0)LANES=L0()}
-for(const b of document.querySelectorAll('#extSel button'))b.onclick=()=>setExt(b.dataset.v);setExt('fall');
+for(const b of document.querySelectorAll('#extSel button'))b.onclick=()=>setExt(b.dataset.v);setExt('off');
+for(const b of document.querySelectorAll('#sgnSel button'))b.onclick=()=>{knobs.att1(+b.dataset.a);if(P.ext==='off')setExt('rise');fire()};
 for(const b of document.querySelectorAll('#tabs button'))b.onclick=()=>{if(!b.disabled)setStage(+b.dataset.s)};
 setStage(0);
 for(const b of document.querySelectorAll('#ch2Sel button'))b.onclick=()=>{P.ch2=b.dataset.v;document.body.classList.toggle('lfo',P.ch2==='lfo');
