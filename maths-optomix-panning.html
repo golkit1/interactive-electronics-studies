@@ -227,7 +227,7 @@ th{font-weight:500;color:var(--mute)}
 <div class="mod ch4m"><span class="screw a"></span><span class="screw b"></span><h2>Maths CH4 <small class="s2">· Cycle ON</small><small class="s4">· Cycle ON → VCA</small><small class="s5">· envelope → VCA</small></h2><div class="knobs" id="kCH4"></div><div class="cyc e45"><button id="trig4">Trig ▸ CH4</button></div></div>
 
 <div class="mod"><span class="screw a"></span><span class="screw b"></span><h2>DPO <small>· Final</small></h2><div class="knobs" id="kDPO"></div>
-<div class="cyc s2" role="group" aria-label="מה נכנס ל־Shape in" id="shSrc"><button data-v="or" aria-pressed="true">Shape ← OR out</button><button data-v="ch4" aria-pressed="false">Shape ← CH4 out</button></div></div>
+<div class="cyc s2" role="group" aria-label="מה נכנס ל־Shape in" id="shSrc"><button data-v="ch4" aria-pressed="true">Shape ← CH4 out</button><button data-v="or" aria-pressed="false">Shape ← OR out (כמו במסמך)</button></div></div>
 <div class="mod w3" id="wogMod"><span class="screw a"></span><span class="screw b"></span><h2>Wogglebug <small>· Stepped out</small></h2><div class="knobs" id="kWOG"></div></div>
 </div>
 <div class="man" style="margin-bottom:10px" id="man" hidden><label for="manR">בהשהיה: הזיזו את המתח של <span class="en" id="manN">CH1</span> ביד</label>
@@ -269,19 +269,16 @@ th{font-weight:500;color:var(--mute)}
 <ol>
 <li><b>הבסיס לא השתנה.</b> <span class="en">CH1</span> עדיין מזיז את הצליל בין רמקול A לרמקול B, בדיוק כמו בשלב 1.</li>
 <li><b>מעטפות קצרות.</b> <span class="en">CH4</span> במצב <span class="en">Cycle</span> עם <span class="en">Rise</span> ו־<span class="en">Fall</span> קצרים, אז הוא מוציא מעטפות קצרות שחוזרות שוב ושוב, הרבה יותר מהר מהתנועה של <span class="en">CH1</span>.</li>
-<li><b>לאן הן הולכות.</b> ה־<span class="en">Attenuverter</span> של <span class="en">CH4</span> פתוח עד הסוף, ולכן <span class="en">CH4</span> נכנס לשני הפסים של <span class="en">Maths</span>: <span class="en">SUM</span> ו־<span class="en">OR</span>. יציאת <span class="en">OR</span> מחוברת ל־<span class="en">Shape in</span> של <span class="en">DPO</span>, כדי שצורת הגל תשתנה בכל מעטפה.</li>
+<li><b>לאן הן הולכות.</b> היציאה של <span class="en">CH4</span> מחוברת ל־<span class="en">Shape in</span> של <span class="en">DPO</span>, כדי שצורת הגל תשתנה בכל מעטפה. ה־<span class="en">Attenuverter</span> של <span class="en">CH4</span> באמצע, אז <span class="en">CH4</span> לא נכנס ל־<span class="en">SUM</span> ולא מזיז את הצליל.</li>
 <li><b>תנועה וצבע יחד.</b> <span class="en">CH1 out</span> מפוצל גם ל־<span class="en">Fold in</span> של <span class="en">DPO</span>. כשהצליל נוסע לרמקול A הוא גם מתקפל יותר ונשמע בהיר וחד יותר, וכשהוא חוזר ל־B הוא מתרכך.</li>
-<li><b>שימו לב ל־<span class="en">OR</span>.</b> יציאת <span class="en">OR</span> נותנת בכל רגע את המתח הגבוה ביותר מבין ערוצים 1 עד 4. ערוץ 2 נותן כל הזמן <span class="en">8V</span> קבועים (זה ה־offset מהשלב הקודם), ו־<span class="en">CH4</span> מגיע גם הוא רק ל־<span class="en">8V</span>, אז <span class="en">OR</span> כמעט תמיד <span class="en">8V</span>, והמעטפות של <span class="en">CH4</span> כמעט לא משנות אותו. בצג רואים את זה כקו כמעט ישר. כדי לשמוע את המעטפות על ה־<span class="en">Shape</span>, החליפו למטה ל־„<span class="en">Shape ← CH4 out</span>”, כלומר כבל מהיציאה של ערוץ 4 עצמו.</li>
-<li><b>וגם ה־<span class="en">SUM</span> משתנה.</b> <span class="en">CH4</span> נכנס גם ל־<span class="en">SUM</span>:
-<div class="eq">SUM = 8V − CH1 + CH4</div>
-אז בכל מעטפה רמקול B נפתח קצת יותר (עד שה־SUM נחתך ב־<span class="en">10V</span>).</li>
+<li><b>למה לא <span class="en">OR</span> כמו במסמך.</b> במסמך <span class="en">CH4</span> נכנס ל־<span class="en">Shape</span> דרך <span class="en">OR out</span>, וה־<span class="en">Attenuverter</span> שלו פתוח עד הסוף. יש בזה שתי בעיות:<ul><li><span class="en">OR</span> נותן את המתח הגבוה ביותר מבין ערוצים 1 עד 4. ערוץ 2 נותן כל הזמן <span class="en">8V</span>, אז <span class="en">OR</span> כמעט תמיד <span class="en">8V</span> והמעטפות כמעט לא נשמעות על ה־<span class="en">Shape</span>.</li><li><span class="en">CH4</span> נכנס גם ל־<span class="en">SUM</span>:<div class="eq">SUM = 8V − CH1 + CH4</div>אז גם כש־<span class="en">CH1</span> ב־<span class="en">8V</span>, ה־<span class="en">SUM</span> לא יורד ל־0 ורמקול B לא נסגר. הצליל אף פעם לא מגיע לגמרי לרמקול A (שמאל).</li></ul>אפשר לשמוע את הגרסה של המסמך בכפתור „<span class="en">Shape ← OR out</span>”.</li>
 </ol>
 </details>
 <details class="s2"><summary><h2>נסו · שלב 2</h2></summary>
 <ul>
-<li>החליפו בין „<span class="en">Shape ← OR out</span>” ל־„<span class="en">Shape ← CH4 out</span>” ותסתכלו על השורה השלישית בצג.</li>
+<li>החליפו ל־„<span class="en">Shape ← OR out</span>” (הגרסה של המסמך): השורה השלישית בצג כמעט ישרה, והצליל כבר לא מגיע עד רמקול A.</li>
 <li>שנו את ה־<span class="en">Rise</span> וה־<span class="en">Fall</span> של <span class="en">CH4</span>: מעטפות ארוכות יותר נשמעות כמו פעימות, וקצרות מאוד נשמעות כמו זמזום.</li>
-<li>הורידו את ה־<span class="en">Attenuverter</span> של <span class="en">CH4</span> ל־<span class="en">0%</span>: ערוץ 4 יוצא מה־<span class="en">SUM</span> ומה־<span class="en">OR</span>, ונשאר רק הפאץ' הבסיסי עם ה־<span class="en">Fold</span>.</li>
+<li>פתחו את ה־<span class="en">Attenuverter</span> של <span class="en">CH4</span>: המעטפות נכנסות גם ל־<span class="en">SUM</span>, ורמקול B נפתח קצת בכל מעטפה.</li>
 <li>הגדילו את ה־<span class="en">Fold</span> של <span class="en">DPO</span> כדי לשמוע יותר טוב את ההבדל בין הצליל בצד A לצליל בצד B.</li>
 </ul>
 </details>
@@ -348,7 +345,7 @@ th{font-weight:500;color:var(--mute)}
 <tr class="w3"><td><i class="dot" style="background:#2fa6c9"></i></td><td class="en">Wogglebug Stepped out</td><td class="en">Optomix ch 1 ctrl in</td></tr>
 <tr class="w3"><td></td><td></td><td class="en">→ Maths ch 3 in</td></tr>
 <tr><td><i class="dot" style="background:#6c5fd6"></i></td><td class="en">Maths Sum out</td><td class="en">Optomix ch 2 ctrl in</td></tr>
-<tr class="s2"><td><i class="dot" style="background:#e0a43c"></i></td><td class="en">Maths Or out</td><td class="en">DPO Shape in</td></tr>
+<tr class="s2"><td><i class="dot" style="background:#e0a43c"></i></td><td class="en" id="wSh">Maths ch 4 out</td><td class="en">DPO Shape in</td></tr>
 <tr class="s2"><td><i class="dot" style="background:#e2553a"></i></td><td class="en">Maths ch 1 out</td><td class="en">DPO Fold in</td></tr>
 <tr><td><i class="dot" style="background:#169a78"></i></td><td class="en">Optomix ch 1 out</td><td>רמקול A (שמאל)</td></tr>
 <tr><td><i class="dot" style="background:#BA7517"></i></td><td class="en">Optomix ch 2 out</td><td>רמקול B (ימין)</td></tr>
@@ -365,7 +362,7 @@ th{font-weight:500;color:var(--mute)}
 <tr><td class="en">Maths ch 2</td><td><span class="no3"><span class="en">Attenuverter</span> על בערך <span class="en">80%</span> (offset של <span class="en">8V</span>)</span><span class="w3"><span class="en">Attenuverter</span> פתוח עד הסוף (offset של <span class="en">10V</span>)</span></td></tr>
 <tr class="s1"><td class="en">Maths ch 3, 4</td><td><span class="en">Attenuverter</span> באמצע (<span class="en">50%</span>), <span class="en">ch 4 Cycle OFF</span></td></tr>
 <tr class="s2"><td class="en">Maths ch 3</td><td><span class="en">Attenuverter</span> באמצע (<span class="en">50%</span>)</td></tr>
-<tr class="s2"><td class="en">Maths ch 4</td><td><span class="en">Cycle ON</span>, <span class="en">Attenuverter</span> פתוח עד הסוף. ה־<span class="en">Rise</span> וה־<span class="en">Fall</span> לא כתובים בפאץ', בדף הם קצרים</td></tr>
+<tr class="s2"><td class="en">Maths ch 4</td><td id="sCh4"><span class="en">Cycle ON</span>, <span class="en">Attenuverter</span> באמצע (<span class="en">50%</span>), <span class="en">Rise</span> ו־<span class="en">Fall</span> קצרים</td></tr>
 </table>
 <p class="note">מקור: <a href="https://docs.google.com/document/d/1nEfOOFRkP97Ux6xuewGV9LiUPKp8FUKXL-ZN1lgzlwQ/edit?tab=t.1y4l87ls50tk" target="_blank" rel="noopener">"שיעור 10 - שליטה מרחבית של הסאונד", לשונית הפאץ' המעודכן</a>. הפאצ'ים במסמך באותו סדר כמו הלשוניות בדף.</p>
 </details>
@@ -380,7 +377,7 @@ th{font-weight:500;color:var(--mute)}
 const $=id=>document.getElementById(id);
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
 // ---------- parameters ----------
-const P={crate:.4,wspd:.35,att3:0,rise:.65,fall:.65,resp:0,att1:-1,att2:.8,pitch:.45,cycle:true,paused:false,stage:1,r4:.25,f4:.5,att4:0,sp:.3,fp:.1,shSrc:'or'};
+const P={crate:.4,wspd:.35,att3:0,rise:.65,fall:.65,resp:0,att1:-1,att2:.8,pitch:.45,cycle:true,paused:false,stage:1,r4:.25,f4:.5,att4:0,sp:.3,fp:.1,shSrc:'ch4'};
 const T=p=>.001*Math.pow(10,4.3*Math.max(0,p));      // knob 0..1 -> seconds, 1 ms .. 20 s
 const hz=v=>55*Math.pow(16,v);
 function secs(t){return t<1?Math.round(t*1000)+' ms':t.toFixed(2)+' s'}
@@ -493,12 +490,17 @@ $('manR').addEventListener('input',e=>setManual(+e.target.value));
 $('pause').onclick=togglePause;
 addEventListener('keydown',e=>{if(e.code==='Space'&&!e.target.closest('button,.knob,input')){e.preventDefault();togglePause()}});
 function setStage(n){P.stage=n;const b3=n===3||n===5;for(const k of[1,2,3,4,5])document.body.classList.toggle('st'+k,n===k);document.body.classList.toggle('b3',b3);document.body.classList.toggle('env',n>=4);
-  knobs.att4(n===2?1:0);knobs.att3(b3?-1:0);knobs.att2(b3?1:.8);if(n===4){knobs.r4(.12);knobs.f4(.66)}else if(n===5){knobs.r4(.12);knobs.f4(.62)}else if(n===2){knobs.r4(.25);knobs.f4(.5)}
+  knobs.att4(n===2&&P.shSrc==='or'?1:0);if(n===2)setShSrc(P.shSrc);knobs.att3(b3?-1:0);knobs.att2(b3?1:.8);if(n===4){knobs.r4(.12);knobs.f4(.66)}else if(n===5){knobs.r4(.12);knobs.f4(.62)}else if(n===2){knobs.r4(.25);knobs.f4(.5)}
   $('manR').max=b3?10:8;$('offT').textContent=b3?'+10V':'+8V';{const nb=[...document.querySelectorAll('#kATT .kn .nm')].find(e=>e.textContent.startsWith('2 ·'));if(nb&&nb.firstChild)nb.firstChild.textContent=b3?'2 · +10V ':'2 · +8V '}$('manN').textContent=b3?'Wogglebug':'CH1';$('r1c').textContent=b3?'Wogglebug':'יציאת CH1';lanes();trail=[];
   for(const b of document.querySelectorAll('#tabs button'))b.setAttribute('aria-pressed',+b.dataset.s===n);
   if(P.paused)setManual(+$('manR').value);else if(typeof prefill==='function')prefill()}
 for(const b of document.querySelectorAll('#tabs button'))b.onclick=()=>setStage(+b.dataset.s);
-for(const b of document.querySelectorAll('#shSrc button'))b.onclick=()=>{P.shSrc=b.dataset.v;for(const x of document.querySelectorAll('#shSrc button'))x.setAttribute('aria-pressed',x===b);lanes();if(P.paused)setManual(+$('manR').value)};
+function setShSrc(v){P.shSrc=v;for(const x of document.querySelectorAll('#shSrc button'))x.setAttribute('aria-pressed',x.dataset.v===v);
+  if(P.stage===2)knobs.att4(v==='or'?1:0);   // OR version (as in the doc): CH4 attenuverter fully open, so CH4 also goes into SUM. CH4 out version: attenuverter at noon
+  $('cOr').setAttribute('d',v==='or'?'M127 350C125 450 300 480 342 456':'M244 350C250 450 320 480 342 456');$('wSh').textContent=v==='or'?'Maths Or out':'Maths ch 4 out';
+  $('sCh4').innerHTML=v==='or'?'<span class="en">Cycle ON</span>, <span class="en">Attenuverter</span> פתוח עד הסוף, <span class="en">Rise</span> ו־<span class="en">Fall</span> קצרים':'<span class="en">Cycle ON</span>, <span class="en">Attenuverter</span> באמצע (<span class="en">50%</span>), <span class="en">Rise</span> ו־<span class="en">Fall</span> קצרים';
+  lanes();if(P.paused)setManual(+$('manR').value)}
+for(const b of document.querySelectorAll('#shSrc button'))b.onclick=()=>setShSrc(b.dataset.v);
 $('trig4').onclick=()=>M4.trig();
 $('trig').onclick=()=>{if(M.st===0||M.st===2)M.st=1};
 
