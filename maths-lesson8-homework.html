@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>שיעור 8 · ש.ב · תרגילים במתמטיקה</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* באותו סגנון כמו maths-lesson8-bounce.html */
+:root{color-scheme:light;--bg:light-dark(#e7e6e1,#141619);--panel:light-dark(#f4f3ef,#1d2024);--ink:light-dark(#17181a,#ecebe6);--mute:light-dark(#5d5f63,#9ea2a8);--line:light-dark(#c9c7bf,#33373d);--env:#e2553a;--trem:#6c5fd6}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Rubik,"Segoe UI",Arial,sans-serif}
+a{color:var(--trem)}
+.band{padding:18px max(3vw,14px);max-width:860px;margin:auto}
+h1{font-size:clamp(24px,3.4vw,34px);line-height:1.15;margin:0;font-weight:700}
+.lede{color:var(--mute);margin:6px 0 0;font-size:16px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;margin-bottom:18px}
+button,.back{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+button[aria-pressed=true]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+button:focus-visible,.back:focus-visible{outline:3px solid var(--trem);outline-offset:2px}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+h2.part{font-size:20px;font-weight:700;margin:6px 0 12px;padding-bottom:6px;border-bottom:2px solid var(--env);display:inline-block}
+.mod{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 20px;position:relative;margin-bottom:14px}
+.screw{position:absolute;width:9px;height:9px;border-radius:50%;background:var(--line);top:8px}
+.screw.a{left:8px}.screw.b{right:8px}
+.mod h3{margin:0 0 8px;font-size:19px;font-weight:700;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.mod h3 .num{background:var(--env);color:#fff;border-radius:6px;padding:0 9px;font-size:15px;font-weight:500}
+.mod p{margin:0 0 8px}
+.mod p:last-child{margin-bottom:0}
+.ask{font-weight:500}
+.en{direction:ltr;unicode-bidi:isolate}
+</style>
+</head>
+<body>
+<div class="band">
+<div class="top">
+<div>
+<h1>תרגילים במתמטיקה: מחוללי מעטפות כמחשב אנלוגי</h1>
+<p class="lede">שיעור 8 · שיעורי בית</p>
+</div>
+<div class="btns">
+<a class="back" href="maths-lesson8-bounce.html">◂ לדף השיעור</a>
+<button id="theme" aria-pressed="false">מצב כהה</button>
+</div>
+</div>
+
+<h2 class="part">חלק א'</h2>
+
+<section class="mod"><span class="screw a"></span><span class="screw b"></span>
+<h3><span class="num">תרגיל 1</span>תרגיל בחיסור</h3>
+<p>נסו לחסר סיגנל אחד מסיגנל אחר. עשו זאת גם לאודיו וגם לקונטרול. נסו להפוך את תפקידי המחסר והמחוסר. נסו לחסר שתי תצורות גל שונות של אותו סיגנל.</p>
+<p class="ask">מה קיבלתן?</p>
+</section>
+
+<section class="mod"><span class="screw a"></span><span class="screw b"></span>
+<h3><span class="num">תרגיל 2</span>מתוף ועד כינור</h3>
+<p>הרכיבו פאצ' שעובר בהדרגה מסאונד פרקסיבי לסאונד עם מתקף הדרגתי.</p>
+<p>עשו את המעבר ראשית בצורה ידנית ולאחר מכן הוסיפו שליטה אוטומטית על מידת הפרקסיביות.</p>
+</section>
+</div>
+<script>
+// theme: light by default, even when the browser is dark
+const tb=document.getElementById('theme');
+function applyTheme(t){document.documentElement.setAttribute('data-theme',t);tb.setAttribute('aria-pressed',t==='dark');tb.textContent=t==='dark'?'מצב בהיר':'מצב כהה';try{localStorage.setItem('theme',t)}catch(e){}}
+{let t='light';try{t=localStorage.getItem('theme')||'light'}catch(e){}applyTheme(t)}
+tb.onclick=()=>applyTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark');
+</script>
+</body>
+</html>
