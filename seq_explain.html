@@ -159,7 +159,7 @@ dd{margin:2px 0 0}
 
     <section class="module">
       <h2>דיאגרמת תזמון <span class="en">(Timing diagram)</span></h2>
-      <p class="hint">כל יציאה של מחלק התדר משתנה במחצית הקצב של היציאה שלפניה. Q1 משתנה בכל פעם שהשעון עובר ממתח גבוה לנמוך.</p>
+      <p class="hint">מחלק התדר מתקדם רק בירידת השעון <span class="en">(Falling Edge)</span>, כשהשעון עובר ממתח גבוה לנמוך. החצים על CLK מסמנים את הירידות. כל יציאה של מחלק התדר משתנה במחצית הקצב של היציאה שלפניה.</p>
       <div class="btns" style="margin-bottom:6px"><button class="bits-toggle" aria-pressed="false">הצגת 0 ו־1</button></div>
       <div class="cvs"><canvas id="a-timing" height="250"></canvas></div>
     </section>
@@ -250,7 +250,7 @@ dd{margin:2px 0 0}
 
     <section class="module">
       <h2>דיאגרמת תזמון <span class="en">(Timing diagram)</span></h2>
-      <p class="hint">כל יציאה של מחלק התדר משתנה במחצית הקצב של היציאה שלפניה. Q1 משתנה בכל פעם שהשעון עובר ממתח גבוה לנמוך.</p>
+      <p class="hint">מחלק התדר מתקדם רק בירידת השעון <span class="en">(Falling Edge)</span>, כשהשעון עובר ממתח גבוה לנמוך. החצים על CLK מסמנים את הירידות. כל יציאה של מחלק התדר משתנה במחצית הקצב של היציאה שלפניה.</p>
       <div class="btns" style="margin-bottom:6px"><button class="bits-toggle" aria-pressed="false">הצגת 0 ו־1</button></div>
       <div class="cvs"><canvas id="b-timing" height="250"></canvas></div>
     </section>
@@ -470,7 +470,7 @@ dd{margin:2px 0 0}
 
     <section class="module">
       <h2>דיאגרמת תזמון <span class="en">(Timing diagram)</span></h2>
-      <p class="hint">שלוש השורות A, B ו־C הן מה שמגיע לרגלי הבחירה של הבורר, ויחד הן קובעות את מספר הערוץ. השורה A נוצרת מ־Q1 ומ־Q4: במצב XOR היא זהה ל־Q1 כש־Q4 נמוך, והפוכה ל־Q1 כש־Q4 גבוה.</p>
+      <p class="hint">שלוש השורות A, B ו־C הן מה שמגיע לרגלי הבחירה של הבורר, ויחד הן קובעות את מספר הערוץ. השורה A נוצרת מ־Q1 ומ־Q4: במצב XOR היא זהה ל־Q1 כש־Q4 נמוך, והפוכה ל־Q1 כש־Q4 גבוה. גם כאן מחלק התדר מתקדם רק בירידת השעון <span class="en">(Falling Edge)</span>, שמסומנת בחץ על CLK.</p>
       <div class="cvs"><canvas id="e-timing" height="340"></canvas></div>
     </section>
 
@@ -1370,6 +1370,7 @@ function drawTiming(c,s,names){
   defs.forEach(([n,f,col],r)=>{const yb=top+r*rh+34,yt=top+r*rh+8;
     c.fillStyle=css('--muted');c.textAlign='left';c.fillText(n,4,(yb+yt)/2);
     c.strokeStyle=col;c.lineWidth=2.2;stepLine(c,L,w,600,t=>f(p0+span*t),v=>v?yt:yb);});
+  fallArrows(c,L,w,p0,span,top+8,top+34);
   const yN=top+4*rh+22;c.fillStyle=css('--muted');c.textAlign='left';c.fillText(names[4],4,yN);
   c.textAlign='center';c.fillStyle=css('--ink');c.font='500 14px Rubik, Arial';
   for(let k=Math.floor(p0-DUTY)-1;k<=pEnd;k++){const a=Math.max(p0,k+DUTY),b=Math.min(pEnd,k+1+DUTY);if(b-a<0.15)continue;
@@ -1381,6 +1382,10 @@ function drawTiming(c,s,names){
       [1,2,3].forEach(r=>c.fillText((n>>(r-1))&1,x,top+r*rh+21));}}
   playhead(c,L,w,p0,span,s.phase,top,top+rh*4+34);
 }
+function fallArrows(c,L,w,p0,span,yt,yb){const pEnd=p0+span,ym=(yt+yb)/2,a=5;c.save();c.fillStyle=css('--clk');
+  for(let k=Math.ceil(p0-DUTY);k+DUTY<=pEnd;k++){if(k+DUTY<p0)continue;const x=L+(k+DUTY-p0)/span*w;
+    c.beginPath();c.moveTo(x-a,ym-a);c.lineTo(x+a,ym-a);c.lineTo(x,ym+a+1);c.closePath();c.fill();}
+  c.restore();}
 function playhead(c,L,w,p0,span,ph,y0,y1){if(ph>=p0+span-0.02)return;const x=L+(ph-p0)/span*w;
   c.save();c.strokeStyle=css('--ink');c.globalAlpha=0.55;c.lineWidth=1.5;c.setLineDash([4,4]);c.beginPath();c.moveTo(x,y0);c.lineTo(x,y1);c.stroke();c.restore();}
 function capV(p){const f=p-Math.floor(p);
@@ -1426,6 +1431,7 @@ function drawTimingE(c,s){
   defs.forEach(([n,f,col],r)=>{const yb=top+r*rh+34,yt=top+r*rh+8;
     c.fillStyle=css('--muted');c.textAlign='left';c.fillText(n,4,(yb+yt)/2);
     c.strokeStyle=col;c.lineWidth=2.2;stepLine(c,L,w,800,t=>f(p0+span*t),v=>v?yt:yb);});
+  fallArrows(c,L,w,p0,span,top+8,top+34);
   const yN=top+6*rh+22;c.fillStyle=css('--muted');c.textAlign='left';c.fillText('ערוץ',4,yN);
   c.textAlign='center';c.fillStyle=css('--ink');c.font='500 13px Rubik, Arial';
   for(let k=Math.floor(p0-DUTY)-1;k<=pEnd;k++){const a=Math.max(p0,k+DUTY),b=Math.min(pEnd,k+1+DUTY);if(b-a<0.15)continue;
