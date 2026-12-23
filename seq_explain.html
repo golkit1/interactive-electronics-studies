@@ -1361,11 +1361,11 @@ let showBits=false;
 document.querySelectorAll('.bits-toggle').forEach(b=>b.addEventListener('click',()=>{showBits=!showBits;
   document.querySelectorAll('.bits-toggle').forEach(x=>{x.setAttribute('aria-pressed',showBits);x.textContent=showBits?'הסתרת 0 ו־1':'הצגת 0 ו־1';});}));
 function drawTiming(c,s,names){
-  const W=c._w,H=c._h,L=86,R=12,w=W-L-R,span=12,p0=Math.max(0,s.phase-span),pEnd=p0+span,rh=44,top=10;
+  const W=c._w,H=c._h,L=86,R=12,w=W-L-R,span=12,p0=Math.max(DUTY-1,s.phase-span),pEnd=p0+span,rh=44,top=10;
   c.clearRect(0,0,W,H);
   const defs=[[names[0],p=>clkAt(p),css('--clk')],[names[1],p=>countAt(p)&1,css('--hi')],[names[2],p=>countAt(p)>>1&1,css('--hi')],[names[3],p=>countAt(p)>>2&1,css('--hi')]];
   c.strokeStyle=css('--grid');c.lineWidth=1;c.beginPath();
-  for(let k=Math.ceil(p0-DUTY);k+DUTY<=pEnd;k++){if(k+DUTY<p0)continue;const x=L+(k+DUTY-p0)/span*w;c.moveTo(x,top);c.lineTo(x,top+rh*4+34);}c.stroke();
+  for(let k=Math.ceil(p0-DUTY);k+DUTY<=pEnd;k++){if(k+DUTY<p0+0.01)continue;const x=L+(k+DUTY-p0)/span*w;c.moveTo(x,top);c.lineTo(x,top+rh*4+34);}c.stroke();
   c.font='12px Rubik, Arial';c.textBaseline='middle';
   defs.forEach(([n,f,col],r)=>{const yb=top+r*rh+34,yt=top+r*rh+8;
     c.fillStyle=css('--muted');c.textAlign='left';c.fillText(n,4,(yb+yt)/2);
@@ -1383,7 +1383,7 @@ function drawTiming(c,s,names){
   playhead(c,L,w,p0,span,s.phase,top,top+rh*4+34);
 }
 function fallArrows(c,L,w,p0,span,yt,yb){const pEnd=p0+span,ym=(yt+yb)/2,a=5;c.save();c.fillStyle=css('--clk');
-  for(let k=Math.ceil(p0-DUTY);k+DUTY<=pEnd;k++){if(k+DUTY<p0)continue;const x=L+(k+DUTY-p0)/span*w;
+  for(let k=Math.ceil(p0-DUTY);k+DUTY<=pEnd;k++){if(k+DUTY<p0+0.01)continue;const x=L+(k+DUTY-p0)/span*w;
     c.beginPath();c.moveTo(x-a,ym-a);c.lineTo(x+a,ym-a);c.lineTo(x,ym+a+1);c.closePath();c.fill();}
   c.restore();}
 function playhead(c,L,w,p0,span,ph,y0,y1){if(ph>=p0+span-0.02)return;const x=L+(ph-p0)/span*w;
@@ -1406,7 +1406,7 @@ function drawCap(c,s){
 }
 
 function drawPitch(c,s){
-  const W=c._w,H=c._h,L=64,R=10,w=W-L-R,span=16,p0=Math.max(0,s.phase-span),top=12,h=H-24;
+  const W=c._w,H=c._h,L=64,R=10,w=W-L-R,span=16,p0=Math.max(DUTY-1,s.phase-span),top=12,h=H-24;
   const fmin=Math.log(toneF(POT+RON+R7)*0.9),fmax=Math.log(toneF(RON+R7)*1.1),y=f=>top+h-(Math.log(f)-fmin)/(fmax-fmin)*h;
   c.clearRect(0,0,W,H);
   c.strokeStyle=css('--grid');c.lineWidth=1;c.font='11px Rubik, Arial';c.fillStyle=css('--muted');c.textAlign='right';c.textBaseline='middle';
@@ -1416,17 +1416,17 @@ function drawPitch(c,s){
   playhead(c,L,w,p0,span,s.phase,top,top+h);
 }
 function drawDCV(c,s){
-  const W=c._w,H=c._h,L=40,R=10,w=W-L-R,span=16,p0=Math.max(0,s.phase-span),top=12,h=H-24,y=v=>top+h-(v/VCC)*h;
+  const W=c._w,H=c._h,L=40,R=10,w=W-L-R,span=16,p0=Math.max(DUTY-1,s.phase-span),top=12,h=H-24,y=v=>top+h-(v/VCC)*h;
   c.clearRect(0,0,W,H);grid5(c,L,w,y);
   c.strokeStyle=css('--cv');c.lineWidth=2.5;stepLine(c,L,w,800,t=>dVals[mod8(countAt(p0+span*t))],y);playhead(c,L,w,p0,span,s.phase,top,top+h);
 }
 function drawTimingE(c,s){
-  const W=c._w,H=c._h,L=86,R=12,w=W-L-R,span=16,p0=Math.max(0,s.phase-span),pEnd=p0+span,rh=44,top=10;
+  const W=c._w,H=c._h,L=86,R=12,w=W-L-R,span=16,p0=Math.max(DUTY-1,s.phase-span),pEnd=p0+span,rh=44,top=10;
   c.clearRect(0,0,W,H);
   const cnt=p=>((countAt(p)%16)+16)%16;
   const defs=[['CLK',p=>clkAt(p),css('--clk')],['Q1',p=>cnt(p)&1,css('--hi')],['Q4',p=>cnt(p)>>3&1,css('--hi')],['A',p=>{const n=cnt(p);return xorOn?((n&1)^(n>>3&1)):(n&1);},css('--cv')],['Q2 → B',p=>cnt(p)>>1&1,css('--cv')],['Q3 → C',p=>cnt(p)>>2&1,css('--cv')]];
   c.strokeStyle=css('--grid');c.lineWidth=1;c.beginPath();
-  for(let k=Math.ceil(p0-DUTY);k+DUTY<=pEnd;k++){if(k+DUTY<p0)continue;const x=L+(k+DUTY-p0)/span*w;c.moveTo(x,top);c.lineTo(x,top+rh*6+34);}c.stroke();
+  for(let k=Math.ceil(p0-DUTY);k+DUTY<=pEnd;k++){if(k+DUTY<p0+0.01)continue;const x=L+(k+DUTY-p0)/span*w;c.moveTo(x,top);c.lineTo(x,top+rh*6+34);}c.stroke();
   c.font='12px Rubik, Arial';c.textBaseline='middle';
   defs.forEach(([n,f,col],r)=>{const yb=top+r*rh+34,yt=top+r*rh+8;
     c.fillStyle=css('--muted');c.textAlign='left';c.fillText(n,4,(yb+yt)/2);
@@ -1445,7 +1445,7 @@ function wire(pfx,s){
   const pb=$(pfx+'-pause');
   pb.addEventListener('click',()=>{s.paused=!s.paused;pb.setAttribute('aria-pressed',s.paused);pb.textContent=s.paused?'המשך':'עצור';});
   $(pfx+'-step').addEventListener('click',()=>{if(!s.paused)pb.click();s.phase=Math.floor(s.phase-DUTY)+1+DUTY+0.02;});
-  $(pfx+'-reset').addEventListener('click',()=>{s.phase=0.02;});
+  $(pfx+'-reset').addEventListener('click',()=>{s.phase=DUTY-1+0.02;});
 }
 wire('a',simA);
 // second set of controls for tab A (inside the frequency divider section), kept in sync with the top set
