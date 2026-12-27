@@ -118,7 +118,7 @@ body.t1 .t2,body.t1 .t3,body.t2 .t3,body.t3 .o2,body.t3 .o12,body:not(.t1) .o1{d
 </div>
 <div class="btns">
 <button class="go" id="snd" aria-pressed="false">▸ הפעלת צליל</button>
-<button id="reset">↺ חזרה לערכים מהפאץ'</button>
+<button id="reset">↺ חזרה לערכי ההתחלה</button>
 <button id="theme" aria-pressed="false">מצב כהה</button>
 </div>
 </div>
@@ -205,7 +205,7 @@ body.t1 .t2,body.t1 .t3,body.t2 .t3,body.t3 .o2,body.t3 .o12,body:not(.t1) .o1{d
 <div class="mod"><span class="screw a"></span><span class="screw b"></span><h2>DPO timbre <small>· Final</small></h2><div class="knobs" id="kT"></div></div>
 <div class="mod"><span class="screw a"></span><span class="screw b"></span><h2>Optomix <small>· Ctrl</small></h2><div class="knobs" id="kO"></div></div>
 </div>
-<p class="hint">גוררים כפתור למעלה או למטה (או גלגלת, או חיצים במקלדת). לחיצה כפולה מחזירה לערך מהפאץ'. האחוזים הם מיקום הכפתור, כמו ברשימה של הפאץ'. לחיצה על מודול בתרשים פותחת תמונה שלו.</p>
+<p class="hint">גוררים כפתור למעלה או למטה (או גלגלת, או חיצים במקלדת). לחיצה כפולה מחזירה לערך ההתחלה. האחוזים הם מיקום הכפתור. לחיצה על מודול בתרשים פותחת תמונה שלו.</p>
 
 <div class="txt"><div class="mod"><span class="screw a"></span><span class="screw b"></span>
 <details><summary><h2>הפאץ'</h2></summary>
@@ -225,16 +225,16 @@ body.t1 .t2,body.t1 .t3,body.t2 .t3,body.t3 .o2,body.t3 .o12,body:not(.t1) .o1{d
 </details>
 <details><summary><h2>מיקום הכפתורים</h2></summary>
 <table class="patchlist" dir="ltr">
-<tr><td>Maths ch 1</td><td>Rise 75%, Fall 75%, Response 25% (between Log and Lin), attenuverter 100%</td></tr>
-<tr><td>Maths ch 2</td><td>attenuverter 60%</td></tr>
+<tr><td>Maths ch 1</td><td>Rise 77%, Fall 79%, Response 67% (Exp), attenuverter 100%</td></tr>
+<tr><td>Maths ch 2</td><td>attenuverter 69%</td></tr>
 <tr><td>Maths ch 3</td><td><span class="o12">attenuverter 50% (off)</span><span class="t3">attenuverter 0% (fully CCW)</span></td></tr>
-<tr><td>Maths ch 4</td><td>Rise 0%, Fall 55%, attenuverter 80%</td></tr>
+<tr><td>Maths ch 4</td><td>Rise 27%, Fall 46%, Response 24% (Log), attenuverter 80%</td></tr>
 <tr><td>DPO VCO A</td><td>Freq 40%, Lin 0%, <span class="o1">Expo 0%</span><span class="t2">Expo 20%</span></td></tr>
-<tr><td>DPO VCO B</td><td>Freq 55% (one octave above VCO A), Lin 55%, Expo 0%</td></tr>
+<tr><td>DPO VCO B</td><td>Freq 39%, Lin 55%, Expo 0%</td></tr>
 <tr><td>DPO Shape</td><td>blue 0%, white 80%</td></tr>
 <tr><td>DPO Angle</td><td>blue 50%, white 0%</td></tr>
 <tr><td>DPO Fold</td><td>blue 40%, white 0%</td></tr>
-<tr><td>DPO FM Bus Index</td><td>blue 30%, white 25%</td></tr>
+<tr><td>DPO FM Bus Index</td><td>blue 45%, white 25%</td></tr>
 <tr><td>DPO Mod Bus</td><td>blue 0%</td></tr>
 </table>
 </details>
@@ -297,7 +297,7 @@ body.t1 .t2,body.t1 .t3,body.t2 .t3,body.t3 .o2,body.t3 .o12,body:not(.t1) .o1{d
 <script>
 {
 const $=id=>document.getElementById(id),clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
-// ---------- parameters: every knob is 0..1 = its position on the panel, as in the patch document ----------
+// ---------- parameters: every knob is 0..1 = its position on the panel, as in the patch document; defaults set by ear by the teacher ----------
 const P={},C={c1:true,c4:true};let tab=1;
 const T=p=>.001*Math.pow(10,4.3*p);           // Rise / Fall knob -> seconds, 1 ms .. 20 s (same scale as the lesson 8 page)
 const hz=v=>26*Math.pow(2,v/.15);          // scaled so 40% and 55% are one octave apart, as in the document
@@ -359,15 +359,15 @@ function simulate(now){if(last===null){last=now;return}const d=Math.min(.1,(now-
 const pct=v=>Math.round(v*100)+'%',sg=v=>(v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(1)+'V';
 const tm=v=>pct(v)+' · '+secs(T(v)),rs=v=>pct(v)+' · '+(Math.abs(v-.5)<.01?'Lin':v<.5?'Log':'Exp'),fq=v=>pct(v)+' · '+Math.round(hz(v))+' Hz';
 const av=f=>v=>pct(v)+' · '+(Math.abs(v-.5)<.005?'off':sg(bi(v)*f));
-const KN=[['kCH1','r1','Rise',.75,tm,'blue'],['kCH1','f1','Fall',.75,tm,'blue'],['kCH1','s1','Response',.25,rs,'blue'],
- ['kCH4','r4','Rise',0,tm,'blue'],['kCH4','f4','Fall',.55,tm,'blue'],['kCH4','s4','Response',.5,rs,'blue'],
- ['kATT','a1','1',1,av(8),'white',1],['kATT','a2','2 → Both',.6,av(8),'white',1],['kATT','a3','3',.5,av(5),'white',1],['kATT','a4','4',.8,av(8),'white',1],
+const KN=[['kCH1','r1','Rise',.772,tm,'blue'],['kCH1','f1','Fall',.789,tm,'blue'],['kCH1','s1','Response',.67,rs,'blue'],
+ ['kCH4','r4','Rise',.2735,tm,'blue'],['kCH4','f4','Fall',.46,tm,'blue'],['kCH4','s4','Response',.24,rs,'blue'],
+ ['kATT','a1','1',1,av(8),'white',1],['kATT','a2','2 → Both',.69,av(8),'white',1],['kATT','a3','3',.5,av(5),'white',1],['kATT','a4','4',.8,av(8),'white',1],
  ['kA','fa','Freq A',.4,fq,'blue'],['kA','ea','Expo',.2,pct,'white'],
- ['kB','fb','Freq B',.55,fq,'blue'],['kB','li','Lin',.55,pct,'white'],['kB','ix','FM Index',.3,pct,'blue'],['kB','ixw','FM Index CV',.25,v=>pct(v)+(Math.abs(v-.5)<.005?' · off':v<.5?' · inverted':' · +'),'white',1],
+ ['kB','fb','Freq B',.386,fq,'blue'],['kB','li','Lin',.55,pct,'white'],['kB','ix','FM Index',.45,pct,'blue'],['kB','ixw','FM Index CV',.25,v=>pct(v)+(Math.abs(v-.5)<.005?' · off':v<.5?' · inverted':' · +'),'white',1],
  ['kT','sh','Shape',0,pct,'blue'],['kT','shw','Shape CV',.8,pct,'white'],['kT','an','Angle',.5,pct,'blue'],['kT','fo','Fold',.4,pct,'blue'],
  ['kO','o1','Ctrl 1',1,pct,'white'],['kO','o2','Ctrl 2',1,pct,'white',0,'t2']];
 const DEF={};for(const k of KN)DEF[k[1]]=k[3];
-const def=k=>k==='a3'&&tab===3?0:DEF[k];      // document: CH3 is off, and fully CCW for the SUM addition
+const def=k=>k==='a3'&&tab===3?0:DEF[k];      // CH3 is off, and fully CCW for the SUM addition
 const ARC=(a0,a1)=>{const p=a=>[29+22*Math.sin(a*Math.PI/180),29-22*Math.cos(a*Math.PI/180)],[x0,y0]=p(a0),[x1,y1]=p(a1);return`M${x0} ${y0}A22 22 0 ${Math.abs(a1-a0)>180?1:0} 1 ${x1} ${y1}`};
 const knobs={};let dirty=true;
 for(const[box,k,name,d0,fmt,col,bp,cls]of KN){
