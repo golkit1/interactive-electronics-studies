@@ -104,6 +104,7 @@ button:disabled{opacity:.45;cursor:default}
 .knobs+.knobs{margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
 .read .c1{color:#c2402a}.read .c4{color:var(--trem)}.read .c3{color:var(--vol)}
 body.t1 .t2,body.t2 .t1{display:none}
+.knob.black .face{fill:#333;stroke:#222}.knob.black .ptr{stroke:#fff}
 .patchlist td{direction:ltr;text-align:left}
 .read .cA{color:#c2402a}.read .cB{color:#2f63c8}.read .cS{color:#a06a00}.read .cU{color:var(--vol)}
 #patch image{pointer-events:auto}
@@ -114,11 +115,12 @@ body.t1 .t2,body.t2 .t1{display:none}
 <div class="top">
 <div>
 <h1>ארבע רמות ואינטגרציה · <span class="en">Maths</span></h1>
-<p class="lede t1">שני גלים מרובעים, בקצב שונה ובמשרעת שונה, מתחברים ב־<span class="en">SUM</span> ויוצרים ארבע רמות מתח</p>
-<p class="lede t2">ארבע הרמות עוברות דרך ערוץ 1, והמדרגות הופכות לשיפועים</p>
+<p class="lede t1">שני גלים מרובעים, בקצב שונה ובמשרעת שונה, מתחברים ב־<span class="en">SUM</span> ויוצרים ארבע רמות מתח. ב־<span class="en">DPO</span> שומעים אותן כארבעה גבהים</p>
+<p class="lede t2">ארבע הרמות עוברות דרך ערוץ 1, והמדרגות הופכות לשיפועים. בפיץ' זה נשמע כגלישה בין הגבהים</p>
 </div>
 <div class="btns">
-<button id="hold" aria-pressed="false">⏸ הקפאת הצג</button>
+<button class="go" id="snd" aria-pressed="false">▸ הפעלת צליל</button>
+<button id="hold" aria-pressed="false">⏸ הקפאה</button>
 <button id="reset">↺ חזרה לערכי ההתחלה</button>
 <button id="theme" aria-pressed="false">מצב כהה</button>
 </div>
@@ -126,7 +128,9 @@ body.t1 .t2,body.t2 .t1{display:none}
 <div class="tabs" role="group" aria-label="שלב בפאץ'" id="tabs"><button data-s="1" aria-pressed="true">1 · ארבע רמות ב־SUM</button><button data-s="2" aria-pressed="false">2 · תוספת: אינטגרציה בערוץ 1</button></div>
 <div class="main">
 <div class="mod dia"><span class="screw a"></span><span class="screw b"></span>
-<svg id="patch" direction="ltr" viewBox="0 0 740 530" role="img" aria-label="תרשים הפאץ': שני Z3000, Maths וסקופ. רשימת הכבלים המלאה מופיעה למטה, תחת הפאץ'.">
+<svg id="patch" direction="ltr" viewBox="0 0 740 660" role="img" aria-label="תרשים הפאץ': שני Z3000, Maths, DPO וסקופ. רשימת הכבלים המלאה מופיעה למטה, תחת הפאץ'.">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.6"/></marker></defs>
+<text x="34" y="655" font-size="12" fill="var(--mute)" text-anchor="middle">מיקסר</text>
 <g class="lk" data-part="z3000"><title>תמונה מהמודול</title>
 <svg x="14" y="30" width="190" height="344" viewBox="93 49 719 1301"><image href="img/z3000.jpg" width="898" height="1397"/>
 <rect x="430" y="175" width="333" height="87" rx="8" fill="#1c1d1f"/><text id="dzA" x="596" y="243" text-anchor="middle" font-size="72" font-family="monospace" font-weight="700" fill="#4aa3ff"></text>
@@ -155,6 +159,13 @@ body.t1 .t2,body.t2 .t1{display:none}
 <g font-size="9" font-weight="700" fill="#333" text-anchor="middle"><text x="110" y="301">1</text><text x="144" y="301">2</text><text x="176" y="301">3</text><text x="208" y="301">4</text></g>
 </g>
 
+<g class="lk" data-part="dpo"><title>תמונה מהמודול</title>
+<rect x="14" y="410" width="392" height="190" rx="4" fill="#dcdcd8" stroke="#9a9a95"/>
+<text x="210" y="434" text-anchor="middle" font-size="18" font-weight="700" fill="#2a2a2a" letter-spacing="2">DPO</text>
+<g font-size="10" font-weight="700" fill="#333" text-anchor="middle"><text x="110" y="430">VCO A</text><text x="310" y="430">VCO B</text></g>
+<g font-size="8.5" fill="#333" text-anchor="middle"><text x="52" y="455">SINE</text><text x="368" y="455">SINE</text><text x="110" y="446">FREQ</text><text x="310" y="446">FREQ</text></g>
+<g font-size="8.5" fill="#333"><text x="126" y="523">EXPO ATT</text><text x="126" y="568">EXPO</text><g text-anchor="end"><text x="294" y="523">EXPO ATT</text><text x="294" y="568">EXPO</text></g></g>
+<g id="dFace"></g></g>
 <rect x="430" y="440" width="290" height="76" rx="4" fill="#dcdcd8" stroke="#9a9a95"/>
 <text x="575" y="482" text-anchor="middle" font-size="15" font-weight="700" fill="#2a2a2a" letter-spacing="1">SCOPE</text>
 <g font-size="9" font-weight="700" fill="#333" text-anchor="middle"><text x="490" y="505">CH 1</text><text x="660" y="505">CH 2</text></g>
@@ -163,10 +174,14 @@ body.t1 .t2,body.t2 .t1{display:none}
 <path id="cA" d="M178 320C222 230 180 12 300 14S530 8 538 74" stroke="#e2553a"/>
 <path id="cB" d="M380 320C445 250 400 24 490 22S612 16 618 74" stroke="#2f7fe0"/>
 <path id="cS" d="M579 350C579 410 490 400 490 478" stroke="#e0a43c"/>
+<path id="cP" d="M579 350C566 425 424 395 415 450S400 622 240 622S110 610 110 565" stroke="#e0a43c"/>
+<path class="t2" id="cQ" d="M492 350C488 430 425 430 420 500S310 640 310 565" stroke="#1fa37c"/>
+<path id="cX" d="M52 470C22 500 24 590 24 636" stroke="#8a8a8a" marker-end="url(#ar)"/>
+<path class="t2" id="cY" d="M368 470C398 500 404 646 340 646L60 646" stroke="#8a8a8a" marker-end="url(#ar)"/>
 <path class="t2" id="cI" d="M579 350C575 425 424 440 423 320S405 60 458 74" stroke="#e0a43c"/>
 <path class="t2" id="cU" d="M492 350C492 420 660 400 660 478" stroke="#1fa37c"/>
 </g>
-<g font-size="15" font-weight="500"><text id="tA" x="24" y="432" fill="#d5492f"></text><text id="tB" x="24" y="455" fill="#3f7fe0"></text><text id="tS" x="24" y="478" fill="#b07c12"></text><text class="t2" id="tU" x="24" y="501" fill="#1b9a74"></text></g>
+<g font-size="15" font-weight="500"><text id="tA" x="440" y="548" fill="#d5492f"></text><text id="tB" x="440" y="570" fill="#3f7fe0"></text><text id="tS" x="440" y="592" fill="#b07c12"></text><text class="t2" id="tU" x="440" y="614" fill="#1b9a74"></text></g>
 </svg>
 </div>
 <div class="side">
@@ -183,6 +198,7 @@ body.t1 .t2,body.t2 .t1{display:none}
 <div class="t2"><span>ערוץ 1 כרגע</span><b id="rD" style="direction:rtl"></b></div>
 </div>
 <div class="seg t2" id="pre" role="group" aria-label="מצבי Rise ו־Fall"><button data-v="0">מדרגות · 0%</button><button data-v=".55">פינות משופעות · 55%</button><button data-v=".65">שיפועים בלבד · 65%</button><button data-v=".75">כמעט נעלם · 75%</button></div>
+<div class="seg t2" id="mix" role="group" aria-label="מה שומעים"><button data-m="ab" aria-pressed="true">שומעים את שניהם</button><button data-m="a" aria-pressed="false">רק SUM</button><button data-m="b" aria-pressed="false">רק ערוץ 1</button></div>
 <div class="seg t2"><button id="cmp" aria-pressed="false">השוואה לאינטגרל מתמטי</button></div>
 <table class="vt t1" style="margin-top:8px"><thead><tr><th>גל <span class="en">A</span></th><th>גל <span class="en">B</span></th><th><span class="en">SUM</span></th></tr></thead><tbody id="vt"></tbody></table>
 </div>
@@ -194,6 +210,8 @@ body.t1 .t2,body.t2 .t1{display:none}
 <div class="mod"><span class="screw a"></span><span class="screw b"></span><h2>Z3000 B <small>· Pulse</small></h2><div class="knobs" id="kB"></div></div>
 <div class="mod"><span class="screw a"></span><span class="screw b"></span><h2>Maths attenuverters <small>· 50% = off</small></h2><div class="knobs" id="kATT"></div></div>
 <div class="mod t2"><span class="screw a"></span><span class="screw b"></span><h2>Maths CH1 <small>· Cycle OFF</small></h2><div class="knobs" id="kCH1"></div><div class="cyc"><button id="link" aria-pressed="true">Rise + Fall יחד</button></div></div>
+<div class="mod"><span class="screw a"></span><span class="screw b"></span><h2>DPO VCO A <small>· SUM</small></h2><div class="knobs" id="kVA"></div></div>
+<div class="mod t2"><span class="screw a"></span><span class="screw b"></span><h2>DPO VCO B <small>· CH1</small></h2><div class="knobs" id="kVB"></div></div>
 </div>
 <p class="hint">גוררים כפתור למעלה או למטה (או גלגלת, או חיצים במקלדת). לחיצה כפולה מחזירה לערך ההתחלה. לחיצה על מודול בתרשים פותחת תמונה שלו. כפתור <span class="en">Frequency</span> פרוש כאן רק על <span class="en">0.7–20 Hz</span>. במודול עצמו הטווח מגיע ל־<span class="en">30 kHz</span>, אז הקצבים האלה נמצאים ממש בתחילת הסיבוב.</p>
 
@@ -203,8 +221,12 @@ body.t1 .t2,body.t2 .t1{display:none}
 <tr><td>Z3000 A Pulse out → Maths ch 2 in</td></tr>
 <tr><td>Z3000 B Pulse out → Maths ch 3 in</td></tr>
 <tr><td>Maths SUM out → Scope ch 1</td></tr>
+<tr><td>Maths SUM out → DPO VCO A Expo in (mult)</td></tr>
+<tr><td>DPO VCO A Sine out → main mixer</td></tr>
 <tr class="t2"><td><b>+</b> Maths SUM out → Maths ch 1 Signal in (mult)</td></tr>
 <tr class="t2"><td><b>+</b> Maths ch 1 Unity out → Scope ch 2</td></tr>
+<tr class="t2"><td><b>+</b> Maths ch 1 Unity out → DPO VCO B Expo in (mult)</td></tr>
+<tr class="t2"><td><b>+</b> DPO VCO B Sine out → main mixer</td></tr>
 </table>
 <p class="note">היציאות המשתנות 2 ו־3 נשארות בלי כבל, כי כבל ביציאה משתנה מוציא את הערוץ מה־<span class="en">SUM</span>.</p>
 </details>
@@ -216,6 +238,8 @@ body.t1 .t2,body.t2 .t1{display:none}
 <tr><td>Maths ch 2</td><td>attenuverter 100%</td></tr>
 <tr><td>Maths ch 3</td><td>attenuverter 75%</td></tr>
 <tr><td>Maths ch 4</td><td>attenuverter 50% (off), Cycle off</td></tr>
+<tr><td>DPO VCO A</td><td>330 Hz (no cable in Expo), Expo 12%</td></tr>
+<tr class="t2"><td>DPO VCO B</td><td>330 Hz (no cable in Expo), Expo 12%</td></tr>
 </table>
 </details>
 <details class="t1"><summary><h2>איך זה עובד · ארבע רמות</h2></summary>
@@ -225,6 +249,7 @@ body.t1 .t2,body.t2 .t1{display:none}
 <li><b>משרעות שוות נותנות רק שלוש רמות.</b> כשגל אחד גבוה והשני נמוך הם מבטלים זה את זה, ושני הצירופים האמצעיים נופלים על <span class="en">0V</span>.</li>
 <li><b>הקצב לא קובע כמה רמות יש.</b> הוא קובע באיזה סדר הן מופיעות וכמה זמן כל אחת נמשכת.</li>
 <li><b>הכפלה היא סיפור אחר.</b> הכפלה של שני הגלים האלה נותנת רק שתי רמות: פלוס או מינוס של אותו מתח.</li>
+<li><b>מרמות לגבהים.</b> ה־<span class="en">SUM</span> נכנס ל־<span class="en">Expo</span> של <span class="en">VCO A</span>, וכל רמה הופכת לגובה. המרווחים בין הרמות שווים, ולכן גם המרווחים המוזיקליים שווים. הברז של <span class="en">Expo</span> קובע כמה הם גדולים.</li>
 </ol>
 <div class="eq">SUM = ±5V ±2.5V</div>
 </details>
@@ -234,6 +259,8 @@ body.t1 .t2,body.t2 .t1{display:none}
 <li>סובבו אותו ל־<span class="en">50%</span>: גל <span class="en">B</span> נעלם, ונשארות שתיים.</li>
 <li>סובבו אותו ל־<span class="en">25%</span>: גל <span class="en">B</span> מתהפך. הרמות זהות, אבל הסדר משתנה.</li>
 <li>השוו את התדר של שני הגלים: הרמות חוזרות תמיד באותו סדר, ומשך הזמן של כל אחת תלוי בהפרש הפאזה בין הגלים.</li>
+<li>סובבו את <span class="en">Expo</span> של <span class="en">VCO A</span>: ארבעת הגבהים מתרחקים או מתקרבים, אבל המרווחים ביניהם נשארים שווים.</li>
+<li>לחצו על ״הקפאה״ באמצע: הצליל נעצר על גובה אחד, ואפשר לראות באיזו רמה הוא.</li>
 </ul>
 </details>
 <details class="t2"><summary><h2>איך זה עובד · אינטגרציה</h2></summary>
@@ -243,17 +270,18 @@ body.t1 .t2,body.t2 .t1{display:none}
 <li><b>כשהזמן ארוך מדי</b> היציאה לא מספיקה להגיע לרמה לפני שהיא משתנה. נשארים רק שיפועים, והגל קטן.</li>
 <li><b>זה לא אינטגרל מדויק.</b> באינטגרל אמיתי הרמה קובעת את השיפוע: רמה גבוהה פי שלושה נותנת שיפוע תלול פי שלושה, והוא לא נעצר. בערוץ 1, במצב <span class="en">Linear</span>, השיפוע קבוע, והרמה קובעת רק לאן הולכים ואיפה עוצרים. הכפתור ״השוואה לאינטגרל מתמטי״ מראה את שניהם.</li>
 <li><b>ה־<span class="en">Attenuverter</span> של 1 נשאר באמצע.</b> אחרת היציאה של ערוץ 1 חוזרת אל ה־<span class="en">SUM</span>, ומשם שוב אל ערוץ 1. זה פידבק.</li>
+<li><b>שני קולות, אותו ציור.</b> <span class="en">VCO A</span> מקבל את ה־<span class="en">SUM</span> וקופץ בין הגבהים. <span class="en">VCO B</span> מקבל את היציאה של ערוץ 1 וגולש אליהם. כשהגלישה מסתיימת שניהם נפגשים על אותו גובה.</li>
 </ol>
 </details>
 <details class="t2"><summary><h2>נסו · אינטגרציה</h2></summary>
 <ul>
-<li>התחילו מ־<span class="en">0%</span> והעלו לאט את <span class="en">Rise</span> ו־<span class="en">Fall</span> יחד, עד שהרמות נעלמות.</li>
+<li>התחילו מ־<span class="en">0%</span> והעלו לאט את <span class="en">Rise</span> ו־<span class="en">Fall</span> יחד, עד שהרמות נעלמות. בפיץ' שומעים קודם גבהים, אחר כך גלישות, ובסוף ויברטו קטן.</li>
 <li>בטלו את ״<span class="en">Rise + Fall</span> יחד״ והשאירו רק את <span class="en">Rise</span> גבוה: העליות משופעות והירידות חדות.</li>
 <li>האטו את שני ה־<span class="en">Z3000</span> בלי לגעת בערוץ 1: הרמות חוזרות, כי יש זמן להגיע אליהן.</li>
 <li>סובבו את ה־<span class="en">Attenuverter</span> של 1 קצת ימינה מהאמצע, וראו איך הפידבק משנה את הרמות ב־<span class="en">SUM</span>.</li>
 </ul>
 </details>
-<p class="note">הדף מניח שיציאת ה־<span class="en">Pulse</span> של <span class="en">Z3000</span> היא <span class="en">±5V</span>. כדאי לבדוק בסקופ.</p>
+<p class="note">הדף מניח שיציאת ה־<span class="en">Pulse</span> של <span class="en">Z3000</span> היא <span class="en">±5V</span>. כדאי לבדוק בסקופ. גם הרגישות של <span class="en">Expo</span> ב־<span class="en">DPO</span> היא הנחה (<span class="en">100% = 1V/Oct</span>), אז את המרווחים מכוונים באוזן.</p>
 </div></div>
 </div>
 
@@ -283,20 +311,39 @@ function step(dt){pa=(pa+hz(P.fA)*dt)%1;pb=(pb+hz(P.fB)*dt)%1;
 const LV=()=>[[1,1],[1,-1],[-1,1],[-1,-1]].map(([a,b])=>({a,b,v:clamp(VP*(a*bi(P.a2)+b*bi(P.a3)),-10,10)}));
 const distinct=()=>{const o=[];for(const l of LV())if(!o.some(x=>Math.abs(x-l.v)<.25))o.push(l.v);return o};
 
+// ---------- DPO: two sine voices, pitch from the Expo inputs (assumed 1V/Oct with the attenuator fully open) ----------
+const note=p=>55*Math.pow(2,6*p),fA=()=>clamp(note(P.qA)*Math.pow(2,S.sum*P.eA),5,12000),fB=()=>clamp(note(P.qB)*Math.pow(2,S.u*P.eB),5,12000);
+let ctx=null,master=null,on=false,mix='ab',oa=0,ob=0,ga=0,gb=0;
+function process(e){const L=e.outputBuffer.getChannelData(0),R=e.outputBuffer.getChannelData(1),dt=1/ctx.sampleRate,k=1-Math.exp(-dt/.02),two=tab===2;
+  const wa=!two||mix!=='b'?1:0,wb=two&&mix!=='a'?1:0,w=wa&&wb?.35:1;let a=fA(),b=fB();   // both voices: A leans left, B leans right
+  for(let n=0;n<L.length;n++){if(!hold&&(n&3)===0){run(dt*4);a=fA();b=fB()}
+    oa=(oa+a*dt)%1;ob=(ob+b*dt)%1;ga+=(wa-ga)*k;gb+=(wb-gb)*k;
+    const x=Math.sin(2*Math.PI*oa)*ga*.22,y=Math.sin(2*Math.PI*ob)*gb*.22;L[n]=x+y*w;R[n]=x*w+y}}
+function init(){if(ctx)return true;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;
+  ctx=new AC();if(!S)step(.0005);const node=ctx.createScriptProcessor(1024,0,2);node.onaudioprocess=process;window._keep=node;
+  master=ctx.createGain();master.gain.value=0;node.connect(master);master.connect(ctx.destination);return true}
+$('snd').onclick=()=>{if(!init())return;on=!on;if(on)ctx.resume().catch(()=>{});master.gain.setTargetAtTime(on?1:0,ctx.currentTime,.03);
+  $('snd').setAttribute('aria-pressed',on);$('snd').textContent=on?'■ כיבוי צליל':'▸ הפעלת צליל'};
+const setMix=m=>{mix=m;for(const b of document.querySelectorAll('#mix button'))b.setAttribute('aria-pressed',b.dataset.m===m)};
+for(const b of document.querySelectorAll('#mix button'))b.onclick=()=>setMix(b.dataset.m);
+
 // ---------- history ----------
 let hist=[],acc=0,last=null;
 const WIN=()=>clamp(4/Math.min(hz(P.fA),hz(P.fB)),.4,5);
+function run(dt){step(dt);if((acc+=dt)>=WIN()/2500){acc=0;hist.push({t:simT,...S});if(hist.length>14000)hist.splice(0,6000)}}
 function simulate(now){if(last===null){last=now;return}const d=Math.min(.1,(now-last)/1000);last=now;if(hold)return;
-  const N=Math.ceil(d/.0005);for(let i=0;i<N;i++){step(d/N);if((acc+=d/N)>=WIN()/2500){acc=0;hist.push({t:simT,...S})}}
-  if(hist.length>14000)hist.splice(0,6000)}
+  const N=Math.ceil(d/.0005);for(let i=0;i<N;i++)run(d/N)}
 
 // ---------- knobs ----------
 const pct=v=>Math.round(v*100)+'%',sg=v=>{const s=Math.abs(v).toFixed(1);return(s==='0.0'?'':v>0?'+':'−')+s+'V'};
 const fq=v=>hz(v).toFixed(2)+' Hz',pw=v=>pct(v)+(Math.abs(v-.5)<.005?' · square':''),rs=v=>pct(v)+' · '+(Math.abs(v-LIN)<.01?'Lin':v<LIN?'Log':'Exp');
 const av=v=>pct(v)+' · '+(Math.abs(v-.5)<.005?'off':'×'+(v<.5?'−':'')+Math.abs(bi(v)).toFixed(2));
+const nt=v=>Math.round(note(v))+' Hz',xp=v=>pct(v)+' · 5V = '+(v*60).toFixed(1).replace('.0','')+' st';   // st = semitones
 const KN=[['kA','fA','Frequency',pos(1),fq,'blue'],['kA','wA','Pulse Width',.5,pw,'blue',1],
  ['kB','fB','Frequency',pos(3),fq,'blue'],['kB','wB','Pulse Width',.5,pw,'blue',1],
  ['kATT','a1','1',.5,av,'white',1,'t2'],['kATT','a2','2 · A',1,av,'white',1],['kATT','a3','3 · B',.75,av,'white',1],
+ ['kVA','qA','Freq A',Math.log2(6)/6,nt,'black'],['kVA','eA','Expo',7/60,xp,'white'],
+ ['kVB','eB','Expo',7/60,xp,'white'],['kVB','qB','Freq B',Math.log2(6)/6,nt,'black'],
  ['kCH1','r1','Rise',.55,pct,'blue'],['kCH1','f1','Fall',.55,pct,'blue'],['kCH1','s1','Response',LIN,rs,'blue']];
 const DEF={};for(const k of KN)DEF[k[1]]=k[3];
 const ARC=(a0,a1)=>{const p=a=>[29+22*Math.sin(a*Math.PI/180),29-22*Math.cos(a*Math.PI/180)],[x0,y0]=p(a0),[x1,y1]=p(a1);return`M${x0} ${y0}A22 22 0 ${Math.abs(a1-a0)>180?1:0} 1 ${x1} ${y1}`};
@@ -319,10 +366,10 @@ for(const[box,k,name,d0,fmt,col,bp,cls]of KN){
   el.addEventListener('keydown',e=>{const s={ArrowUp:.01,ArrowRight:.01,ArrowDown:-.01,ArrowLeft:-.01,PageUp:.1,PageDown:-.1,Home:-1,End:1}[e.key];if(s){e.preventDefault();set(P[k]+s)}});
 }
 const press=(id,v)=>$(id).setAttribute('aria-pressed',v);
-const setLink=v=>{link=v;press('link',v);if(v)knobs.f1(P.r1)},setCmp=v=>{cmp=v;press('cmp',v)},setHold=v=>{hold=v;press('hold',v);$('hold').textContent=v?'▸ המשך':'⏸ הקפאת הצג'};
+const setLink=v=>{link=v;press('link',v);if(v)knobs.f1(P.r1)},setCmp=v=>{cmp=v;press('cmp',v)},setHold=v=>{hold=v;press('hold',v);$('hold').textContent=v?'▸ המשך':'⏸ הקפאה'};
 $('link').onclick=()=>setLink(!link);$('cmp').onclick=()=>setCmp(!cmp);$('hold').onclick=()=>setHold(!hold);
 for(const b of document.querySelectorAll('#pre button'))b.onclick=()=>{knobs.r1(+b.dataset.v);knobs.f1(+b.dataset.v)};
-$('reset').onclick=()=>{for(const k in DEF)knobs[k](DEF[k]);setLink(true);setCmp(false);setHold(false);pa=pb=0};
+$('reset').onclick=()=>{for(const k in DEF)knobs[k](DEF[k]);setLink(true);setCmp(false);setHold(false);setMix('ab');pa=pb=0};
 
 // ---------- faceplates (Maths coordinates as in maths-bouncing-ball.html) ----------
 const FK=['fA','wA','fB','wB'];
@@ -332,7 +379,8 @@ const FK=['fA','wA','fB','wB'];
  h+='<circle cx="35" cy="119" r="9" fill="#222"/><circle cx="35" cy="119" r="4" fill="#ff3030" fill-opacity=".15"/><circle cx="281" cy="119" r="9" fill="#222"/><circle cx="281" cy="119" r="4" fill="#ff3030" fill-opacity=".15"/><circle id="led1" cx="56" cy="90" r="3.5" fill="#1fae4a"/><circle cx="265" cy="90" r="3.5" fill="#1fae4a" fill-opacity=".15"/>';
  knob(102,123,15,BL,'r1');knob(102,186,15,BL,'f1');knob(102,254,15,BL,'s1');knob(217,123,15,BL,'r4');knob(217,186,15,BL,'f4');knob(217,254,15,BL,'s4');
  knob(159,91,12,'#fff','a1');knob(159,149,12,'#fff','a2');knob(159,204,12,'#fff','a3');knob(159,259,12,'#fff','a4');$('mFace').innerHTML=h;
- h='';jack(490,478);jack(660,478);$('sFace').innerHTML=h}
+ h='';jack(490,478);jack(660,478);$('sFace').innerHTML=h;
+ h='';jack(52,470);jack(368,470);jack(110,565);jack(310,565);knob(110,470,14,'#333','qA');knob(310,470,14,'#333','qB');knob(110,520,11,'#fff','eA');knob(310,520,11,'#fff','eB');$('dFace').innerHTML=h}
 
 // ---------- scope ----------
 const sc=$('scope'),sx=sc.getContext('2d');
@@ -365,14 +413,14 @@ function drawScope(){const w=sc.clientWidth,H=sc.clientHeight;if(!w||!hist.lengt
 $('vt').innerHTML=LV().map(()=>'<tr><td></td><td></td><td></td></tr>').join('');
 const rows=[...$('vt').rows],dg=f=>f<1?'LFO':String(Math.round(f)),txt=(id,s)=>{const e=$(id);if(e.textContent!==s)e.textContent=s};
 const op=(id,x)=>$(id).setAttribute('stroke-opacity',(.45+.55*clamp(Math.abs(x)/10,0,1)).toFixed(2));
-function tick(now){simulate(now);
+function tick(now){if(ctx&&ctx.state==='running')last=null;else simulate(now);   // once the audio runs, it is the clock
   if(!S){step(.0005)}
   drawScope();
   txt('rS',sg(S.sum));txt('rA',sg(S.va));txt('rB',sg(S.vb));txt('rU',sg(S.u));txt('rN',String(distinct().length));
-  const q=8/T(P.r1);txt('rR',(q>=1000?(q/1000).toFixed(0)+' V/ms':q.toFixed(q<10?1:0)+' V/s'));txt('rD',S.dir>0?'↗ עולה':S.dir<0?'↘ יורד':'→ הגיע לרמה');
+  const q=8/T(P.r1);txt('rR',(q>=1000?(q/1000).toFixed(0)+' V/ms':q.toFixed(q<10?1:0)+' V/s'));txt('rD',S.dir>0?'↗ עולה':S.dir<0?'↘ יורד':'→ הגיע');
   LV().forEach((l,i)=>{const c=rows[i].cells,v=[l.a>0?'גבוה':'נמוך',l.b>0?'גבוה':'נמוך',sg(l.v)];v.forEach((s,j)=>{if(c[j].textContent!==s)c[j].textContent=s});c[2].style.direction='ltr';rows[i].className=l.a===S.A&&l.b===S.B?'cur':''});
-  txt('tA','A → CH2  '+sg(S.va));txt('tB','B → CH3  '+sg(S.vb));txt('tS','SUM  '+sg(S.sum));txt('tU','CH1 UNITY  '+sg(S.u));
-  op('cA',S.A>0?10:0);op('cB',S.B>0?10:0);op('cS',S.sum);op('cI',S.sum);op('cU',S.u);
+  txt('tA','A → CH2  '+sg(S.va));txt('tB','B → CH3  '+sg(S.vb));txt('tS','SUM  '+sg(S.sum)+' → '+Math.round(fA())+' Hz');txt('tU','CH1 UNITY  '+sg(S.u)+' → '+Math.round(fB())+' Hz');
+  op('cA',S.A>0?10:0);op('cB',S.B>0?10:0);op('cS',S.sum);op('cI',S.sum);op('cU',S.u);op('cP',S.sum);op('cQ',S.u);
   $('led1').setAttribute('fill-opacity',.15+.85*clamp(S.u/8,0,1));
   if(dirty){dirty=false;txt('dzA',dg(hz(P.fA)));txt('dzB',dg(hz(P.fB)));for(const k of FK){const e=$('fk_'+k);e.setAttribute('transform',`rotate(${-150+300*P[k]} ${e.dataset.c})`)}}
   requestAnimationFrame(tick)}
@@ -382,9 +430,9 @@ function setTab(n){tab=n;document.body.className='t'+n;knobs.a1(DEF.a1);for(cons
 for(const b of document.querySelectorAll('#tabs button'))b.onclick=()=>setTab(+b.dataset.s);
 
 // ---------- module pictures ----------
-const PARTS={maths:['Maths','maths_full.jpg'],z3000:['Z3000','z3000.jpg']};
+const PARTS={maths:['Maths',['maths_full.jpg']],z3000:['Z3000',['z3000.jpg']],dpo:['DPO',['dpo_vcoa_full.jpg','dpo_vcob_full.jpg']]};
 function closePop(){$('pop').hidden=true}
-for(const el of document.querySelectorAll('#patch .lk'))el.addEventListener('click',()=>{const[t,s]=PARTS[el.dataset.part],i=new Image();i.src='img/'+s;i.alt=t;$('popT').textContent=t;$('popI').replaceChildren(i);$('pop').hidden=false;$('popX').focus()});
+for(const el of document.querySelectorAll('#patch .lk'))el.addEventListener('click',()=>{const[t,im]=PARTS[el.dataset.part];$('popT').textContent=t;$('popI').replaceChildren(...im.map(s=>{const i=new Image();i.src='img/'+s;i.alt=t;return i}));$('pop').hidden=false;$('popX').focus()});
 $('popX').onclick=closePop;$('pop').addEventListener('click',e=>{if(e.target.id==='pop')closePop()});addEventListener('keydown',e=>{if(e.key==='Escape')closePop()});
 
 // ---------- theme: light by default, even when the browser is dark ----------
