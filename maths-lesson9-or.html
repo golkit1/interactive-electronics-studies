@@ -103,7 +103,7 @@ button:disabled{opacity:.45;cursor:default}
 .knob.white .face{fill:#fff;stroke:#222}.knob.white .ptr{stroke:#222}
 .knobs+.knobs{margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
 .read .c1{color:#c2402a}.read .c4{color:var(--trem)}.read .c3{color:var(--vol)}
-body.t1 .t2,body.t1 .t3,body.t2 .t3,body.t3 .o2,body.t3 .o12,body:not(.t1) .o1{display:none}
+body.noinv #cIn,body.noinv #vI,body.noinv .inv,body.t1 .t2,body.t1 .t3,body.t2 .t3,body.t3 .o2,body.t3 .o12,body:not(.t1) .o1{display:none}
 .patchlist td{direction:ltr;text-align:left}
 </style>
 </head>
@@ -118,6 +118,7 @@ body.t1 .t2,body.t1 .t3,body.t2 .t3,body.t3 .o2,body.t3 .o12,body:not(.t1) .o1{d
 </div>
 <div class="btns">
 <button class="go" id="snd" aria-pressed="false">▸ הפעלת צליל</button>
+<button id="jump" title="CH1 קרוב לסוף הירידה">⏩ קפיצה לפעימות</button>
 <button id="reset">↺ חזרה לערכי ההתחלה</button>
 <button id="theme" aria-pressed="false">מצב כהה</button>
 </div>
@@ -197,10 +198,10 @@ body.t1 .t2,body.t1 .t3,body.t2 .t3,body.t3 .o2,body.t3 .o12,body:not(.t1) .o1{d
 </div>
 
 <div class="rack">
-<div class="mod"><span class="screw a"></span><span class="screw b"></span><h2>Maths CH1 <small>· slow</small></h2><div class="knobs" id="kCH1"></div><div class="cyc"><button id="b1" aria-pressed="true">Cycle ON</button></div></div>
+<div class="mod"><span class="screw a"></span><span class="screw b"></span><h2>Maths CH1 <small>· <span id="cyT"></span></small></h2><div class="knobs" id="kCH1"></div><div class="cyc"><button id="b1" aria-pressed="true">Cycle ON</button></div></div>
 <div class="mod"><span class="screw a"></span><span class="screw b"></span><h2>Maths CH4 <small>· fast</small></h2><div class="knobs" id="kCH4"></div><div class="cyc"><button id="b4" aria-pressed="true">Cycle ON</button></div></div>
 <div class="mod"><span class="screw a"></span><span class="screw b"></span><h2>Maths attenuverters <small>· 50% = off</small></h2><div class="knobs" id="kATT"></div></div>
-<div class="mod t2"><span class="screw a"></span><span class="screw b"></span><h2>DPO VCO A</h2><div class="knobs" id="kA"></div></div>
+<div class="mod t2"><span class="screw a"></span><span class="screw b"></span><h2>DPO VCO A</h2><div class="knobs" id="kA"></div><div class="cyc t3"><button id="bi" aria-pressed="false">INV → Expo A: מנותק</button></div></div>
 <div class="mod"><span class="screw a"></span><span class="screw b"></span><h2>DPO VCO B + FM bus</h2><div class="knobs" id="kB"></div></div>
 <div class="mod"><span class="screw a"></span><span class="screw b"></span><h2>DPO timbre <small>· Final</small></h2><div class="knobs" id="kT"></div></div>
 <div class="mod"><span class="screw a"></span><span class="screw b"></span><h2>Optomix <small>· Ctrl</small></h2><div class="knobs" id="kO"></div></div>
@@ -218,31 +219,31 @@ body.t1 .t2,body.t1 .t3,body.t2 .t3,body.t3 .o2,body.t3 .o12,body:not(.t1) .o1{d
 <tr><td>Maths OR out → DPO Shape in</td></tr>
 <tr><td>Maths OR out → Optomix ch 1 ctrl in (mult)</td></tr>
 <tr class="t2"><td><b>+</b> DPO VCO A Tri out → Optomix ch 2 in</td></tr>
-<tr class="t2"><td><b>+</b> Maths INV out → DPO VCO A Expo in (attenuator 20%)</td></tr>
+<tr class="t2 inv"><td><b>+</b> Maths INV out → DPO VCO A Expo in (attenuator 20%)</td></tr>
 <tr class="t3"><td><b>+</b> Maths SUM out → Optomix ch 2 ctrl in (Maths ch 3 at 0%, fully CCW)</td></tr>
 </table>
 <p class="note"><span class="en">Cycle</span> לחוץ בערוצים 1 ו־4. היציאות המשתנות 1, 3 ו־4 נשארות בלי כבל, כי כבל ביציאה משתנה מוציא את הערוץ מה־<span class="en">OR</span>, מה־<span class="en">SUM</span> ומה־<span class="en">INV</span>. לכן מ־<span class="en">CH1</span> יוצאים דרך יציאת ה־<span class="en">F</span>.</p>
 </details>
 <details><summary><h2>מיקום הכפתורים</h2></summary>
 <table class="patchlist" dir="ltr">
-<tr><td>Maths ch 1</td><td>Rise 77%, Fall 79%, Response 67% (Exp), attenuverter 100%</td></tr>
-<tr><td>Maths ch 2</td><td>attenuverter 69%</td></tr>
+<tr><td>Maths ch 1</td><td>Rise 75%, Fall 75%, Response 25% (between Log and Lin), attenuverter 100%</td></tr>
+<tr><td>Maths ch 2</td><td>attenuverter 60%</td></tr>
 <tr><td>Maths ch 3</td><td><span class="o12">attenuverter 50% (off)</span><span class="t3">attenuverter 0% (fully CCW)</span></td></tr>
-<tr><td>Maths ch 4</td><td>Rise 27%, Fall 46%, Response 24% (Log), attenuverter 80%</td></tr>
-<tr><td>DPO VCO A</td><td>Freq 40%, Lin 0%, <span class="o1">Expo 0%</span><span class="t2">Expo 20%</span></td></tr>
-<tr><td>DPO VCO B</td><td>Freq 39%, Lin 55%, Expo 0%</td></tr>
+<tr><td>Maths ch 4</td><td>Rise 0%, Fall 55%, Response Lin, attenuverter 80%</td></tr>
+<tr><td>DPO VCO A</td><td>Freq 40%, Lin 0%, <span class="o1">Expo 0%</span><span class="t2 inv">Expo 20%</span></td></tr>
+<tr><td>DPO VCO B</td><td>Freq 55%, Lin 55%, Expo 0%</td></tr>
 <tr><td>DPO Shape</td><td>blue 0%, white 80%</td></tr>
 <tr><td>DPO Angle</td><td>blue 50%, white 0%</td></tr>
 <tr><td>DPO Fold</td><td>blue 40%, white 0%</td></tr>
-<tr><td>DPO FM Bus Index</td><td>blue 45%, white 25%</td></tr>
+<tr><td>DPO FM Bus Index</td><td>blue 30%, white 25%</td></tr>
 <tr><td>DPO Mod Bus</td><td>blue 0%</td></tr>
 </table>
 </details>
 <details class="o1"><summary><h2>איך זה עובד · <span class="en">OR</span></h2></summary>
 <ol>
 <li><b>הגבוה מנצח.</b> ה־<span class="en">OR</span> לא מחבר. הוא משווה בין היציאות המשתנות של הערוצים ומוציא בכל רגע את המתח הגבוה ביותר. מתח שלילי לא יוצא ממנו אף פעם.</li>
-<li><b>שני ציורים מתחרים.</b> <span class="en">CH1</span> איטי ומגיע עד <span class="en">8V</span>. <span class="en">CH4</span> מהיר, וה־<span class="en">Attenuverter</span> שלו (<span class="en">80%</span>) מוריד אותו לבערך <span class="en">4.8V</span>. כש־<span class="en">CH1</span> גבוה הוא מכסה את <span class="en">CH4</span>. כשהוא יורד, הפעימות של <span class="en">CH4</span> מציצות מתחתיו.</li>
-<li><b>ציור אחד, שני יעדים.</b> ה־<span class="en">OR</span> נכנס ל־<span class="en">Ctrl</span> של <span class="en">Optomix</span> וגם ל־<span class="en">Shape</span> של <span class="en">DPO</span>. ככל שהצליל חזק יותר, הוא גם רחוק יותר מסינוס.</li>
+<li><b>שני ציורים מתחרים.</b> <span class="en">CH1</span> איטי מאוד (מחזור של כמעט דקה) ומגיע עד <span class="en">8V</span>. <span class="en">CH4</span> מהיר, וה־<span class="en">Attenuverter</span> שלו (<span class="en">80%</span>) מוריד אותו לבערך <span class="en">4.8V</span>. כש־<span class="en">CH1</span> גבוה הוא מכסה את <span class="en">CH4</span>. כשהוא יורד, הפעימות של <span class="en">CH4</span> מציצות מתחתיו.</li>
+<li><b>ציור אחד, שני יעדים.</b> ה־<span class="en">OR</span> נכנס ל־<span class="en">Ctrl</span> של <span class="en">Optomix</span> וגם ל־<span class="en">Shape</span> של <span class="en">DPO</span>. ככל שהמתח עולה, הגל עובר מסינוס, דרך נקודה דקה וחלולה, אל משולש.</li>
 <li><b><span class="en">CH1</span> משנה את הקצב של <span class="en">CH4</span>.</b> הוא עובר בערוץ 2, שמחליש אותו, ונכנס ל־<span class="en">Both</span>. מתח חיובי ב־<span class="en">Both</span> מקצר גם את העלייה וגם את הירידה, אז <span class="en">CH4</span> מאיץ כש־<span class="en">CH1</span> עולה ומאט כשהוא יורד.</li>
 <li><b><span class="en">CH1</span> סוגר את ה־<span class="en">FM</span>.</b> הברז הלבן של <span class="en">FM Index</span> עומד על <span class="en">25%</span>, כלומר משמאל לאמצע, והוא הופך את המתח. כש־<span class="en">CH1</span> עולה ה־<span class="en">FM</span> נסגר, וכשהוא יורד ה־<span class="en">FM</span> חוזר. לכן ה־<span class="en">FM</span> נשמע בפעימות של <span class="en">CH4</span>.</li>
 </ol>
@@ -278,7 +279,7 @@ body.t1 .t2,body.t1 .t3,body.t2 .t3,body.t3 .o2,body.t3 .o12,body:not(.t1) .o1{d
 <li><b>ערוץ 3 כסף.</b> בלי כבל בכניסה, ערוץ 3 מקבל מבפנים <span class="en">5V</span>. ב־<span class="en">0%</span> הוא מוריד <span class="en">5V</span> מהסכום. ה־<span class="en">Optomix</span> נפתח רק ממתח חיובי, אז <span class="en">VCO A</span> נשמע רק כש־<span class="en">CH1</span> ו־<span class="en">CH4</span> יחד עוברים <span class="en">5V</span>.</li>
 <li><b><span class="en">SUM</span> מול <span class="en">OR</span>.</b> ב־<span class="en">OR</span> ציור אחד מכסה את השני. ב־<span class="en">SUM</span> שניהם נשמעים בבת אחת: הפעימות של <span class="en">CH4</span> רוכבות על הגל של <span class="en">CH1</span>.</li>
 <li><b>ה־<span class="en">OR</span> לא מרגיש את ערוץ 3.</b> המתח שלו שלילי, וה־<span class="en">OR</span> מתעלם ממתח שלילי. הקול הראשון לא משתנה.</li>
-<li><b>ה־<span class="en">INV</span> כן מרגיש.</b> הוא עולה ב־<span class="en">5V</span>, ולכן <span class="en">VCO A</span> זז סביב מקום גבוה יותר.</li>
+<li><b>התדר קבוע, כמו בהקלטה.</b> בלשונית הזאת הכבל מ־<span class="en">INV</span> מנותק. אפשר לחבר אותו בכפתור מתחת ל־<span class="en">VCO A</span>, ואז גם התדר זז.</li>
 </ol>
 <div class="eq">SUM = CH1 + CH4 − 5V</div>
 </details>
@@ -286,7 +287,7 @@ body.t1 .t2,body.t1 .t3,body.t2 .t3,body.t3 .o2,body.t3 .o12,body:not(.t1) .o1{d
 <ul>
 <li>סובבו לאט את ה־<span class="en">Attenuverter</span> של 3 מ־<span class="en">0%</span> ל־<span class="en">50%</span>: הסף יורד ו־<span class="en">VCO A</span> נשמע יותר ויותר זמן.</li>
 <li>סובבו את ה־<span class="en">Attenuverter</span> של 4 ל־<span class="en">50%</span>: <span class="en">VCO A</span> נושם לאט עם <span class="en">CH1</span>, בלי פעימות.</li>
-<li>עברו בין לשונית 2 ללשונית 3 והשוו: אותה תנועה בתדר, פעם גלויה כל הזמן ופעם רק בשיאים.</li>
+<li>חברו את <span class="en">INV</span> ל־<span class="en">Expo A</span>: עכשיו <span class="en">VCO A</span> זז גם בתדר וגם בעוצמה.</li>
 </ul>
 </details>
 </div></div>
@@ -297,25 +298,29 @@ body.t1 .t2,body.t1 .t3,body.t2 .t3,body.t3 .o2,body.t3 .o12,body:not(.t1) .o1{d
 <script>
 {
 const $=id=>document.getElementById(id),clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
-// ---------- parameters: every knob is 0..1 = its position on the panel, as in the patch document; defaults set by ear by the teacher ----------
-const P={},C={c1:true,c4:true};let tab=1;
-const T=p=>.001*Math.pow(10,4.3*p);           // Rise / Fall knob -> seconds, 1 ms .. 20 s (same scale as the lesson 8 page)
-const hz=v=>26*Math.pow(2,v/.15);          // scaled so 40% and 55% are one octave apart, as in the document
+// ---------- parameters: every knob is 0..1 = its position on the panel, as in the patch document ----------
+const P={},C={c1:true,c4:true,inv:false};let tab=1;
+// Scales measured from the teacher's recording of this patch (20260111_160631): CH1 cycle ~55 s, CH4 160 ms in the valley, VCO A 84 Hz, VCO B 299 Hz
+const T=p=>.001*Math.pow(10,1.83*p+3.96*p*p);  // Rise / Fall knob -> seconds with linear response, 1 ms .. ~10 min
+const hz=v=>84.1*Math.pow(2,(v-.4)*12.2);
 const bi=v=>2*v-1;                            // attenuverter: 50% = off
 const FULL=8;                                 // CH1 / CH4 cycle 0..8V
 const secs=t=>t<1?Math.round(t*1000)+' ms':t.toFixed(2)+' s';
-function curve(x,r){r=bi(r);if(Math.abs(r)<.02)return x;const n=1+3*Math.abs(r);return r>0?Math.pow(x,n):1-Math.pow(1-x,n)}
+const LIN=.33;                                // Response: the Linear tick on the panel is left of noon
+const rn=r=>r<LIN?1+2.2*Math.pow((LIN-r)/.08,.6):1+3*(r-LIN)/(1-LIN);
+const slow=r=>r<LIN?1+2.6*(rn(r)-1):1/rn(r);            // Log also makes the cycle longer, Exp shorter (Maths manual, tips)
+const curve=(x,r)=>r<LIN?1-Math.pow(1-x,rn(r)):Math.pow(x,rn(r));
 
 // ---------- Maths ----------
 const mk=(on,rise,fall)=>({st:0,ph:0,step(dt){
   if(this.st===0){if(!on())return;this.st=1}
   if(this.st===1){this.ph+=dt/rise();if(this.ph>=1){this.ph=1;this.st=2}}
   else{this.ph-=dt/fall();if(this.ph<=0){this.ph=0;this.st=0}}}});
-const M1=mk(()=>C.c1,()=>T(P.r1),()=>T(P.f1));
+const M1=mk(()=>C.c1,()=>T(P.r1)*slow(P.s1),()=>T(P.f1)*slow(P.s1));
 const u1=()=>FULL*curve(M1.ph,P.s1);
 const v2=()=>bi(P.a2)*u1();                   // CH2: CH1 F out in, variable out patched to CH4 Both (so it is off the busses)
-const both=()=>Math.pow(2,-v2());             // Both CV: exponential, positive = shorter. 1V = half the time (model assumption)
-const M4=mk(()=>C.c4,()=>T(P.r4)*both(),()=>T(P.f4)*both());
+const both=()=>Math.pow(2,-3*v2());           // Both CV: exponential, positive = shorter. ~3 octaves per volt in the recording
+const M4=mk(()=>C.c4,()=>T(P.r4)*slow(P.s4)*both(),()=>T(P.f4)*slow(P.s4)*both());
 const u4=()=>FULL*curve(M4.ph,P.s4);
 function maths(){const a=bi(P.a1)*u1(),c=bi(P.a3)*5,d=bi(P.a4)*u4();   // CH3 normalled to +5V
   const or=Math.max(0,a,c,d),sum=clamp(a+c+d,-10,10);
@@ -325,45 +330,48 @@ function maths(){const a=bi(P.a1)*u1(),c=bi(P.a3)*5,d=bi(P.a4)*u4();   // CH3 no
 const V={a:0,b:0,sh:0,ix:0,l:0,m:0,l2:0,m2:0,pa:0,pb:0,x:0,y:0};
 const vk=(c,x,dt)=>1-Math.exp(-dt/(c>x?.006:.07));   // vactrol: fast on, slow off
 let S=null;
+const gate=v=>{const x=clamp((v-1)/2.6,0,1);return x*x*(3-2*x)};   // vactrol: closed below ~1V, fully open from ~3.6V (recording)
 function control(dt){M1.step(dt);M4.step(dt);S=maths();
-  const c1=clamp(P.o1*S.or/8,0,1),c2=tab===1?0:tab===2?P.o2:clamp(P.o2*S.sum/8,0,1);   // Ctrl normalled to +8V when nothing is patched
+  const c1=gate(P.o1*S.or),c2=tab===1?0:gate(P.o2*(tab===2?8:S.sum));   // Ctrl normalled to +8V when nothing is patched
   V.a+=(c1-V.a)*vk(c1,V.a,dt);V.b+=(c2-V.b)*vk(c2,V.b,dt);
-  const sh=clamp(P.sh+P.shw*S.or/5,0,1),ix=clamp(P.ix+bi(P.ixw)*S.u1/4,0,1);   // Shape CV 0..5V, FM Index CV +-4V (DPO manual)
-  V.sh+=(sh-V.sh)*vk(sh,V.sh,dt);V.ix+=(ix-V.ix)*vk(ix,V.ix,dt)}
-const fA=()=>clamp(hz(P.fa)*(tab>=2?Math.pow(2,S.inv*P.ea):1),5,9000);
+  const sh=clamp(P.sh+P.shw*S.or/5.8,0,1),ix=clamp(P.ix+bi(P.ixw)*S.u1/4,0,1);   // FM Index CV +-4V (DPO manual); Shape range as measured in the recording
+  V.sh+=(sh-V.sh)*(1-Math.exp(-dt/.06));V.ix+=(ix-V.ix)*vk(ix,V.ix,dt)}
+const inv=()=>tab===2||(tab===3&&C.inv);      // is the INV -> VCO A Expo cable in?
+const fA=()=>clamp(hz(P.fa)*(inv()?Math.pow(2,S.inv*P.ea):1),5,9000);
 const TAU=2*Math.PI,tri=p=>1-4*Math.abs(((p+.75)%1)-.5);
-function final(ph){const s=Math.sin(TAU*ph),spk=Math.sign(s)*Math.pow(Math.abs(s),.35)*.7,t=-tri(ph)*(1-.18*Math.cos(TAU*ph*6));   // sine -> spike -> glitched triangle, phase reversed past noon
-  const k=V.sh*2;let v=k<1?s*(1-k)+spk*k:spk*(2-k)+t*(k-1);
-  const g=P.fo<.3?P.fo/.3:1+(P.fo-.3)*5.7;v=v*g+(P.an-.5)*1.2;   // Fold: VCA below 30%, folding above
+// Shape: the fundamental fades, passes a null at noon and returns phase-reversed, while the triangle's upper harmonics (the spike) peak there
+function final(ph){const q=Math.sin(TAU*ph),k=V.sh;let v=(1-2*k)*q+(k<.5?1.4*Math.sin(Math.PI*k):1.4-.8*(k-.5))*(.81*q+tri(ph));   // tri() starts downwards
+  const g=P.fo<.3?P.fo/.3:1+Math.max(0,P.fo-.4)*4;v=v*g*.84+(P.an-.5)*1.2;   // Fold: VCA below 30%, folding above
   for(let i=0;i<8&&(v>1||v<-1);i++)v=v>1?2-v:-2-v;return v}
-function voice(dt,sr){const a=fA(),dev=V.ix*P.li*5;
+function voice(dt,sr){const a=fA(),dev=V.ix*P.li*2.2;
   V.pa=(V.pa+a*dt)%1;V.pb=(V.pb+Math.max(0,hz(P.fb)*(1+dev*Math.sin(TAU*V.pa)))*dt)%1;
-  const gate=(y,g,l,m)=>{const k=1-Math.exp(-TAU*Math.min(sr*.45,80*Math.pow(2,7.2*g))*dt);V[l]+=k*(y-V[l]);V[m]+=k*(V[l]-V[m]);return V[m]*g};
-  const o=gate(final(V.pb),V.a,'l','m')*.42+(tab>=2?gate(tri(V.pa),V.b,'l2','m2')*.38:0);
+  const lpg=(y,g,l,m)=>{const k=1-Math.exp(-TAU*Math.min(sr*.45,80*Math.pow(2,7.2*g))*dt);V[l]+=k*(y-V[l]);V[m]+=k*(V[l]-V[m]);return V[m]*g};
+  const o=lpg(final(V.pb),V.a,'l','m')*.48+(tab>=2?lpg(tri(V.pa),V.b,'l2','m2')*.35:0);
   V.y=o-V.x+.9995*V.y;V.x=o;return V.y}        // DC block
 
 // ---------- audio ----------
 let ctx=null,master=null,on=false,hist=[],simT=0,last=null,cnt=0;
-function push(){hist.push({t:simT,...S,a:V.a,b:V.b,ix:V.ix,fa:fA()});if(hist.length>24000)hist.splice(0,8000)}
+function push(){hist.push({t:simT,...S,a:V.a,b:V.b,ix:V.ix,fa:fA()});if(hist.length>26000)hist.splice(0,8000)}
+const cyc1=()=>(T(P.r1)+T(P.f1))*slow(P.s1),WIN=()=>clamp(1.1*cyc1(),2,62);
 function process(e){const L=e.outputBuffer.getChannelData(0),sr=ctx.sampleRate,dt=1/sr;
-  for(let n=0;n<L.length;n++){if((n&7)===0)control(dt*8);L[n]=voice(dt,sr);simT+=dt;if((++cnt&127)===0)push()}}
+  for(let n=0;n<L.length;n++){if((n&7)===0)control(dt*8);L[n]=voice(dt,sr);simT+=dt;if(++cnt>=sr*WIN()/9000){cnt=0;push()}}}
 function init(){if(ctx)return true;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;
   ctx=new AC();const node=ctx.createScriptProcessor(1024,0,1);node.onaudioprocess=process;window._keep=node;
   master=ctx.createGain();master.gain.value=0;node.connect(master);master.connect(ctx.destination);return true}
 $('snd').onclick=()=>{if(!init())return;on=!on;if(on)ctx.resume().catch(()=>{});master.gain.setTargetAtTime(on?1:0,ctx.currentTime,.03);
   $('snd').setAttribute('aria-pressed',on);$('snd').textContent=on?'■ כיבוי צליל':'▸ הפעלת צליל'};
 function simulate(now){if(last===null){last=now;return}const d=Math.min(.1,(now-last)/1000);last=now;
-  const N=Math.ceil(d/.0005);for(let i=0;i<N;i++){control(d/N);simT+=d/N;if(i%5===0)push()}}
+  const N=Math.ceil(d/.0005);for(let i=0;i<N;i++){control(d/N);simT+=d/N;if(++cnt>=2000*WIN()/9000){cnt=0;push()}}}
 
 // ---------- knobs ----------
 const pct=v=>Math.round(v*100)+'%',sg=v=>(v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(1)+'V';
-const tm=v=>pct(v)+' · '+secs(T(v)),rs=v=>pct(v)+' · '+(Math.abs(v-.5)<.01?'Lin':v<.5?'Log':'Exp'),fq=v=>pct(v)+' · '+Math.round(hz(v))+' Hz';
+const tm=v=>pct(v),rs=v=>pct(v)+' · '+(Math.abs(v-LIN)<.01?'Lin':v<LIN?'Log':'Exp'),fq=v=>pct(v)+' · '+Math.round(hz(v))+' Hz';
 const av=f=>v=>pct(v)+' · '+(Math.abs(v-.5)<.005?'off':sg(bi(v)*f));
-const KN=[['kCH1','r1','Rise',.772,tm,'blue'],['kCH1','f1','Fall',.789,tm,'blue'],['kCH1','s1','Response',.67,rs,'blue'],
- ['kCH4','r4','Rise',.2735,tm,'blue'],['kCH4','f4','Fall',.46,tm,'blue'],['kCH4','s4','Response',.24,rs,'blue'],
- ['kATT','a1','1',1,av(8),'white',1],['kATT','a2','2 → Both',.69,av(8),'white',1],['kATT','a3','3',.5,av(5),'white',1],['kATT','a4','4',.8,av(8),'white',1],
+const KN=[['kCH1','r1','Rise',.7451,tm,'blue'],['kCH1','f1','Fall',.7549,tm,'blue'],['kCH1','s1','Response',.25,rs,'blue'],
+ ['kCH4','r4','Rise',0,tm,'blue'],['kCH4','f4','Fall',.55,tm,'blue'],['kCH4','s4','Response',.33,rs,'blue'],
+ ['kATT','a1','1',1,av(8),'white',1],['kATT','a2','2 → Both',.6,av(8),'white',1],['kATT','a3','3',.5,av(5),'white',1],['kATT','a4','4',.8,av(8),'white',1],
  ['kA','fa','Freq A',.4,fq,'blue'],['kA','ea','Expo',.2,pct,'white'],
- ['kB','fb','Freq B',.386,fq,'blue'],['kB','li','Lin',.55,pct,'white'],['kB','ix','FM Index',.45,pct,'blue'],['kB','ixw','FM Index CV',.25,v=>pct(v)+(Math.abs(v-.5)<.005?' · off':v<.5?' · inverted':' · +'),'white',1],
+ ['kB','fb','Freq B',.55,fq,'blue'],['kB','li','Lin',.55,pct,'white'],['kB','ix','FM Index',.3,pct,'blue'],['kB','ixw','FM Index CV',.25,v=>pct(v)+(Math.abs(v-.5)<.005?' · off':v<.5?' · inverted':' · +'),'white',1],
  ['kT','sh','Shape',0,pct,'blue'],['kT','shw','Shape CV',.8,pct,'white'],['kT','an','Angle',.5,pct,'blue'],['kT','fo','Fold',.4,pct,'blue'],
  ['kO','o1','Ctrl 1',1,pct,'white'],['kO','o2','Ctrl 2',1,pct,'white',0,'t2']];
 const DEF={};for(const k of KN)DEF[k[1]]=k[3];
@@ -386,9 +394,12 @@ for(const[box,k,name,d0,fmt,col,bp,cls]of KN){
   el.addEventListener('dblclick',()=>set(def(k)));
   el.addEventListener('keydown',e=>{const s={ArrowUp:.01,ArrowRight:.01,ArrowDown:-.01,ArrowLeft:-.01,PageUp:.1,PageDown:-.1,Home:-1,End:1}[e.key];if(s){e.preventDefault();set(P[k]+s)}});
 }
+function setInv(v){C.inv=v;$('bi').setAttribute('aria-pressed',v);$('bi').textContent='INV → Expo A: '+(v?'מחובר':'מנותק');document.body.classList.toggle('noinv',tab===3&&!v)}
+$('bi').onclick=()=>setInv(!C.inv);
 function cyc(k,v){C[k]=v;const n=k[1];$('b'+n).setAttribute('aria-pressed',v);$('b'+n).textContent='Cycle '+(v?'ON':'OFF');$('cy'+n).textContent=v?'ON':'OFF'}
 $('b1').onclick=()=>cyc('c1',!C.c1);$('b4').onclick=()=>cyc('c4',!C.c4);
-$('reset').onclick=()=>{for(const k in DEF)knobs[k](def(k));cyc('c1',true);cyc('c4',true)};
+$('jump').onclick=()=>{M1.st=2;M1.ph=clamp(4.5/(T(P.f1)*slow(P.s1)),0,.3)};   // ~4.5 s before the end of the fall
+$('reset').onclick=()=>{for(const k in DEF)knobs[k](def(k));setInv(false);cyc('c1',true);cyc('c4',true)};
 
 // ---------- faceplates (Maths coordinates as in maths-bouncing-ball.html) ----------
 const FK=[];
@@ -410,9 +421,10 @@ const WC={0:'#7a8a80',1:'#ff8a6e',3:'#4fd1ab',4:'#a49bff'};
 const LANES={1:[['OR → Shape + Optomix CH1','or',0,1.9],['CH2 out → CH4 Both','v2','#4fd17a',1,4,true],['DPO FM Index','ix','#5aa9ff',.8,1]],
  2:[['OR → Shape + Optomix CH1','or',0,1.5],['INV → VCO A Expo','inv','#f08cc4',1.6,10,true]],
  3:[['OR → Shape + Optomix CH1','or',0,1.4],['SUM → Optomix CH2 (above 0V = open)','sum','#e0a43c',1.5,10,true],['INV → VCO A Expo','inv','#f08cc4',1.2,10,true]]};
+const lanes=()=>LANES[tab].filter(l=>l[1]!=='inv'||inv());
 function drawScope(){const w=sc.clientWidth,H=sc.clientHeight;if(!w||!hist.length)return;sx.clearRect(0,0,w,H);
-  const W=clamp(2*(T(P.r1)+T(P.f1)),2,20),now=simT,t0=now-W,X=t=>(t-t0)/W*w;
-  let i0=hist.length-1;while(i0>0&&hist[i0].t>t0)i0--;const pts=hist.slice(i0),L=LANES[tab],tot=L.reduce((s,l)=>s+l[3],0);
+  const W=WIN(),now=simT,t0=now-W,X=t=>(t-t0)/W*w;
+  let i0=hist.length-1;while(i0>0&&hist[i0].t>t0)i0--;const pts=hist.slice(i0),L=lanes(),tot=L.reduce((s,l)=>s+l[3],0);
   // keep min and max of every pixel column, so short CH4 peaks do not flicker
   const line=(k,Y,col,lw)=>{sx.strokeStyle=col;sx.lineWidth=lw;sx.beginPath();let px=-1,lo,hi,f=true;
     for(const p of pts){const x=Math.round(X(p.t)),v=p[k];if(x!==px){if(px>=0){f?sx.moveTo(px,Y(lo)):sx.lineTo(px,Y(lo));f=false;if(hi>lo)sx.lineTo(px,Y(hi))}px=x;lo=hi=v}else{lo=Math.min(lo,v);hi=Math.max(hi,v)}}sx.stroke()};
@@ -436,7 +448,7 @@ function tick(now){
   if(!S){requestAnimationFrame(tick);return}
   drawScope();
   $('rW').textContent=(S.w?'CH'+S.w+' · ':'')+S.or.toFixed(1)+'V';$('rW').className='c'+S.w;
-  $('rP').textContent=secs((T(P.r4)+T(P.f4))*both());$('rF').textContent=pct(V.ix);
+  $('rP').textContent=secs((T(P.r4)+T(P.f4))*slow(P.s4)*both());$('rF').textContent=pct(V.ix);
   if(tab===1){$('rXl').textContent='פתיחת Optomix';$('rX').textContent=pct(V.a)}
   else if(tab===2){$('rXl').textContent='תדר של VCO A';$('rX').textContent=Math.round(fA())+' Hz'}
   else{$('rXl').textContent='עוצמה של VCO A';$('rX').textContent=pct(V.b)}
@@ -445,11 +457,12 @@ function tick(now){
   op('cO1',S.or/8);op('cO2',S.or/8);op('cFM',S.u1/8);op('cC2',S.u1/8);op('cBo',S.v2/2);op('cIn',S.inv/8);op('cSu',Math.max(0,S.sum)/6);op('cFin',1);op('cTr',1);op('cOut',Math.max(V.a,V.b));
   $('lpg1').setAttribute('fill-opacity',.1+.9*V.a);$('lpg2').setAttribute('fill-opacity',.1+.9*V.b);
   $('led1').setAttribute('fill-opacity',.15+.85*S.u1/8);$('led4').setAttribute('fill-opacity',.15+.85*u4()/8);$('ledC1').setAttribute('fill-opacity',C.c1?1:.15);$('ledC4').setAttribute('fill-opacity',C.c4?1:.15);
+  $('cyT').textContent='cycle '+secs(cyc1());
   if(dirty){dirty=false;for(const k of FK){const e=$('fk_'+k),v=k==='ea'&&tab===1?0:P[k];e.setAttribute('transform',`rotate(${-150+300*v} ${e.dataset.c})`)}}
   requestAnimationFrame(tick)}
 
 // ---------- tabs ----------
-function setTab(n){tab=n;document.body.className='t'+n;knobs.a3(def('a3'));dirty=true;for(const b of document.querySelectorAll('#tabs button'))b.setAttribute('aria-pressed',+b.dataset.s===n)}
+function setTab(n){tab=n;document.body.className='t'+n;setInv(C.inv);knobs.a3(def('a3'));dirty=true;for(const b of document.querySelectorAll('#tabs button'))b.setAttribute('aria-pressed',+b.dataset.s===n)}
 for(const b of document.querySelectorAll('#tabs button'))b.onclick=()=>setTab(+b.dataset.s);
 
 // ---------- module pictures ----------
