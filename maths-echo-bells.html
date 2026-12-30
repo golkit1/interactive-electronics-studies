@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>תרגיל 5 · אקו והפעמונים</title>
+<script src="maths-panel.js?v=2"></script>
 <script src="pause.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
@@ -222,6 +223,29 @@ body.t1 .t2,body.t2 .o1{display:none}
 <p class="hint">גוררים כפתור למעלה או למטה (או גלגלת, או חיצים במקלדת). גרירה עם <span class="en">Shift</span> מדויקת יותר. לחיצה כפולה מחזירה לערך ההתחלה. לחיצה על מודול בתרשים פותחת תמונה שלו.</p>
 
 <div class="txt"><div class="mod"><span class="screw a"></span><span class="screw b"></span>
+<details class="o1"><summary><h2>מה פעיל בפאנל של <span class="en">Maths</span></h2></summary>
+<div class="mp" data-set="r1:0 r4:0" data-cable="eor c4in">
+<p data-at="trig1">הטריגר מתחיל את התו ואת ההדים</p>
+<p data-at="f1">כמה זמן ההדים נמשכים</p>
+<p data-at="u1">מחליש כל הד. אל <span class="en">Blinds</span></p>
+<p data-at="eor"><span class="en">10V</span> כל עוד ערוץ 1 יורד</p>
+<p data-at="c4in">כל עוד ה־<span class="en">EOR</span> גבוה, ערוץ 4 חוזר על עצמו</p>
+<p data-at="f4">המרווח בין ההדים</p>
+<p data-at="u4">כל הד. אל <span class="en">Optomix</span></p>
+</div>
+</details>
+<details class="t2"><summary><h2>מה פעיל בפאנל של <span class="en">Maths</span></h2></summary>
+<div class="mp" data-set="a1:25 r1:0 r4:0" data-cable="eor c4in">
+<p data-at="trig1">הטריגר מתחיל את התו ואת ההדים</p>
+<p data-at="f1">כמה זמן ההדים נמשכים</p>
+<p data-at="u1">מחליש כל הד. אל <span class="en">Blinds</span></p>
+<p data-at="eor"><span class="en">10V</span> כל עוד ערוץ 1 יורד</p>
+<p data-at="c4in">כל עוד ה־<span class="en">EOR</span> גבוה, ערוץ 4 חוזר על עצמו</p>
+<p data-at="f4">המרווח בין ההדים</p>
+<p data-at="u4">כל הד. אל <span class="en">Optomix</span></p>
+<p data-at="a1 out1">משמאל לאמצע: המתח הפוך, וה־<span class="en">FM</span> גדל ככל שההדים נחלשים</p>
+</div>
+</details>
 <details><summary><h2>התרגיל</h2></summary>
 <p class="o1">בנו פאצ' שמנגן תו אחד (בודד, פשוט), שחוזר בדיליי עד שהוא דועך בהדרגה.</p>
 <p class="t2">כעת נסו לייצר "תא הדהוד מתכתי": לעצב את הדיליי כך שהסאונד הולך ונעשה מתכתי\פעמוני ככל שההדים דועכים.</p>

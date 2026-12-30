@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>שיעור 8</title>
+<script src="maths-panel.js?v=2"></script>
 <script src="pause.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
@@ -268,6 +269,61 @@ body:not(.m4) .m4o,body:not(.mboth) .mb,body:not(.mrise) .mr,body:not(.mfall) .m
 
 <div class="txt">
 <div class="mod"><span class="screw a"></span><span class="screw b"></span>
+<details class="s0"><summary><h2>מה פעיל בפאנל של <span class="en">Maths</span></h2></summary>
+<div class="mp" data-set="a1:85" data-cable="out1 r4cv">
+<p data-at="cyc4"><span class="en">Cycle</span> לחוץ: המעטפת חוזרת שוב ושוב</p>
+<p data-at="r4">כמה זמן הצליל נפתח</p>
+<p data-at="f4">כמה זמן הוא נסגר</p>
+<p data-at="s4">העקומה</p>
+<p data-at="u4">המעטפת עצמה. אל <span class="en">Optomix</span></p>
+<p data-at="trig1">חלק 2: טריגר מפעיל את ערוץ 1</p>
+<p data-at="a1 out1">חלק 2: ימינה מאריך את העלייה של ערוץ 4, ושמאלה מקצר</p>
+<p data-at="r4cv">חלק 2: ערוץ 1 משנה את ה־<span class="en">Rise</span> של ערוץ 4</p>
+</div>
+</details>
+<details class="sC"><summary><h2>מה פעיל בפאנל של <span class="en">Maths</span></h2></summary>
+<div class="mp" data-set="a2:58 a3:30" data-cable="u1 in3" data-on="u1">
+<p data-at="trig1">טריגר מפעיל את ערוץ 1</p>
+<p data-at="in2">בלי כבל! ערוץ 2 מקבל מבפנים <span class="en">10V</span> קבועים</p>
+<p data-at="in3">המעטפת של ערוץ 1 נכנסת לערוץ 3</p>
+<p data-at="a2 out2">בוחר מתח קבוע, מ־<span class="en">−10V</span> עד <span class="en">+10V</span>. באמצע <span class="en">0V</span></p>
+<p data-at="a3 out3">ימינה: המעטפת כמו שהיא. באמצע: כלום. שמאלה: הפוכה</p>
+</div>
+</details>
+<details class="s1"><summary><h2>מה פעיל בפאנל של <span class="en">Maths</span></h2></summary>
+<div class="mp" data-set="a1:85" data-cable="out1 f4cv">
+<p data-at="trig1">הטריגר זורק את הכדור</p>
+<p data-at="f1">כמה זמן הכדור קופץ</p>
+<p data-at="u1">מחליש את הקפיצות עד שקט. אל <span class="en">Optomix</span> ערוץ 2</p>
+<p data-at="cyc4"><span class="en">Cycle</span> לחוץ: ערוץ 4 קופץ כל הזמן</p>
+<p data-at="f4cv">מתח גבוה מאריך את הקפיצה, ומתח נמוך מקצר אותה</p>
+<p data-at="u4">כל קפיצה. אל <span class="en">Optomix</span> ערוץ 1</p>
+<p data-at="a1 out1">כמה ערוץ 1 משפיע על אורך הקפיצות</p>
+</div>
+</details>
+<details class="s2"><summary><h2>מה פעיל בפאנל של <span class="en">Maths</span></h2></summary>
+<div class="mp" data-set="a1:85 a2:58 a3:30 a4:62" data-cable="out1 f4cv;u1 in3" data-on="u1 f4cv cyc4">
+<p data-at="trig1">הטריגר זורק את הכדור</p>
+<p data-at="out1">הולך אל <span class="en">Fall CV</span>, ולכן ערוץ 1 לא נכנס ל־<span class="en">SUM</span> ישירות</p>
+<p data-at="in3">כאן ערוץ 1 נכנס לחשבון, דרך ערוץ 3</p>
+<p data-at="a2">בלי כבל בכניסה הוא מתח קבוע, בערך <span class="en">+1.6V</span>: הרצפה של הכדור</p>
+<p data-at="a3">משמאל לאמצע: ערוץ 1 נכנס הפוך</p>
+<p data-at="a4">כמה כל קפיצה מזיזה את הגובה</p>
+<p data-at="sum">קבוע, ירידה הפוכה וקפיצות יחד. אל <span class="en">1V/Oct</span> של <span class="en">VCO B</span></p>
+</div>
+</details>
+<details class="s4"><summary><h2>מה פעיל בפאנל של <span class="en">Maths</span></h2></summary>
+<div class="mp" data-set="a1:85 a2:58 a3:30 a4:62" data-cable="out1 f4cv;u1 in3" data-on="u1 f4cv cyc4">
+<p data-at="trig1">הטריגר זורק את הכדור</p>
+<p data-at="out1">הולך אל <span class="en">Fall CV</span>, ולכן ערוץ 1 לא נכנס ל־<span class="en">SUM</span> ישירות</p>
+<p data-at="in3">כאן ערוץ 1 נכנס לחשבון, דרך ערוץ 3</p>
+<p data-at="a2">בלי כבל בכניסה הוא מתח קבוע, בערך <span class="en">+1.6V</span>: הרצפה של הכדור</p>
+<p data-at="a3">משמאל לאמצע: ערוץ 1 נכנס הפוך</p>
+<p data-at="a4">כמה כל קפיצה מזיזה את הגובה</p>
+<p data-at="sum">אל <span class="en">1V/Oct</span> של <span class="en">VCO B</span></p>
+<p data-at="inv">אותו סכום הפוך. אל <span class="en">1V/Oct</span> של <span class="en">VCO A</span></p>
+</div>
+</details>
 <details class="s0"><summary><h2>הפאץ' · אלסטיות</h2></summary>
 <table dir="ltr" style="text-align:left">
 <tr><td>DPO Final out → Optomix ch 1 in</td></tr>

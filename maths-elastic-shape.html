@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ה־Maths כמחשב · ציור אלסטי</title>
+<script src="maths-panel.js?v=2"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -192,6 +193,15 @@ body:not(.m4) .m4o,body:not(.mboth) .mb,body:not(.mrise) .mr,body:not(.mfall) .m
 
 <div class="txt">
 <div class="mod"><span class="screw a"></span><span class="screw b"></span>
+<details><summary><h2>מה פעיל בפאנל של <span class="en">Maths</span></h2></summary>
+<div class="mp" data-set="a1:65">
+<p data-at="cyc1"><span class="en">Cycle</span> לחוץ: הציור חוזר על עצמו</p>
+<p data-at="r1">כמה זמן הצליל עולה</p>
+<p data-at="f1">כמה זמן הוא יורד</p>
+<p data-at="s1">העקומה של הדרך</p>
+<p data-at="a1 out1">כמה עמוק הציור. אל <span class="en">1V/Oct</span> של <span class="en">VCO A</span></p>
+</div>
+</details>
 <details><summary><h2>איך זה עובד</h2></summary>
 <ol>
 <li><b>ציור שחוזר על עצמו.</b> <span class="en">CH1</span> של <span class="en">Maths</span> במצב <span class="en">Cycle</span>: הוא עולה מ־<span class="en">0V</span> עד בערך <span class="en">8V</span> בזמן ה־<span class="en">Rise</span>, יורד בזמן ה־<span class="en">Fall</span>, ומתחיל שוב. זה ה"ציור".</li>
