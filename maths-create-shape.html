@@ -109,6 +109,7 @@ body.t1 .t2,body.t2 .o1{display:none}
 body.t1 .d-ix,body.t1 .d-sh,body.t1 .d-an,body.t1 .d-fo{opacity:.4}
 body.x-ix .d-ix,body.x-sh .d-sh,body.x-an .d-an,body.x-fo .d-fo{opacity:1}
 .vars button:disabled{text-decoration:line-through}
+.gv{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px;font-size:14px}.gv span{color:var(--mute)}.gv button{min-height:36px;padding:0 12px;font-size:14px;direction:ltr}
 </style>
 </head>
 <body class="t1">
@@ -203,6 +204,7 @@ body.x-ix .d-ix,body.x-sh .d-sh,body.x-an .d-an,body.x-fo .d-fo{opacity:1}
 <div><span id="l3"></span><b id="r3"></b></div>
 <div><span id="l4"></span><b id="r4"></b></div>
 </div>
+<div class="gv" id="gv"><span>להציג על המעטפת:</span><button data-g="c" aria-pressed="true">EOC</button><button data-g="r" aria-pressed="true">EOR</button><a href="maths-eor-eoc.html#eoc" target="_blank" rel="noopener">מה זה?</a></div>
 <div class="seg t2"><button id="mirror">לשקף את ערוץ 4 בערוץ 1</button></div>
 </div>
 </div>
@@ -246,7 +248,7 @@ body.x-ix .d-ix,body.x-sh .d-sh,body.x-an .d-an,body.x-fo .d-fo{opacity:1}
 <li><b>המעטפת.</b> צליל פרקסיבי מתחיל בבת אחת ודועך לאט. אם מנגנים אותו לאחור הוא גדל לאט ונחתך בבת אחת. ביחד יוצאת צורה של עמק: נפילה, ואז עלייה.</li>
 <li><b>ערוץ 4 מנגן את הצליל:</b> <span class="en">Rise</span> אפס ו־<span class="en">Fall</span> ארוך.</li>
 <li><b>ערוץ 1 מנגן את ההיפוך:</b> <span class="en">Rise</span> ארוך ו־<span class="en">Fall</span> אפס. הזמנים מתחלפים.</li>
-<li><b>מי מפעיל את מי.</b> כש־<span class="en">CH4</span> מסיים לרדת, ה־<span class="en">EOC</span> שלו מפעיל את <span class="en">CH1</span>. לכן הצליל בערוץ 4 וההיפוך בערוץ 1: רק לערוץ 4 יש יציאה שמודיעה על סוף הירידה.</li>
+<li><b>מי מפעיל את מי.</b> כש־<span class="en">CH4</span> מסיים לרדת, ה־<span class="en">EOC</span> שלו מפעיל את <span class="en">CH1</span>. לכן הצליל בערוץ 4 וההיפוך בערוץ 1: רק לערוץ 4 יש יציאה שמודיעה על סוף הירידה. <a href="maths-eor-eoc.html#eoc" target="_blank" rel="noopener">(הסבר)</a></li>
 <li><b>מחברים למעטפת אחת.</b> ה־<span class="en">OR</span> מוציא תמיד את המתח הגבוה מבין הערוצים, ולכן יוצאת ממנו כל הצורה.</li>
 <li><b>גם הגוון מתהפך.</b> אותו <span class="en">OR</span> פותח את ה־<span class="en">Optomix</span> וגם את ה־<span class="en">Fold</span>. הצליל נפתח בהיר ונעשה כהה, וההיפוך עושה את הדרך חזרה.</li>
 </ol>
@@ -313,7 +315,7 @@ let S={u1:0,u4:0,or:0};
 const V={ix:0,sh:0,an:.5,fo:.3,a:0,l:0,m:0,pa:0,pb:0,x:0,y:0};
 const vk=(c,x,dt)=>1-Math.exp(-dt/(c>x?.006:.07));       // vactrol: fast on, slow off
 const xf=v=>Math.sin(Math.PI/2*clamp(v/8,0,1));
-function control(dt){M1.step(dt);M4.step(dt);
+function control(dt){M1.step(dt);M4.step(dt);if(M1.st===2)seen.r=1;if(M4.st===2)seen.c=0;
   const u1=FULL*curve(M1.ph,P.s1),u4=FULL*curve(M4.ph,P.s4);
   S={u1,u4,or:clamp(Math.max(0,bi(P.a1)*u1,bi(P.a2)*10,bi(P.a3)*5,bi(P.a4)*u4),0,10),q:tab===1?(M1.st?1:0):M4.st?1:M1.st?2:0};
   // CV ranges from the DPO manual: Index +-4V, Shape 0..5V, Angle 8V, Fold 0..8V
@@ -338,7 +340,8 @@ function voice(dt,sr){V.pa=(V.pa+fA()*dt)%1;V.pb=(V.pb+inst(V.pa)*dt)%1;
 let ctx=null,master=null,on=false,hist=[],simT=0,last=null,cnt=0;
 const per=()=>R4()+F4(),tot=()=>R1()+F1();
 const WIN=()=>tab===1?clamp(1.6*Math.max(per(),tot()),2,90):clamp(1.7*(per()+tot()),1.5,60);
-function push(){hist.push({t:simT,...S,a:V.a});if(hist.length>14000)hist.splice(0,4000)}
+const seen={r:0,c:1};                                    // EOR (CH1): high during the fall. EOC (CH4): low during the fall. Latched between samples, so that a 1 ms pulse is not lost
+function push(){hist.push({t:simT,...S,...seen,a:V.a});seen.r=M1.st===2?1:0;seen.c=M4.st===2?0:1;if(hist.length>14000)hist.splice(0,4000)}
 function process(e){const L=e.outputBuffer.getChannelData(0),sr=ctx.sampleRate,dt=1/sr;
   for(let n=0;n<L.length;n++){if((n&7)===0)control(dt*8);L[n]=voice(dt,sr);simT+=dt;if(++cnt>=sr*WIN()/5000){cnt=0;push()}}}
 function init(){if(ctx)return true;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;
@@ -423,6 +426,8 @@ const FK=[];
  h='';jack(475,378);jack(590,378);jack(560,468);knob(590,426,10,'#fff','o1');$('oFace').innerHTML=h}
 
 // ---------- scope ----------
+const vis={r:true,c:true};                               // EOR / EOC drawn on top of the envelope; the buttons hide them
+for(const b of document.querySelectorAll('#gv button'))b.onclick=()=>{const g=b.dataset.g;vis[g]=!vis[g];b.setAttribute('aria-pressed',vis[g])};
 const sc=$('scope'),sx=sc.getContext('2d');
 new ResizeObserver(()=>{const d=devicePixelRatio||1;sc.width=sc.clientWidth*d;sc.height=sc.clientHeight*d;sx.setTransform(d,0,0,d,0,0)}).observe(sc);
 const NAMES={1:[['בלי שינוי','rgba(95,190,150,.13)','#8fdcba'],['משתנה','rgba(226,85,58,.18)','#ff9d86']],2:[null,['צליל','rgba(226,85,58,.18)','#ff9d86'],['ריוורס','rgba(108,95,214,.24)','#b9b1ff']]};
@@ -432,8 +437,11 @@ function drawScope(){const w=sc.clientWidth,H=sc.clientHeight;if(!w)return;sx.cl
       sx.fillStyle=n[1];sx.fillRect(x0,0,x1-x0,hh);
       if(x1-x0>54){sx.fillStyle=n[2];sx.font='500 13px Rubik,sans-serif';sx.textAlign='center';sx.direction='rtl';sx.fillText(n[0],(x0+x1)/2,hh-6)}}
     const Y=v=>mid-24-clamp(v/8,0,1.2)*(mid-62),line=(k,col,lw)=>{sx.strokeStyle=col;sx.lineWidth=lw;sx.beginPath();pts.forEach((p,i)=>sx[i?'lineTo':'moveTo'](X(p.t),Y(p[k])));sx.stroke()};
+    const gate=(k,col,bot,top)=>{if(!vis[k])return;sx.strokeStyle=col;sx.lineWidth=2;sx.beginPath();pts.forEach((p,i)=>{const x=X(p.t),y=p[k]?top:bot;if(!i)return sx.moveTo(x,y);if(p[k]!==pts[i-1][k])sx.lineTo(x,p[k]?bot:top);sx.lineTo(x,y)});sx.stroke()};
     if(tab===1){sx.setLineDash([4,4]);line('u4','rgba(164,155,255,.6)',1.3);sx.setLineDash([]);line('u1','#ff8a6e',2.4);lab('CH4 Cycle','#a49bff',33)}
-    else{line('or','#f08cc4',2.4);const m=(mid+H-20)/2,A=(H-20-mid)/2-8;sx.fillStyle='#7cf5ad';sx.beginPath();pts.forEach((p,i)=>sx[i?'lineTo':'moveTo'](X(p.t),m-p.a*A-.5));for(let i=pts.length-1;i>=0;i--)sx.lineTo(X(pts[i].t),m+pts[i].a*A+.5);sx.fill()}}
+    else{line('or','#f08cc4',2.4);const m=(mid+H-20)/2,A=(H-20-mid)/2-8;sx.fillStyle='#7cf5ad';sx.beginPath();pts.forEach((p,i)=>sx[i?'lineTo':'moveTo'](X(p.t),m-p.a*A-.5));for(let i=pts.length-1;i>=0;i--)sx.lineTo(X(pts[i].t),m+pts[i].a*A+.5);sx.fill()}
+    gate('c','#ffc55c',mid-20,26);if(tab===2&&loop)gate('r','#4fdc7f',mid-17,29)}   // on top of the envelope
+  if(vis.c)lab('EOC → CH1 Trig','#ffc55c',16,w);if(vis.r&&tab===2&&loop)lab('EOR → CH4 Trig','#4fdc7f',33,w);
   lab(tab===1?dOf(dest)[2]:'OR → Optomix Ctrl + Fold CV',tab===1?'#ff8a6e':'#f08cc4',16);
   sx.strokeStyle='rgba(124,245,173,.25)';sx.lineWidth=1;sx.beginPath();sx.moveTo(0,mid);sx.lineTo(w,mid);sx.stroke();
   if(tab===1){ // the Final waveform right now: four cycles of VCO B
@@ -441,7 +449,7 @@ function drawScope(){const w=sc.clientWidth,H=sc.clientHeight;if(!w)return;sx.cl
     for(let i=0;i<=n;i++){const y=m-final(pb)*A;i?sx.lineTo(i/n*w,y):sx.moveTo(0,y);for(let s=0;s<sub;s++){pa=(pa+fA()*dt)%1;pb=(pb+inst(pa)*dt)%1}}
     sx.stroke();lab('Final','#7cf5ad',mid+16)}
   else lab('Optomix out','#7cf5ad',mid+16)}
-function lab(t,col,y){sx.font='12px Rubik,sans-serif';sx.direction='ltr';sx.textAlign='left';const tw=sx.measureText(t).width;sx.fillStyle='rgba(8,17,13,.8)';sx.fillRect(4,y-12,tw+8,16);sx.fillStyle=col;sx.fillText(t,8,y)}
+function lab(t,col,y,right){sx.font='12px Rubik,sans-serif';sx.direction='ltr';sx.textAlign='left';const tw=sx.measureText(t).width,x=right?right-tw-8:8;sx.fillStyle='rgba(8,17,13,.8)';sx.fillRect(x-4,y-12,tw+8,16);sx.fillStyle=col;sx.fillText(t,x,y)}
 
 // ---------- loop ----------
 const op=(id,x)=>$(id).setAttribute('stroke-opacity',(.35+.65*clamp(Math.abs(x),0,1)).toFixed(2));
@@ -468,6 +476,7 @@ function ui(){
   document.body.className='t'+tab+' '+(tab===1?'x-'+dest:'x-fo');dirty=true;const p=k=>pct(DEFS[tab][k]),x=dOf(dest)[3];
   for(const[q,f]of[['#tabs button',b=>+b.dataset.s===tab],['#dests button',b=>b.dataset.d===dest],['#states button',b=>+b.dataset.i===state],['#modes button',b=>(b.dataset.l==='true')===loop]])for(const b of document.querySelectorAll(q))b.setAttribute('aria-pressed',f(b));
   ST.forEach((s,i)=>$('states').children[i+1].disabled=s[4]===dest);
+  document.querySelector('#gv [data-g=r]').style.display=tab===2&&loop?'':'none';
   $('cU').setAttribute('d',`M72 350C80 450 300 440 350 335S${x-15} 330 ${x} 215`);
   $('cEor').style.display=tab===2&&loop?'':'none';$('cT').style.display=tab===2&&!loop?'':'none';$('brains').style.display=tab===2&&!loop?'':'none';
   $('kick').textContent=tab===1?'התחלה מהחלק הקבוע':loop?'התחלת הלולאה':'T-Gate';$('kick').classList.toggle('go',tab===2);

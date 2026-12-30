@@ -106,6 +106,7 @@ button:disabled{opacity:.45;cursor:default}
 .patchlist td{direction:ltr;text-align:left}
 body.t1 .t2,body.t2 .o1{display:none}
 .vars{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 12px}.vars span{font-size:14px;color:var(--mute)}.vars button{min-height:36px;padding:0 12px;font-size:14px}
+.gv{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px;font-size:14px}.gv span{color:var(--mute)}.gv button{min-height:36px;padding:0 12px;font-size:14px;direction:ltr}
 </style>
 </head>
 <body class="t1">
@@ -196,6 +197,7 @@ body.t1 .t2,body.t2 .o1{display:none}
 <div><span>שאלה : תשובה (שניות)</span><b id="rR"></b></div>
 <div><span>תדר עכשיו</span><b id="rF"></b></div>
 </div>
+<div class="gv" id="gv"><span>להציג על המעטפת:</span><button data-g="r" aria-pressed="true">EOR</button><button data-g="c" aria-pressed="true">EOC</button><a href="maths-eor-eoc.html" target="_blank" rel="noopener">מה זה?</a></div>
 <div class="seg" id="tune"><button data-st="1">כוונון השעון לחצאי טונים</button><button data-st="2">לטונים שלמים</button><button data-st="0.5">לרבעי טונים</button></div>
 </div>
 </div>
@@ -244,7 +246,7 @@ body.t1 .t2,body.t2 .o1{display:none}
 <li><b>מהשאלה לתשובה.</b> בסוף העלייה יוצא מ־<span class="en">EOR</span> מתח שמפעיל את <span class="en">CH4</span>. באותו רגע <span class="en">CH1</span> נופל מיד לאפס, ובפעימה הבאה התדר חוזר לתו הנמוך ונשאר עליו. זה הפנדמנטל של התשובה.</li>
 <li class="o1"><b>התשובה.</b> <span class="en">CH4</span> פותח וסוגר את ה־<span class="en">Fold</span>. הגל מתקפל ונוספים לו הרמוניות, בזמן שהפנדמנטל לא זז.</li>
 <li class="t2"><b>התשובה.</b> <span class="en">CH4</span> פותח את ה־<span class="en">Square</span> בערוץ 2 של <span class="en">Optomix</span>. ה־<span class="en">SUM</span> עושה את ההפך וסוגר את ה־<span class="en">Final</span> בערוץ 1. שני הגלים מגיעים מאותו <span class="en">VCO B</span>, ולכן התו לא משתנה, רק הגוון.</li>
-<li><b>וחוזר חלילה.</b> כש־<span class="en">CH4</span> מסיים, ה־<span class="en">EOC</span> שלו מפעיל שוב את <span class="en">CH1</span>.</li>
+<li><b>וחוזר חלילה.</b> כש־<span class="en">CH4</span> מסיים, ה־<span class="en">EOC</span> שלו מפעיל שוב את <span class="en">CH1</span>. <a href="maths-eor-eoc.html" target="_blank" rel="noopener">(הסבר)</a></li>
 </ol>
 <div class="eq">12 × Range (V) ÷ (Rise time × Clock) = semitones per step</div>
 <div class="eq t2">SUM = 8V − CH4</div>
@@ -302,7 +304,7 @@ const V={fo:.3,a:0,b:0,l:0,m:0,l2:0,m2:0,pb:0,x:0,y:0};
 const vk=(c,x,dt)=>1-Math.exp(-dt/(c>x?.006:.07));       // vactrol: fast on, slow off
 const gate=v=>{const x=clamp((v-1)/2.6,0,1);return x*x*(3-2*x)};
 const xf=v=>Math.sin(Math.PI/2*clamp(v/8,0,1));           // tab 2: gradual opening, so that the crossfade is heard along the whole envelope
-function control(dt){M1.step(dt);M4.step(dt);
+function control(dt){M1.step(dt);M4.step(dt);if(M1.st===2)seen.r=1;if(M4.st===2)seen.c=0;
   const u4=FULL*curve(M4.ph,P.s4);
   S={v1:range()*curve(M1.ph,P.s1),u4,sum:clamp(bi(P.a2)*10+bi(P.a3)*5+bi(P.a4)*u4,-10,10),q:M1.st===1?1:0};   // CH1 has a cable in its variable out, so it is off the SUM
   wog(dt);S.st=W.v;
@@ -324,7 +326,8 @@ function voice(dt,sr){V.pb=(V.pb+fB()*dt)%1;
 // ---------- audio ----------
 let ctx=null,master=null,on=false,hist=[],simT=0,last=null,cnt=0;
 const WIN=()=>clamp(2.15*(tQ()+tA()),3,60);
-function push(){hist.push({t:simT,...S,a:V.a,b:V.b});if(hist.length>14000)hist.splice(0,4000)}
+const seen={r:0,c:1};                                    // EOR (CH1): high during the fall. EOC (CH4): low during the fall. Latched between samples, so that a 1 ms pulse is not lost
+function push(){hist.push({t:simT,...S,...seen,a:V.a,b:V.b});seen.r=M1.st===2?1:0;seen.c=M4.st===2?0:1;if(hist.length>14000)hist.splice(0,4000)}
 function process(e){const L=e.outputBuffer.getChannelData(0),sr=ctx.sampleRate,dt=1/sr;
   for(let n=0;n<L.length;n++){if((n&7)===0)control(dt*8);L[n]=voice(dt,sr);simT+=dt;if(++cnt>=sr*WIN()/5000){cnt=0;push()}}}
 function init(){if(ctx)return true;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;
@@ -393,6 +396,8 @@ const FK=[];
  h='';jack(465,342);jack(530,342);jack(630,342);jack(695,342);jack(580,446);knob(530,382,10,'#fff','o1');knob(695,382,10,'#fff','o2');$('oFace').innerHTML=h}
 
 // ---------- scope ----------
+const vis={r:true,c:true};                               // EOR / EOC drawn on top of the envelope; the buttons hide them
+for(const b of document.querySelectorAll('#gv button'))b.onclick=()=>{const g=b.dataset.g;vis[g]=!vis[g];b.setAttribute('aria-pressed',vis[g])};
 const sc=$('scope'),sx=sc.getContext('2d');
 new ResizeObserver(()=>{const d=devicePixelRatio||1;sc.width=sc.clientWidth*d;sc.height=sc.clientHeight*d;sx.setTransform(d,0,0,d,0,0)}).observe(sc);
 function drawScope(){const w=sc.clientWidth,H=sc.clientHeight;if(!w||hist.length<2)return;sx.clearRect(0,0,w,H);
@@ -402,13 +407,16 @@ function drawScope(){const w=sc.clientWidth,H=sc.clientHeight;if(!w||hist.length
     sx.fillStyle=c?'rgba(226,85,58,.17)':'rgba(108,95,214,.20)';sx.fillRect(x0,0,x1-x0,H);
     if(x1-x0>44){sx.fillStyle=c?'#ff9d86':'#b9b1ff';sx.font='500 13px Rubik,sans-serif';sx.textAlign='center';sx.direction='rtl';sx.fillText(c?'שאלה':'תשובה',(x0+x1)/2,H-6)}}
   const line=(k,Y,col,lw,sq)=>{sx.strokeStyle=col;sx.lineWidth=lw;sx.beginPath();let py=null;for(const p of pts){const x=X(p.t),y=Y(p[k]);if(py===null)sx.moveTo(x,y);else{if(sq&&y!==py)sx.lineTo(x,py);sx.lineTo(x,y)}py=y}sx.stroke()};
-  const lab=(t,col,y)=>{sx.font='12px Rubik,sans-serif';sx.direction='ltr';sx.textAlign='left';const tw=sx.measureText(t).width;sx.fillStyle='rgba(8,17,13,.8)';sx.fillRect(4,y-12,tw+8,16);sx.fillStyle=col;sx.fillText(t,8,y)};
+  const lab=(t,col,y,right)=>{sx.font='12px Rubik,sans-serif';sx.direction='ltr';sx.textAlign='left';const tw=sx.measureText(t).width,x=right?w-tw-8:8;sx.fillStyle='rgba(8,17,13,.8)';sx.fillRect(x-4,y-12,tw+8,16);sx.fillStyle=col;sx.fillText(t,x,y)};
+  const gate=(k,col,bot,top)=>{if(!vis[k])return;sx.strokeStyle=col;sx.lineWidth=2;sx.beginPath();pts.forEach((p,i)=>{const x=X(p.t),y=p[k]?top:bot;if(!i)return sx.moveTo(x,y);if(p[k]!==pts[i-1][k])sx.lineTo(x,p[k]?bot:top);sx.lineTo(x,y)});sx.stroke()};
   const mid=H*.6,top=P.wc>.01?10:Math.max(.25,Math.abs(range()))*1.08,Y1=v=>mid-10-clamp(v/top,-.05,1)*(mid-48),Y2=v=>H-26-clamp(v/8,0,1)*(H-mid-56);
   sx.strokeStyle='rgba(124,245,173,.2)';sx.lineWidth=1;sx.beginPath();sx.moveTo(0,mid);sx.lineTo(w,mid);sx.stroke();
   sx.setLineDash([4,4]);line('v1',Y1,'rgba(255,138,110,.75)',1.3);sx.setLineDash([]);line('st',Y1,'#5cc8ea',2.4,true);
   lab('CH1 → Heart In','#ff8a6e',16);lab('Stepped → 1V/Oct','#5cc8ea',33);
   if(tab===2)line('sum',Y2,'#f08cc4',1.8);line('u4',Y2,'#a49bff',2.2);
-  lab(tab===1?'CH4 → Fold':'CH4 → Square','#a49bff',mid+16);if(tab===2)lab('SUM → Final','#f08cc4',mid+33)}
+  lab(tab===1?'CH4 → Fold':'CH4 → Square','#a49bff',mid+16);if(tab===2)lab('SUM → Final','#f08cc4',mid+33);
+  gate('r','#4fdc7f',mid-6,28);gate('c','#ffc55c',H-22,mid+24);                // EOR over CH1, EOC over CH4
+  if(vis.r)lab('EOR → CH4 Trig','#4fdc7f',16,1);if(vis.c)lab('EOC → CH1 Trig','#ffc55c',mid+16,1)}
 
 // ---------- loop ----------
 const op=(id,x)=>$(id).setAttribute('stroke-opacity',(.35+.65*clamp(Math.abs(x),0,1)).toFixed(2));

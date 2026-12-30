@@ -103,6 +103,7 @@ th{font-weight:500;color:var(--mute)}
 @media(max-width:1000px){.rack{grid-template-columns:1fr 1fr}}
 @media(max-width:860px){.main,.txt{grid-template-columns:minmax(0,1fr)}.scope{height:260px}#patch{max-height:none}}
 @media(max-width:520px){.rack{grid-template-columns:minmax(0,1fr)}.read b{font-size:17px}}
+.gv{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px;font-size:14px}.gv span{color:var(--mute)}.gv button{min-height:36px;padding:0 12px;font-size:14px;direction:ltr}
 </style>
 </head>
 <body>
@@ -190,6 +191,7 @@ th{font-weight:500;color:var(--mute)}
 <div class="mod"><span class="screw a"></span><span class="screw b"></span>
 <h2>צג – מה כל מעטפת עושה בזמן</h2>
 <div class="scope"><canvas id="scope"></canvas></div>
+<div class="m1-only"><div class="gv" id="gv"><span>להציג על המעטפת:</span><button data-g="r" aria-pressed="true">EOR</button><a href="maths-eor-eoc.html#eor" target="_blank" rel="noopener">מה זה?</a></div></div>
 <div class="read">
 <div><span>מספר קפיצות</span><b id="rN">0</b></div>
 <div><span>זמן Fall של CH4 עכשיו</span><b id="rF">–</b></div>
@@ -220,7 +222,7 @@ th{font-weight:500;color:var(--mute)}
 <li class="m2-only"><b>מי מפעיל את הקפיצות.</b> כפתור ה־<span class="en">Cycle</span> של <span class="en">CH4</span> לחוץ, אז <span class="en">CH4</span> קופץ כל הזמן, גם לפני הטריגר וגם אחרי ש־<span class="en">CH1</span> נגמר. אין צורך בכבל מה־<span class="en">EOR</span>.</li>
 <li><b>למה הקפיצות מואצות.</b> ה־<span class="en">Variable out</span> של <span class="en">CH1</span> נכנס ל־<span class="en">Fall CV in</span> של <span class="en">CH4</span>. לפי המדריך של <span class="en">Maths</span>, מתח חיובי בכניסה הזו מאריך את זמן הירידה, ומתח שלילי מקצר אותו. בהתחלה <span class="en">CH1</span> גבוה, אז הירידה של <span class="en">CH4</span> ארוכה. ככל ש־<span class="en">CH1</span> יורד, הירידה של <span class="en">CH4</span> מתקצרת, והקפיצות נהיות מהירות יותר.</li>
 <li class="m1-only"><b>מי עוצר את הכדור.</b> כש־<span class="en">CH1</span> מגיע ל־<span class="en">0V</span>, ה־<span class="en">EOR</span> יורד ל־<span class="en">0V</span>. <span class="en">CH4</span> מסיים את הקפיצה האחרונה ונעצר, ולכן מספיק <span class="en">VCA</span> אחד. הקפיצות לא נחלשות בדרך, הן רק מתקצרות.</li>
-<li class="m1-only"><b>למה לא <span class="en">EOC</span>.</b> יציאת <span class="en">EOC</span> של <span class="en">CH4</span> גבוהה דווקא כשהערוץ נח, אז ב־<span class="en">Cycle in</span> היא הייתה מפעילה את הקפיצות כשאין זריקה. ה־<span class="en">EOR</span> נמוך במנוחה וגבוה בזמן הירידה, וזה מה שצריך כאן.</li>
+<li class="m1-only"><b>למה לא <span class="en">EOC</span>.</b> יציאת <span class="en">EOC</span> של <span class="en">CH4</span> גבוהה דווקא כשהערוץ נח, אז ב־<span class="en">Cycle in</span> היא הייתה מפעילה את הקפיצות כשאין זריקה. ה־<span class="en">EOR</span> נמוך במנוחה וגבוה בזמן הירידה, וזה מה שצריך כאן. <a href="maths-eor-eoc.html" target="_blank" rel="noopener">(הסבר)</a></li>
 <li class="m2-only"><b>מי משתיק את הכדור.</b> בלי <span class="en">EOR</span> שום דבר לא עוצר את <span class="en">CH4</span>, ובסוף הוא ממשיך לקפוץ בקצב הכי מהיר. לכן ה־<span class="en">Unity out</span> של <span class="en">CH1</span> נכנס גם ל־<span class="en">Control in</span> של <span class="en">Optomix CH2</span>, שמחובר בטור אחרי <span class="en">CH1</span> ועובד כ־<span class="en">VCA</span>. ככל ש־<span class="en">CH1</span> יורד, הקפיצות נהיות שקטות, ובסוף לא שומעים אותן.</li>
 </ol>
 </details>
@@ -369,7 +371,9 @@ function makePreview(){const m=makeModel(),W=winLen(),sr=4000,dt=1/sr,out=[];m.t
   let vac=0;const cA=1-Math.exp(-4*dt/.006),cR=1-Math.exp(-4*dt/.09);let vac2=0;for(const p of out){const c=clamp(p.v4*P.att4,0,1)*P.ctrl;vac+=(c-vac)*(c>vac?cA:cR);p.vac=vac;const c2=MODE===2?p.v1:1;vac2+=(c2-vac2)*(c2>vac2?cA:cR);p.vac2=vac2}
   return{W,pts:out}}
 let dirty=true,faceDirty=true;function onChange(){dirty=true;faceDirty=true}
-const LANES1=[['Maths CH1 · גובה הקפיצה','v1','#e2553a','fill'],['CH1 EOR → Cycle','eor','#9b90ff','gate'],['Maths CH4 · הכדור','v4','#e0a43c','fill']];
+const vis={r:true,c:true};                               // EOR / EOC drawn on top of the envelope; the buttons hide them
+for(const b of document.querySelectorAll('#gv button'))b.onclick=()=>{const g=b.dataset.g;vis[g]=!vis[g];b.setAttribute('aria-pressed',vis[g])};
+const LANES1=[['Maths CH1 · גובה הקפיצה','v1','#e2553a','fill',['EOR → CH4 Cycle','eor','#4fdc7f']],['Maths CH4 · הכדור','v4','#e0a43c','fill']];
 const LANES2=[['Maths CH1 · גובה הקפיצה','v1','#e2553a','fill'],['Maths CH4 · הכדור','v4','#e0a43c','fill'],['Optomix CH2 · עוצמה','vac2','#5aa2ff','fill']];
 let LANES=LANES1;
 function draw(pts,W,ghost,now){const w=cv.clientWidth,H=cv.clientHeight;if(!w)return;cx.clearRect(0,0,w,H);
@@ -379,12 +383,14 @@ function draw(pts,W,ghost,now){const w=cv.clientWidth,H=cv.clientHeight;if(!w)re
   cx.font='11px Rubik,sans-serif';cx.fillStyle='rgba(124,245,173,.45)';cx.textAlign='left';
   for(let s=step;s<W;s+=step){const x=s/W*w;cx.beginPath();cx.moveTo(x,0);cx.lineTo(x,H);cx.stroke();cx.fillText(s.toFixed(step<1?2:0)+'s',x+3,H-4)}
   cx.globalAlpha=ghost?.45:1;
-  LANES.forEach(([lab,k,col,kind],i)=>{const top=i*lh,bot=top+lh-5,hh=lh-22;
+  LANES.forEach(([lab,k,col,kind,g],i)=>{const top=i*lh,bot=top+lh-5,hh=lh-(g?36:22);
     cx.strokeStyle='rgba(124,245,173,.14)';cx.beginPath();cx.moveTo(0,top+lh);cx.lineTo(w,top+lh);cx.stroke();
     if(pts.length>1){const X=p=>p.t/W*w;                              // time runs left -> right, like a scope
       cx.beginPath();cx.moveTo(X(pts[0]),bot);for(const p of pts)cx.lineTo(X(p),bot-p[k]*hh);cx.lineTo(X(pts[pts.length-1]),bot);cx.closePath();
       cx.fillStyle=col+(kind==='gate'?'33':'55');cx.fill();
-      cx.strokeStyle=col;cx.lineWidth=1.7;cx.beginPath();pts.forEach((p,j)=>{const y=bot-p[k]*hh;j?cx.lineTo(X(p),y):cx.moveTo(X(p),y)});cx.stroke()}
+      cx.strokeStyle=col;cx.lineWidth=1.7;cx.beginPath();pts.forEach((p,j)=>{const y=bot-p[k]*hh;j?cx.lineTo(X(p),y):cx.moveTo(X(p),y)});cx.stroke();
+      if(g&&vis.r){cx.strokeStyle=g[2];cx.lineWidth=2;cx.beginPath();pts.forEach((p,j)=>{const y=q=>bot-q[g[1]]*(hh+10);if(!j)return cx.moveTo(X(p),y(p));if(p[g[1]]!==pts[j-1][g[1]])cx.lineTo(X(p),y(pts[j-1]));cx.lineTo(X(p),y(p))});cx.stroke()}}
+    if(g&&vis.r){cx.globalAlpha=1;cx.font='12px Rubik,sans-serif';cx.textAlign='left';cx.direction='ltr';const gw=cx.measureText(g[0]).width;cx.fillStyle='rgba(8,17,13,.85)';cx.fillRect(4,top+2,gw+10,17);cx.fillStyle=g[2];cx.fillText(g[0],9,top+14);cx.direction='inherit'}
     cx.globalAlpha=1;cx.font='12px Rubik,sans-serif';const tw=cx.measureText(lab).width;cx.fillStyle='rgba(8,17,13,.85)';cx.fillRect(w-tw-14,top+2,tw+10,17);
     cx.fillStyle=col;cx.textAlign='right';cx.fillText(lab,w-9,top+14);cx.globalAlpha=ghost?.45:1});
   cx.globalAlpha=1;
@@ -442,7 +448,7 @@ function setMode(m){MODE=m;LANES=m===2?LANES2:LANES1;document.body.classList.tog
   for(const b of document.querySelectorAll('#tabs button'))b.setAttribute('aria-pressed',+b.dataset.m===m);
   model=makeModel();t0=null;hist=[];A.vac2=m===2?0:1;onChange()}
 for(const b of document.querySelectorAll('#tabs button'))b.onclick=()=>setMode(+b.dataset.m);
-setMode(2);   // the no-EOR version is the default
+setMode(location.hash==='#eor'?1:2);   // the no-EOR version is the default; #eor opens the EOR tab
 
 // ---------- theme: light by default, even when the browser is dark ----------
 function applyTheme(t){document.documentElement.setAttribute('data-theme',t);const b=$('theme');b.setAttribute('aria-pressed',t==='dark');b.textContent=t==='dark'?'מצב בהיר':'מצב כהה';try{localStorage.setItem('theme',t)}catch(e){}}
