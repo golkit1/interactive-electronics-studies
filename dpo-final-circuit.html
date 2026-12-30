@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>מעגל ה-Final ב-DPO</title>
+<script src="pause.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Heebo:wght@300;400;600&display=swap" rel="stylesheet">
@@ -173,6 +174,7 @@
 
   <header>
     <h1>מעגל ה-Final ב-DPO</h1>
+<button id="pause" class="pause-own" aria-pressed="false">⏸ פאוזה</button>
   </header>
 
   <section class="scene">
@@ -479,7 +481,7 @@ function buildFinalPath(sp, ap, fp, phase){
 }
 
 function drawWaves(now){
-  wavePhase += 0.05;
+  if(!window.PAUSED) wavePhase += 0.05;
   const tNow = (now || performance.now())/1000;
   const f = getSrcFreq();
   if(lastT === null){ phaseHist.push([tNow - WINDOW_SEC - 1, 0, f]); lastT = tNow; }

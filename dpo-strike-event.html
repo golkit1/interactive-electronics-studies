@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Strike ו-Final</title>
+<script src="pause.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -81,7 +82,8 @@ input[type=range]{width:100%;accent-color:var(--env);height:28px}
 </head>
 <body>
 <section><div class="band">
-<div class="top"><div class="btns"><button class="go" id="trig">הפעלת אירוע</button><button id="snd" aria-pressed="true">צליל פועל</button><button id="rst">איפוס</button></div></div>
+<div class="top"><div class="btns"><button class="go" id="trig">הפעלת אירוע</button>
+<button id="pause" aria-pressed="false">⏸ פאוזה</button><button id="snd" aria-pressed="true">צליל פועל</button><button id="rst">איפוס</button></div></div>
 <div class="main wide">
 <div class="mod dia"><span class="screw a"></span><span class="screw b"></span><svg id="dg" direction="ltr" viewBox="0 0 680 470" role="img" aria-label="תרשים הפאץ': שער ל-Maths ערוץ 1, יציאה מלאה ל-VCA, יציאה מוחלשת ל-Shape ול-Fold, שן מסור של VCO A לכניסת Strike">
 <defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.6"/></marker></defs>
@@ -186,7 +188,7 @@ function draw(t,cur){const W=cv.clientWidth,H=cv.clientHeight;if(!W)return;cx.cl
   if(!fired){cx.fillStyle='rgba(124,245,173,.85)';cx.font='13px Rubik,sans-serif';cx.textAlign='center';cx.fillText('תצוגה מקדימה – לחצו „הפעלת אירוע”',W/2,lh-6)}}
 let st={p:0,k:0};
 function tick(){const t=now(),dt=Math.min(.1,t-last);last=t;const d=t0==null?null:t-t0,E=ad(d,S.A,S.F);curE=E;st=step(E,dt,st);
-  if(fired){hist.push({t,...st});const WN=win();while(hist.length&&t-hist[0].t>WN+.2)hist.shift()}
+  if(fired&&!window.PAUSED){hist.push({t,...st});const WN=win();while(hist.length&&t-hist[0].t>WN+.2)hist.shift()}
   $('bar').setAttribute('width',170*E);$('tV').setAttribute('fill-opacity',.15+.85*E);$('rS').setAttribute('fill-opacity',.3+.7*st.s);$('rF').setAttribute('fill-opacity',.3+.7*st.f);
   $('vS').textContent=pc(st.s);$('vF').textContent=pc(st.f);$('vA').textContent=pc(S.an);$('faT').textContent=S.fa.toFixed(1)+' הרץ';$('fbT').textContent=Math.round(S.fb)+' הרץ';
   $('r1').textContent=E.toFixed(2);$('r2').textContent=pc(st.s);$('r3').textContent=pc(st.f);draw(t,st);requestAnimationFrame(tick)}
