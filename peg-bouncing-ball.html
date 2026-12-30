@@ -120,6 +120,7 @@ body:not(.m3) .m3-only,body.m3 .no-m3{display:none!important}
 @media(max-width:1000px){.rack{grid-template-columns:1fr 1fr}}
 @media(max-width:860px){.main{grid-template-columns:minmax(0,1fr)}#patch{max-height:none;min-height:0}}
 @media(max-width:520px){.rack{grid-template-columns:minmax(0,1fr)}}
+.gv{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px;font-size:14px}.gv span{color:var(--mute)}.gv button{min-height:36px;padding:0 12px;font-size:14px;direction:ltr}
 </style>
 </head>
 <body>
@@ -162,6 +163,7 @@ body:not(.m3) .m3-only,body.m3 .no-m3{display:none!important}
 <div class="mod scp"><span class="screw a"></span><span class="screw b"></span>
 <h2>צג – מה כל ערוץ עושה בזמן</h2>
 <div class="scope"><canvas id="scope"></canvas></div>
+<div class="m2-only no-m3"><div class="gv" id="gv"><span>להציג על המעטפת:</span><button data-g="r" aria-pressed="true">EOR</button><a href="maths-eor-eoc.html#eor" target="_blank" rel="noopener">מה זה?</a></div></div>
 <div class="read">
 <div><span>מספר קפיצות</span><b id="rN">0</b></div>
 <div><span><span class="en">Div/Mult</span> הכחול עכשיו</span><b id="rD" dir="ltr">–</b></div>
@@ -192,7 +194,7 @@ body:not(.m3) .m3-only,body.m3 .no-m3{display:none!important}
 <li><b>למה הקפיצות מואצות.</b> ב־<span class="en">PEG</span> מתח חיובי ב־<span class="en">Div CV</span> מאיץ ומתח שלילי מאט. ה־<span class="en">Scale</span> של האדום משמאל לאמצע, אז יציאת ה־<span class="en">ENV</span> שלו שלילית: בתחילת הזריקה היא מאטה את הכחול, וככל שהיא חוזרת ל־<span class="en">0V</span> הכחול חוזר למהירות שהכפתור שלו קובע.</li>
 <li class="m2-only no-m3"><b>מי עוצר את הכדור.</b> כשהאדום מגיע ל־<span class="en">0V</span>, ה־<span class="en">EOR</span> יורד. הכחול מסיים את הקפיצה האחרונה ונעצר, ולכן מספיק ערוץ אחד של <span class="en">Veils</span>. הקפיצות לא נחלשות בדרך, הן רק מתקצרות.</li>
 <li class="m2-only no-m3"><b>מה משתנה בקצב.</b> <span class="en">QNT</span> נועל את הכחול ל־<span class="en">Ping</span> שלו. הקפיצה הראשונה מחכה לפעימה הבאה, עד חצי שנייה, וההאצה נשמעת יותר קצבית מאשר בטאב 1.</li>
-<li class="m2-only no-m3"><b>למה לא <span class="en">EOF</span>.</b> זו המקבילה ב־<span class="en">PEG</span> ל־<span class="en">EOC</span> של <span class="en">Maths</span>. היא גבוהה כשהערוץ נח, אז ב־<span class="en">QNT</span> היא הייתה מפעילה את הקפיצות דווקא כשאין זריקה.</li>
+<li class="m2-only no-m3"><b>למה לא <span class="en">EOF</span>.</b> זו המקבילה ב־<span class="en">PEG</span> ל־<span class="en">EOC</span> של <span class="en">Maths</span>. היא גבוהה כשהערוץ נח, אז ב־<span class="en">QNT</span> היא הייתה מפעילה את הקפיצות דווקא כשאין זריקה. <a href="maths-eor-eoc.html" target="_blank" rel="noopener">(הסבר)</a></li>
 <li class="m3-only"><b>למה הופכים את הכחול.</b> במנוחה הכחול למעלה, ואנחנו רוצים שקט. לכן <span class="en">Bi-polar</span> דולק ו־<span class="en">Scale</span> עד הסוף שמאלה: בשיא יציאת ה־<span class="en">ENV</span> היא <span class="en">-5V</span> וה־<span class="en">Veils</span> סגור, ובתחתית היא <span class="en">+5V</span> והוא פתוח. ה־<span class="en">Skew</span> כמעט עד הסוף שמאלה, כדי שאחרי ההיפוך כל קפיצה תתחיל חד ותדעך.</li>
 <li class="m3-only"><b>מי עוצר את הכדור.</b> כשהאדום מגיע ל־<span class="en">0V</span>, ה־<span class="en">EOF</span> עולה שוב. הכחול עולה פעם אחרונה, נשאר למעלה, וה־<span class="en">Veils</span> נסגר.</li>
 <li class="m3-only"><b>למה לא <span class="en">EOR</span> ישר ל־<span class="en">Async</span>.</b> ה־<span class="en">EOR</span> גבוה לאורך כל הירידה, ו־<span class="en">Async</span> היה מחזיק מעטפת אחת למעלה כל הזמן הזה. היינו שומעים צליל ארוך אחד במקום קפיצות.</li>
@@ -392,19 +394,23 @@ new ResizeObserver(fit).observe(cv);
 function winLen(){return clamp(P.rP/factor(P.rD)*1.06,1,16)}
 function makePreview(){const m=makeModel(),W=winLen(),dt=1/6000,out=[];m.trig();for(let i=0,N=Math.ceil(W/dt);i<N;i++){m.step(dt);if(i%8===0)out.push(snap(m,i*dt))}return{W,pts:out}}
 const LANES1=[['PEG red · גובה הכדור','r','#ff7a5c',1],['Div/Mult של הכחול','d','#f2c53d',0],['PEG blue · הקפיצות','b','#6fc3f5',1],['מה ששומעים','o','#7cf5ad',1]];
-const LANES2=[LANES1[0],['PEG red · EOR','g','#ff8cc4',1],LANES1[1],LANES1[2]];const LANES3=[LANES1[0],['PEG red · EOF','g','#5fe0d2',1],LANES1[1],['PEG blue · לפני ההיפוך','b','#6fc3f5',1],LANES1[3]];let LANES=LANES1;
+const vis={r:true,c:true};                               // EOR / EOC drawn on top of the envelope; the buttons hide them
+for(const b of document.querySelectorAll('#gv button'))b.onclick=()=>{const g=b.dataset.g;vis[g]=!vis[g];b.setAttribute('aria-pressed',vis[g])};
+const LANES2=[[...LANES1[0],['EOR → blue QNT','g','#4fdc7f']],LANES1[1],LANES1[2]];const LANES3=[LANES1[0],['PEG red · EOF','g','#5fe0d2',1],LANES1[1],['PEG blue · לפני ההיפוך','b','#6fc3f5',1],LANES1[3]];let LANES=LANES1;
 function draw(pts,W,ghost,now){const w=cv.clientWidth,H=cv.clientHeight;if(!w)return;cx.clearRect(0,0,w,H);const lh=H/LANES.length;
   cx.lineWidth=1;cx.font='11px Rubik,sans-serif';cx.textAlign='left';const step=W>8?2:W>3?1:W>1.5?.5:.25;
   for(let s=step;s<W;s+=step){const x=s/W*w;cx.strokeStyle='rgba(124,245,173,.1)';cx.beginPath();cx.moveTo(x,0);cx.lineTo(x,H);cx.stroke();cx.fillStyle='rgba(124,245,173,.5)';cx.fillText(+s.toFixed(2)+'s',x+3,H-3)}
-  LANES.forEach(([lab,k,col,fill],i)=>{const top=i*lh,bot=top+lh-(i===LANES.length-1?16:6),hh=bot-top-22;
+  LANES.forEach(([lab,k,col,fill,g],i)=>{const top=i*lh,bot=top+lh-(i===LANES.length-1?16:6),hh=bot-top-(g?36:22);
     cx.strokeStyle='rgba(124,245,173,.16)';cx.lineWidth=1;cx.beginPath();cx.moveTo(0,top+lh);cx.lineTo(w,top+lh);cx.stroke();
     cx.globalAlpha=ghost?.55:1;
     if(pts.length>1){const X=p=>p.t/W*w;cx.beginPath();pts.forEach((p,j)=>{const y=bot-p[k]*hh;j?cx.lineTo(X(p),y):cx.moveTo(X(p),y)});
       cx.strokeStyle=col;cx.lineWidth=1.8;cx.stroke();
-      if(fill){cx.lineTo(X(pts[pts.length-1]),bot);cx.lineTo(X(pts[0]),bot);cx.closePath();cx.fillStyle=col+'44';cx.fill()}
+      if(fill){cx.lineTo(X(pts[pts.length-1]),bot);cx.lineTo(X(pts[0]),bot);cx.closePath();cx.fillStyle=col+'44';cx.fill();
+        if(g&&vis.r){cx.strokeStyle=g[2];cx.lineWidth=2;cx.beginPath();pts.forEach((p,j)=>{const y=q=>bot-q[g[1]]*(hh+10);if(!j)return cx.moveTo(X(p),y(p));if(p[g[1]]!==pts[j-1][g[1]])cx.lineTo(X(p),y(pts[j-1]));cx.lineTo(X(p),y(p))});cx.stroke()}}
       else{cx.font='12px Rubik,sans-serif';cx.fillStyle=col;let a=0,lx=-99;for(let j=1;j<=pts.length;j++)if(j===pts.length||pts[j].idx!==pts[a].idx){const x0=X(pts[a]),x1=X(pts[j-1]);if(x1-x0>20&&x0-lx>20){const y=bot-pts[a].d*hh;cx.fillText(divName(pts[a].idx),x0+3,y-4<top+12?y+14:y-4);lx=x0}a=j}}}
     cx.globalAlpha=1;cx.font='12px Rubik,sans-serif';const tw=cx.measureText(lab).width;cx.fillStyle='rgba(8,17,13,.85)';cx.fillRect(w-tw-14,top+2,tw+10,17);
-    cx.fillStyle=col;cx.textAlign='right';cx.fillText(lab,w-9,top+15);cx.textAlign='left'});
+    cx.fillStyle=col;cx.textAlign='right';cx.fillText(lab,w-9,top+15);cx.textAlign='left';
+    if(g&&vis.r){cx.direction='ltr';const gw=cx.measureText(g[0]).width;cx.fillStyle='rgba(8,17,13,.85)';cx.fillRect(4,top+2,gw+10,17);cx.fillStyle=g[2];cx.fillText(g[0],9,top+15);cx.direction='inherit'}});
   if(!ghost&&now<W){const x=now/W*w;cx.strokeStyle='rgba(124,245,173,.7)';cx.lineWidth=1;cx.beginPath();cx.moveTo(x,0);cx.lineTo(x,H);cx.stroke()}}
 
 // ---------- loop ----------
@@ -448,7 +454,7 @@ function setMode(m){MODE=m;LANES=[,LANES1,LANES2,LANES3][m];document.body.classL
   model=makeModel();pend=false;t0=null;hist=[];dirty=true;labels()}
 for(const b of document.querySelectorAll('#tabs button'))b.onclick=()=>setMode(+b.dataset.m);
 
-reset();requestAnimationFrame(()=>{fit();tick()});
+reset();if(location.hash==='#eor')setMode(2);requestAnimationFrame(()=>{fit();tick()});
 }
 </script>
 </body>

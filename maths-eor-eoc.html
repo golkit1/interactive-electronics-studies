@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EOR ו־EOC · Maths</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* באותו סגנון כמו maths-optomix-panning.html */
+:root{color-scheme:light;--bg:light-dark(#e7e6e1,#141619);--panel:light-dark(#f4f3ef,#1d2024);--ink:light-dark(#17181a,#ecebe6);--mute:light-dark(#5d5f63,#9ea2a8);--line:light-dark(#c9c7bf,#33373d);--env:#e2553a;--trem:#6c5fd6;--vol:#169a78;--amb:#BA7517;--scr:#08110d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+a{color:var(--trem)}
+.band{padding:14px max(2vw,12px);max-width:1240px;margin:auto}
+h1{font-size:clamp(22px,3vw,32px);line-height:1.1;margin:0;font-weight:700}
+.lede{color:var(--mute);margin:4px 0 0;font-size:15px}
+.top{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:10px;margin-bottom:10px}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button.go{background:var(--env);border-color:var(--env);color:#fff;font-weight:500;min-width:9em}
+button[aria-pressed=true]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+button.go[aria-pressed=true]{background:var(--env);border-color:var(--env);color:#fff}
+button:focus-visible,.knob:focus-visible{outline:3px solid var(--trem);outline-offset:2px}
+.mod{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px;position:relative}
+.mod h2{font-size:15px;font-weight:500;margin:0 0 6px;color:var(--mute)}
+.screw{position:absolute;width:9px;height:9px;border-radius:50%;background:var(--line);top:7px}
+.screw.a{left:7px}.screw.b{right:7px}
+.main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:12px;margin-bottom:12px}
+.dia{display:flex;align-items:center}
+#patch{width:100%;height:auto;display:block}
+#patch .lk{cursor:pointer}
+.side{display:flex;flex-direction:column;gap:12px}
+.room{position:relative;height:240px;background:var(--bg);border-radius:8px}
+.room canvas,.scope canvas{position:absolute;inset:0;width:100%;height:100%}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.seg button{min-height:36px;padding:0 10px;font-size:14px}
+.scope{background:var(--scr);border-radius:8px;position:relative;height:230px}
+.read{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:6px}
+.read div{background:var(--bg);border-radius:8px;padding:5px 10px}
+.read b{display:block;font-size:19px;font-weight:500;font-variant-numeric:tabular-nums;direction:ltr;text-align:right}
+.read span{font-size:13px;color:var(--mute)}
+.rack{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-bottom:6px;direction:ltr}
+.rack>.mod{direction:rtl}
+.rack .mod h2{color:var(--ink);font-weight:700;font-size:15px;direction:ltr;text-align:left;margin-bottom:2px}
+.rack .mod h2 small{font-weight:400;color:var(--mute);font-size:12px}
+.knobs{display:flex;flex-wrap:wrap;gap:6px 12px;justify-content:space-around;direction:ltr;user-select:none;-webkit-user-select:none}
+.kn{display:flex;flex-direction:column;align-items:center;width:96px;text-align:center;position:relative}
+.kn .nm{font-size:13px;font-weight:500;direction:ltr}
+.kn .val{font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums;direction:ltr;white-space:nowrap;min-height:1.5em}
+.knob{width:58px;height:58px;touch-action:none;cursor:ns-resize;border-radius:50%}
+.knob svg{width:100%;height:100%;display:block}
+.knob .face{fill:var(--bg);stroke:var(--mute);stroke-width:1.5}
+.knob .trk{fill:none;stroke:var(--line);stroke-width:4;stroke-linecap:round}
+.knob .arc{fill:none;stroke:var(--env);stroke-width:4;stroke-linecap:round}
+.knob .ptr{stroke:var(--ink);stroke-width:3;stroke-linecap:round}
+.cyc{display:flex;gap:8px;justify-content:center;margin-top:6px;direction:ltr}
+.cyc button{min-height:36px;font-size:14px;padding:0 12px}
+button.nm.info{font:inherit;font-size:13px;font-weight:500;min-height:0;padding:0 6px;border-radius:6px;border:1px dashed var(--mute);background:transparent;color:var(--ink);cursor:pointer;direction:ltr}
+.qi{display:inline-block;width:14px;height:14px;line-height:14px;border-radius:50%;background:var(--ink);color:var(--panel);font-size:10px;font-weight:700;text-align:center}
+.kinfo{position:absolute;top:24px;left:50%;transform:translateX(-50%);width:250px;z-index:5;direction:rtl;text-align:right;background:var(--panel);border:1px solid var(--ink);border-radius:8px;padding:8px 10px;font-size:13px;line-height:1.5;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.kinfo[hidden]{display:none}
+.man{margin-top:8px;padding:8px 10px;background:var(--bg);border-radius:8px;border:1px solid var(--env);display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center}
+.man[hidden]{display:none}.man label{grid-column:1/-1;font-size:13px}.man input{width:100%;accent-color:var(--env)}.man b{font-variant-numeric:tabular-nums;min-width:3.5em}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.tabs button{min-height:40px}
+.hint{font-size:13px;color:var(--mute);margin:0 0 12px}
+.txt{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:12px;align-items:start}
+.txt h2{color:var(--ink);font-size:18px;font-weight:700;margin:2px 0 8px}
+.txt h3{font-size:16px;font-weight:500;margin:12px 0 4px}
+.txt ol,.txt ul{margin:0;padding-inline-start:1.3em}.txt li{margin-bottom:6px}
+.txt summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px}
+.txt summary::-webkit-details-marker{display:none}
+.txt summary::before{content:'◂';color:var(--mute);font-size:14px;transition:transform .15s}
+.txt details[open]>summary::before{transform:rotate(-90deg)}
+.txt summary h2{margin:2px 0}.txt details[open]>summary{margin-bottom:8px}
+.txt details+details{margin-top:10px;padding-top:8px;border-top:1px solid var(--line)}
+.en{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+.eq{direction:ltr;text-align:center;font-size:17px;background:var(--bg);border-radius:8px;padding:6px;margin:6px 0}
+.dot{display:inline-block;width:14px;height:6px;border-radius:3px;vertical-align:middle}
+table{border-collapse:collapse;width:100%;font-size:14px}
+td,th{border-bottom:1px solid var(--line);padding:4px 6px;text-align:right;vertical-align:top}
+th{font-weight:500;color:var(--mute)}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+.vt td,.vt th{text-align:center;font-variant-numeric:tabular-nums}.vt tr.cur td{background:var(--bg);font-weight:700}
+.pop{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;z-index:20;padding:16px}.pop[hidden]{display:none}
+.pop .card{background:var(--panel);border-radius:12px;padding:16px 18px;max-width:min(900px,96vw);max-height:94vh;overflow:auto;position:relative}
+.pop h3{margin:0 0 10px;font-size:18px;font-weight:500;padding-inline-end:40px;direction:ltr;text-align:right}
+.pop .imgs{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.pop img{height:min(55vh,420px);width:auto;max-width:100%;object-fit:contain;border-radius:6px;border:1px solid var(--line);background:#fff}
+.pop .x{position:absolute;top:10px;inset-inline-end:10px;min-height:36px;padding:0 12px}
+.pop .more{display:inline-block;margin-top:12px;margin-inline-end:16px;font-size:15px}
+@media(max-width:860px){.main,.txt{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.read{grid-template-columns:1fr 1fr}}
+.doclink{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:15px;background:var(--bg)}.doclink:hover{border-color:var(--ink)}
+button:disabled{opacity:.45;cursor:default}
+.pop h3{padding-left:48px}
+@media(min-width:861px){.main{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}}
+.pop img[src*="shape"]{height:150px;align-self:center}
+.scope{height:360px}
+.kn{width:88px}
+.knob.blue .face{fill:#2f63c8;stroke:#222}.knob.blue .ptr{stroke:#fff}
+.knob.white .face{fill:#fff;stroke:#222}.knob.white .ptr{stroke:#222}
+.knobs+.knobs{margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
+.read .c1{color:#c2402a}.read .c4{color:var(--trem)}.read .c3{color:var(--vol)}
+.patchlist td{direction:ltr;text-align:left}
+.vars{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 12px}.vars span{font-size:14px;color:var(--mute)}.vars button{min-height:36px;padding:0 12px;font-size:14px;direction:ltr}
+body.t1 .x23{display:none}
+.gv{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px;font-size:14px}.gv span{color:var(--mute)}.gv button{min-height:36px;padding:0 12px;font-size:14px}
+.say{margin:0 0 12px;font-size:16px;min-height:1.6em}
+@media(min-width:861px){.main{grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr)}}
+.dia{justify-content:center}#patch{max-width:380px}
+.vt{margin-top:10px;font-size:15px}.vt td{border:2px solid transparent;border-bottom-color:var(--line)}.vt td.hi{font-weight:700}.vt td:first-child{text-align:right}.vt td.now{border-color:var(--env);background:var(--bg)}
+</style>
+</head>
+<body class="t1">
+<div class="band">
+<div class="top">
+<div>
+<h1><span class="en">EOR</span> ו־<span class="en">EOC</span></h1>
+<p class="lede">שתי יציאות של <span class="en">Maths</span> שלא מוציאות מעטפת אלא מודיעות איפה היא נמצאת. הן תמיד על <span class="en">0V</span> או על <span class="en">10V</span>, בלי שום דבר באמצע</p>
+</div>
+<div class="btns">
+<button class="go" id="kick">T-Gate</button>
+<button id="snd" aria-pressed="false">▸ הפעלת צליל</button>
+<button id="reset">↺ חזרה לערכי ההתחלה</button>
+<button id="theme" aria-pressed="false">מצב כהה</button>
+</div>
+</div>
+<div class="tabs" role="group" aria-label="חלקי הדף" id="tabs"><button data-s="1" aria-pressed="true">1 · שתי היציאות</button><button data-s="2" aria-pressed="false">2 · מה <span class="en">EOR</span> מפעיל</button><button data-s="3" aria-pressed="false">3 · מה <span class="en">EOC</span> מפעיל</button></div>
+<div class="vars x23" id="dests"><span>הכבל נכנס אל:</span><button data-d="trig">Trig in</button><button data-d="cyc">Cycle in</button></div>
+<p class="say" id="say" aria-live="polite"></p>
+<div class="main">
+<div class="mod dia"><span class="screw a"></span><span class="screw b"></span>
+<svg id="patch" direction="ltr" viewBox="0 0 320 490" role="img" aria-label="תרשים הפאץ'. רשימת הכבלים מופיעה למטה, תחת הפאץ'.">
+<g class="lk" data-part="maths"><title>תמונה מהמודול</title>
+<rect x="20" y="30" width="280" height="361" rx="4" fill="#dcdcd8" stroke="#9a9a95"/>
+<text x="160" y="58" text-anchor="middle" font-size="22" font-weight="700" fill="#2a2a2a" letter-spacing="2">MATHS</text>
+<g id="mFace"></g>
+<!-- every jack labelled as on the real Maths panel -->
+<g fill="#333" font-size="7">
+<g text-anchor="middle"><text x="38" y="59">IN</text><text x="71" y="59">TRIG</text><text x="249" y="59">TRIG</text><text x="281" y="59">IN</text>
+<text x="118" y="95">IN 2</text><text x="198" y="95">IN 3</text>
+<text x="38" y="368">EOR</text><text x="72" y="368">UNITY</text><text x="247" y="368">UNITY</text><text x="281" y="368">EOC</text>
+<text x="102" y="286" font-size="7.5">CH1</text><text x="217" y="286" font-size="7.5">CH4</text>
+<text x="127" y="337" font-weight="700">OR</text><text x="159" y="337" font-weight="700">SUM</text><text x="191" y="337" font-weight="700">INV</text></g>
+<g text-anchor="start"><text x="50" y="175">RISE</text><text x="57" y="207">BOTH</text><text x="50" y="239">FALL</text><text x="59" y="275">CYCLE</text></g>
+<g text-anchor="end"><text x="269" y="175">RISE</text><text x="262" y="207">BOTH</text><text x="269" y="239">FALL</text><text x="260" y="275">CYCLE</text></g>
+</g>
+<g font-size="9" font-weight="700" fill="#333" text-anchor="middle"><text x="110" y="301">1</text><text x="144" y="301">2</text><text x="176" y="301">3</text><text x="208" y="301">4</text></g>
+</g>
+<g id="brains" role="button" tabindex="0" aria-label="T-Gate" style="cursor:pointer"><title>לחיצה שולחת טריגר</title>
+<rect x="20" y="405" width="140" height="75" rx="4" fill="#dcdcd8" stroke="#9a9a95"/>
+<text x="90" y="422" text-anchor="middle" font-size="11" font-weight="700" fill="#2a2a2a" letter-spacing="1">BRAINS</text>
+<rect id="tg" x="38" y="430" width="44" height="34" rx="6" fill="#e0a43c" stroke="#7a5a1e"/><text x="60" y="450" text-anchor="middle" font-size="8.5" font-weight="700" fill="#222">T-GATE</text>
+<text x="125" y="468" text-anchor="middle" font-size="7.5" fill="#333">GATE</text>
+<circle cx="125" cy="448" r="8" fill="#bdbdb8" stroke="#555"/><circle cx="125" cy="448" r="4" fill="#111"/>
+</g>
+<g fill="none" stroke-linecap="round" stroke-width="5" pointer-events="none">
+<path id="cT1" d="M125 448C70 400 8 400 8 230S20 40 71 75" stroke="#2fa6c9"/>
+<path id="cT4" d="M125 448C330 480 330 110 249 75" stroke="#2fa6c9"/>
+<path id="cR" stroke="#1fae4a"/>
+<path id="cC" stroke="#e0a43c"/>
+</g>
+<g font-size="13" font-weight="500" direction="ltr"><text id="vR" x="185" y="440"></text><text id="vC" x="185" y="462"></text></g>
+</svg>
+</div>
+<div class="side">
+<div class="mod"><span class="screw a"></span><span class="screw b"></span>
+<h2>צג: שמונה השניות האחרונות</h2>
+<div class="scope"><canvas id="scope"></canvas></div>
+<div class="gv" id="gv"><span>להציג על המעטפת:</span><button data-g="r" aria-pressed="true">EOR</button><button data-g="c" aria-pressed="true">EOC</button></div>
+<table class="vt" id="states">
+<tr><th></th><th>מנוחה</th><th>עלייה</th><th>ירידה</th></tr>
+<tr id="tR"><td><span class="en">EOR</span> · ערוץ 1</td><td><span class="en">0V</span></td><td><span class="en">0V</span></td><td class="hi"><span class="en">10V</span></td></tr>
+<tr id="tC"><td><span class="en">EOC</span> · ערוץ 4</td><td class="hi"><span class="en">10V</span></td><td class="hi"><span class="en">10V</span></td><td><span class="en">0V</span></td></tr>
+</table>
+<p class="note">המסגרת מסמנת איפה כל ערוץ נמצא עכשיו.</p>
+</div>
+</div>
+</div>
+<div class="rack">
+<div class="mod"><span class="screw a"></span><span class="screw b"></span><h2>Maths CH1 <small>· EOR</small></h2><div class="knobs" id="kCH1"></div><div class="cyc"><button id="y1" aria-pressed="false">Cycle</button></div></div>
+<div class="mod"><span class="screw a"></span><span class="screw b"></span><h2>Maths CH4 <small>· EOC</small></h2><div class="knobs" id="kCH4"></div><div class="cyc"><button id="y4" aria-pressed="false">Cycle</button></div></div>
+</div>
+<p class="hint">גוררים כפתור למעלה או למטה (או גלגלת, או חיצים במקלדת). לחיצה כפולה מחזירה לערך ההתחלה. מקש רווח שולח טריגר. לחיצה על <span class="en">Maths</span> בתרשים פותחת תמונה שלו. בצליל, ערוץ 1 הוא התו הנמוך וערוץ 4 הגבוה.</p>
+<div class="txt"><div class="mod"><span class="screw a"></span><span class="screw b"></span>
+<details><summary><h2>איך זה עובד</h2></summary>
+<ol>
+<li><b><span class="en">EOR</span>, End of Rise, בערוץ 1.</b> במנוחה היציאה על <span class="en">0V</span>. כשהעלייה מגיעה לשיא היא קופצת ל־<span class="en">10V</span>, ונשארת שם לאורך כל הירידה.</li>
+<li><b><span class="en">EOC</span>, End of Cycle, בערוץ 4.</b> במנוחה היציאה דווקא על <span class="en">10V</span>, והיא נשארת שם גם בזמן העלייה. בתחילת הירידה היא יורדת ל־<span class="en">0V</span>, וכשהירידה נגמרת היא קופצת חזרה ל־<span class="en">10V</span>.</li>
+<li><b>הן הפוכות זו לזו.</b> אם שני הערוצים מציירים אותה מעטפת, תמיד אחת גבוהה והשנייה נמוכה. רואים את זה בטאב 1.</li>
+<li><b>הכפתורים קובעים את הרוחב.</b> ה־<span class="en">EOR</span> גבוה בדיוק כמו משך ה־<span class="en">Fall</span>. ה־<span class="en">EOC</span> נמוך בדיוק כמו משך ה־<span class="en">Fall</span>.</li>
+<li><b>לכל ערוץ יש רק אחת.</b> לערוץ 1 אין <span class="en">EOC</span>, ולערוץ 4 אין <span class="en">EOR</span>. לכן ההודעה שצריך קובעת איזה ערוץ מתחיל.</li>
+</ol>
+</details>
+<details><summary><h2><span class="en">Trig</span> או <span class="en">Cycle</span></h2></summary>
+<ul>
+<li><b><span class="en">Trig in</span> מגיב לקפיצה.</b> הוא מפעיל מעטפת אחת ברגע שהמתח עולה. לא משנה לו כמה זמן המתח נשאר גבוה.</li>
+<li><b><span class="en">Cycle in</span> מגיב למצב.</b> כל זמן שהמתח גבוה הערוץ חוזר על עצמו. כשהמתח יורד הוא מסיים את המחזור ונעצר.</li>
+</ul>
+<table>
+<tr><th></th><th><span class="en">Trig in</span></th><th><span class="en">Cycle in</span></th></tr>
+<tr><td><span class="en">EOR → CH4</span></td><td>מעטפת אחת, בשיא של ערוץ 1. ה־<span class="en">Rise</span> של ערוץ 1 קובע את ההשהיה.</td><td>חזרות לאורך הירידה של ערוץ 1. במנוחה שקט.</td></tr>
+<tr><td><span class="en">EOC → CH1</span></td><td>מעטפת אחת, אחרי שערוץ 4 סיים. צליל, ומיד אחריו צליל שני.</td><td>חזרות כל הזמן, גם במנוחה. הן נעצרות רק כשערוץ 4 יורד.</td></tr>
+</table>
+<p class="note">זאת הטעות הנפוצה: מחברים <span class="en">EOC</span> ל־<span class="en">Cycle in</span> ומצפים לשקט עד הטריגר, אבל ה־<span class="en">EOC</span> גבוה במנוחה והערוץ השני רץ מיד.</p>
+</details>
+<details><summary><h2>הפאץ'</h2></summary>
+<table class="patchlist" dir="ltr" id="cables"></table>
+<p class="note">ה־<span class="en">Response</span> על <span class="en">Linear</span> בשני הערוצים. כדי לשמוע את זה על המערכת מחברים את ה־<span class="en">Unity out</span> של הערוץ ל־<span class="en">Ctrl</span> של <span class="en">Optomix</span>.</p>
+</details>
+<details><summary><h2>נסו</h2></summary>
+<ul>
+<li><b>ניחוש:</b> כבו את <span class="en">EOR</span> ואת <span class="en">EOC</span> מתחת לצג, שלחו <span class="en">T-Gate</span>, ונסו לומר מתי כל אחת גבוהה. אחר כך הציגו אותן ובדקו.</li>
+<li><b>דופק:</b> בטאב 1 הדליקו <span class="en">Cycle</span> בשני הערוצים. ה־<span class="en">EOR</span> וה־<span class="en">EOC</span> נעשים גלים מרובעים. מה עושה ה־<span class="en">Rise</span> לכל אחד מהם, ומה עושה ה־<span class="en">Fall</span>?</li>
+<li><b>השהיה:</b> בטאב 2, <span class="en">Trig in</span>, האריכו את ה־<span class="en">Rise</span> של ערוץ 1. ערוץ 4 מתחיל מאוחר יותר.</li>
+<li><b>כמה חזרות:</b> בטאב 2, <span class="en">Cycle in</span>, שנו את ה־<span class="en">Fall</span> של ערוץ 1 וספרו כמה פעמים ערוץ 4 חוזר.</li>
+<li><b>מי שותק מתי:</b> בטאב 3, <span class="en">Cycle in</span>, אל תלחצו על כלום. למה ערוץ 1 כבר רץ?</li>
+</ul>
+</details>
+</div><div class="mod"><span class="screw a"></span><span class="screw b"></span>
+<h2>איפה משתמשים בזה</h2>
+<ul>
+<li><a href="maths-bouncing-ball.html#eor">כדורים מקפצים</a>: <span class="en">EOR</span> אל <span class="en">Cycle in</span>. הכדור קופץ כל עוד ערוץ 1 יורד.</li>
+<li><a href="maths-question-answer.html">שאלה ותשובה</a>: שתיהן אל <span class="en">Trig in</span>. כל ערוץ מפעיל את השני, וזה חוזר בלולאה.</li>
+<li><a href="maths-create-shape.html">צור צורה</a>: <span class="en">EOC</span> אל <span class="en">Trig in</span>. ההיפוך מתחיל כשהצליל נגמר.</li>
+<li><a href="peg-bouncing-ball.html#eor">כדורים מקפצים במערכת הגדולה</a>: ל־<span class="en">PEG</span> יש <span class="en">EOR</span>, ובמקום <span class="en">EOC</span> יש לו <span class="en">EOF</span>.</li>
+</ul>
+</div></div>
+</div>
+<div id="pop" class="pop" hidden><div class="card" role="dialog" aria-modal="true" aria-labelledby="popT"><button class="x" id="popX" aria-label="סגירה">✕</button><h3 id="popT"></h3><div class="imgs" id="popI"></div></div></div>
+<script>
+{
+const $=id=>document.getElementById(id),clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+const P={};let tab=1,dest='trig';
+// Knob scale shared with maths-create-shape.html
+const T=p=>.001*Math.pow(10,1.83*p+3.96*p*p),iT=s=>(-1.83+Math.sqrt(3.3489+15.84*Math.log10(s/.001)))/7.92;
+const FULL=8,WIN=8;
+
+// ---------- Maths: st 0 = rest, 1 = rise, 2 = fall ----------
+const mk=(r,f)=>({st:0,ph:0,btn:false,gate:false,
+  trig(){if(this.st!==1)this.st=1},                      // re-triggers during the fall, not during the rise
+  step(dt){if(this.st===0&&(this.btn||this.gate))this.st=1;
+    if(this.st===1){this.ph+=dt/T(P[r]);if(this.ph>=1){this.ph=1;this.st=2}}
+    else if(this.st===2){this.ph-=dt/T(P[f]);if(this.ph<=0){this.ph=0;this.st=this.btn||this.gate?1:0}}}});
+const M1=mk('r1','f1'),M4=mk('r4','f4');
+let eor=false,eoc=true,tgl=0;
+// EOR (CH1): low at rest, high during the fall. EOC (CH4): high at rest and during the rise, low during the fall.
+// Maths manual v2.6: both "goes high at the end of..." and the default levels; the widths follow its Pulse/Clock patch.
+function control(dt){
+  M4.gate=tab===2&&dest==='cyc'&&eor;M1.gate=tab===3&&dest==='cyc'&&eoc;
+  M1.step(dt);M4.step(dt);
+  const r=M1.st===2,c=M4.st!==2;
+  if(r&&!eor){ping(0);if(tab===2&&dest==='trig')M4.trig()}
+  if(c&&!eoc){ping(1);if(tab===3&&dest==='trig')M1.trig()}
+  eor=r;eoc=c;if(r)seen.r=1;if(!c)seen.c=0;tgl*=Math.exp(-dt/.15)}
+function tgate(){tgl=1;if(tab!==3)M1.trig();if(tab!==2)M4.trig()}
+
+// ---------- sound: CH1 = low note, CH4 = high note ----------
+let ctx=null,on=false,master,hist=[],simT=0,cnt=0,last=null,a1=0,a4=0,p1=0,p4=0;const pg=[0,0],pp=[0,0];
+function ping(i){if(tab===1)pg[i]=1}                     // tab 1 only: a short click when an output jumps up
+const TAU=2*Math.PI;
+const seen={r:0,c:1};                                    // latched between samples, so that a 1 ms pulse is not lost
+function push(){hist.push({t:simT,e1:M1.ph,e4:M4.ph,s1:M1.st,s4:M4.st,...seen});seen.r=eor?1:0;seen.c=eoc?1:0;if(hist.length>9000)hist.splice(0,3000)}
+function process(e){const L=e.outputBuffer.getChannelData(0),dt=1/ctx.sampleRate,k=1-Math.exp(-dt/.003);
+  for(let n=0;n<L.length;n++){if((n&7)===0)control(dt*8);
+    a1+=(M1.ph-a1)*k;a4+=(M4.ph-a4)*k;p1=(p1+220*dt)%1;p4=(p4+330*dt)%1;
+    let y=.2*a1*a1*(Math.sin(TAU*p1)+.3*Math.sin(TAU*2*p1))+.16*a4*a4*(Math.sin(TAU*p4)+.3*Math.sin(TAU*2*p4));
+    for(let i=0;i<2;i++)if(pg[i]>.001){pp[i]=(pp[i]+(i?1320:1760)*dt)%1;y+=.12*pg[i]*Math.sin(TAU*pp[i]);pg[i]*=Math.exp(-dt/.03)}
+    L[n]=y;simT+=dt;if(++cnt>=ctx.sampleRate/400){cnt=0;push()}}}
+function init(){if(ctx)return true;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;
+  ctx=new AC();const node=ctx.createScriptProcessor(1024,0,1);node.onaudioprocess=process;window._keep=node;
+  master=ctx.createGain();master.gain.value=0;node.connect(master);master.connect(ctx.destination);return true}
+function setSound(v){if(!init())return;on=v;if(on)ctx.resume().catch(()=>{});else setTimeout(()=>{if(!on)ctx.suspend()},200);master.gain.setTargetAtTime(on?1:0,ctx.currentTime,.03);
+  $('snd').setAttribute('aria-pressed',on);$('snd').textContent=on?'■ כיבוי צליל':'▸ הפעלת צליל'}
+$('snd').onclick=()=>setSound(!on);
+function simulate(now){if(last===null){last=now;return}const d=Math.min(.1,(now-last)/1000);last=now;
+  const N=Math.ceil(d/.0005);for(let i=0;i<N;i++){control(d/N);simT+=d/N;if(++cnt>=5){cnt=0;push()}}}
+$('kick').onclick=$('brains').onclick=tgate;
+$('brains').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();tgate()}};
+addEventListener('keydown',e=>{if(e.key===' '&&!e.repeat&&$('pop').hidden&&!(e.target.closest&&e.target.closest('button,summary,a'))){e.preventDefault();tgate()}});
+
+// ---------- knobs ----------
+const sec=t=>t<.1?(t*1000).toFixed(t<.01?1:0)+' ms':t.toFixed(t<10?2:0)+' s',tm=v=>Math.round(v*100)+'% · '+sec(T(v));
+const DEFS={1:{r1:1.2,f1:1.8,r4:1.2,f4:1.8},2:{r1:1.2,f1:2,r4:.03,f4:.3},3:{r1:.03,f1:.3,r4:1.2,f4:2}};
+for(const t in DEFS)for(const k in DEFS[t])DEFS[t][k]=iT(DEFS[t][k]);
+const store={1:{...DEFS[1]},2:{...DEFS[2]},3:{...DEFS[3]}};
+const ARC=(a0,a1)=>{const p=a=>[29+22*Math.sin(a*Math.PI/180),29-22*Math.cos(a*Math.PI/180)],[x0,y0]=p(a0),[x1,y1]=p(a1);return`M${x0} ${y0}A22 22 0 ${Math.abs(a1-a0)>180?1:0} 1 ${x1} ${y1}`};
+const knobs={};
+for(const[box,k,name]of[['kCH1','r1','Rise'],['kCH1','f1','Fall'],['kCH4','r4','Rise'],['kCH4','f4','Fall']]){
+  const w=document.createElement('div');w.className='kn';
+  w.innerHTML=`<div class="nm">${name}</div><div class="knob blue" tabindex="0" role="slider" aria-label="Maths ${box.slice(1)} ${name}" aria-valuemin="0" aria-valuemax="100"><svg viewBox="0 0 58 58"><path class="trk" d="${ARC(-150,150)}"/><path class="arc"/><circle class="face" cx="29" cy="29" r="16"/><line class="ptr" x1="29" y1="29" x2="29" y2="15"/></svg></div><div class="val"></div>`;
+  $(box).appendChild(w);
+  const el=w.querySelector('.knob'),arc=w.querySelector('.arc'),ptr=w.querySelector('.ptr'),val=w.querySelector('.val');
+  const set=knobs[k]=v=>{P[k]=v=clamp(v,0,1);const a=-150+300*v;ptr.setAttribute('transform',`rotate(${a} 29 29)`);arc.setAttribute('d',v<.002?'':ARC(-150,a));
+    val.textContent=tm(v);el.setAttribute('aria-valuenow',Math.round(v*100));el.setAttribute('aria-valuetext',tm(v));
+    const f=$('fk_'+k);if(f)f.setAttribute('transform',`rotate(${a} ${f.dataset.c})`)};
+  let y0=null,v0=0;
+  el.addEventListener('pointerdown',e=>{y0=e.clientY;v0=P[k];el.setPointerCapture(e.pointerId);el.focus();e.preventDefault()});
+  el.addEventListener('pointermove',e=>{if(y0!==null)set(v0+(y0-e.clientY)/(e.shiftKey?1200:180))});
+  el.addEventListener('pointerup',()=>y0=null);el.addEventListener('pointercancel',()=>y0=null);
+  el.addEventListener('wheel',e=>{e.preventDefault();set(P[k]-Math.sign(e.deltaY)*(e.shiftKey?.002:.01))},{passive:false});
+  el.addEventListener('dblclick',()=>set(DEFS[tab][k]));
+  el.addEventListener('keydown',e=>{const s={ArrowUp:.01,ArrowRight:.01,ArrowDown:-.01,ArrowLeft:-.01,PageUp:.1,PageDown:-.1,Home:-1,End:1}[e.key];if(s){e.preventDefault();set(P[k]+s)}});
+}
+for(const[id,m]of[['y1',M1],['y4',M4]])$(id).onclick=()=>{m.btn=!m.btn;$(id).setAttribute('aria-pressed',m.btn)};
+
+// ---------- faceplate (coordinates as in maths-bouncing-ball.html) ----------
+{let h='';const knob=(x,y,r,col,k)=>h+=`<circle cx="${x}" cy="${y}" r="${r}" fill="${col}" stroke="#222" stroke-width="1.2"/><line ${k?`id="fk_${k}" data-c="${x} ${y}"`:x===159?'':`transform="rotate(-51 ${x} ${y})"`} x1="${x}" y1="${y}" x2="${x}" y2="${y-r+2}" stroke="${col==='#fff'?'#222':'#fff'}" stroke-width="2.4" stroke-linecap="round"/>`,BL='#2f63c8';
+ for(const[x,y]of[[38,74],[71,75],[118,74],[198,74],[249,75],[281,74],[38,172],[45,204],[38,236],[47,272],[281,172],[274,204],[281,236],[272,272],[110,316],[144,316],[176,316],[208,316],[38,350],[72,350],[127,350],[159,350],[191,350],[247,350],[281,350]])h+=`<circle cx="${x}" cy="${y}" r="8" fill="#bdbdb8" stroke="#555"/><circle cx="${x}" cy="${y}" r="4" fill="#111"/>`;
+ for(const[x,i]of[[35,1],[281,4]])h+=`<circle cx="${x}" cy="119" r="9" fill="#222"/><circle id="ly${i}" cx="${x}" cy="119" r="4" fill="#ff3030"/>`;
+ h+='<circle id="led1" cx="56" cy="90" r="3.5" fill="#1fae4a"/><circle id="led4" cx="265" cy="90" r="3.5" fill="#1fae4a"/><circle id="ledR" cx="55" cy="336" r="4" fill="#ffb400" stroke="#8a6a10" stroke-width=".7"/><circle id="ledC" cx="264" cy="336" r="4" fill="#ffb400" stroke="#8a6a10" stroke-width=".7"/>';
+ knob(102,123,15,BL,'r1');knob(102,186,15,BL,'f1');knob(102,254,15,BL);knob(217,123,15,BL,'r4');knob(217,186,15,BL,'f4');knob(217,254,15,BL);
+ for(const y of[91,149,204,259])knob(159,y,12,'#fff');$('mFace').innerHTML=h}
+
+// ---------- scope: envelope lanes and output lanes, phases of the source channel shaded ----------
+const sc=$('scope'),sx=sc.getContext('2d');
+new ResizeObserver(()=>{const d=devicePixelRatio||1;sc.width=sc.clientWidth*d;sc.height=sc.clientHeight*d;sx.setTransform(d,0,0,d,0,0)}).observe(sc);
+const E1=['e1','CH1','#ff8a6e'],E4=['e4','CH4','#b3a9ff'],GR=['r','EOR','#4fdc7f'],GC=['c','EOC','#ffc55c'],vis={r:true,c:true};
+const LANES={1:[[E1,GR],[E4,GC]],2:[[E1,GR],[E4]],3:[[E4,GC],[E1]]};   // envelope + the output drawn on top of it
+const PH=[['מנוחה','rgba(255,255,255,.05)','#b9c4be'],['עלייה','rgba(95,170,240,.20)','#9fd0ff'],['ירידה','rgba(226,85,58,.20)','#ffab98']];
+function bands(pts,X,k,y,h){let j=0;while(j<pts.length){const c=pts[j][k],s=j;while(j<pts.length&&pts[j][k]===c)j++;const x0=Math.max(0,X(pts[s].t)),x1=X(pts[Math.min(j,pts.length-1)].t),n=PH[c];
+  sx.fillStyle=n[1];sx.fillRect(x0,y,x1-x0,h);const m=Math.min((x0+x1)/2,X(simT)-74);if(x1-x0>44&&m-x0>20){sx.fillStyle=n[2];sx.font='500 13px Rubik,sans-serif';sx.textAlign='center';sx.direction='rtl';sx.fillText(n[0],m,y+15)}}}
+function lab(t,col,y,right){sx.font='500 13px Rubik,sans-serif';sx.direction='ltr';sx.textAlign='left';const tw=sx.measureText(t).width,x=right?right-tw-8:8;sx.fillStyle='rgba(8,17,13,.85)';sx.fillRect(x-4,y-12,tw+8,17);sx.fillStyle=col;sx.fillText(t,x,y)}
+function drawScope(){const w=sc.clientWidth,H=sc.clientHeight;if(!w)return;sx.clearRect(0,0,w,H);if(hist.length<2)return;
+  const L=LANES[tab],t0=simT-WIN,X=t=>(t-t0)/WIN*w,h=H/2;let i0=hist.length-1;while(i0>0&&hist[i0].t>t0)i0--;const pts=hist.slice(i0);
+  if(tab===1){bands(pts,X,'s1',0,h);bands(pts,X,'s4',h,h)}else bands(pts,X,tab===2?'s1':'s4',0,H);
+  L.forEach(([env,g],i)=>{const y=i*h,bot=y+h-12,hh=h-50;                                  // the output is drawn a little taller: 10V against 8V
+    sx.strokeStyle='rgba(160,200,180,.22)';sx.lineWidth=1;sx.beginPath();sx.moveTo(0,y+h-.5);sx.lineTo(w,y+h-.5);sx.stroke();
+    const line=([k,,col],a,lw,sq)=>{sx.strokeStyle=col;sx.lineWidth=lw;sx.beginPath();pts.forEach((p,n)=>{const x=X(p.t),v=bot-p[k]*a;if(!n)return sx.moveTo(x,v);if(sq&&p[k]!==pts[n-1][k])sx.lineTo(x,bot-pts[n-1][k]*a);sx.lineTo(x,v)});sx.stroke()};
+    line(env,hh,2.6);lab(env[1],env[2],y+16);
+    if(g&&vis[g[0]]){line(g,hh+12,2,true);lab(g[1],g[2],y+16,w)}})}
+
+// ---------- texts ----------
+const E=s=>`<span class="en">${s}</span>`;
+const SAY={'1':`לחצו על ${E('T-Gate')}. שני הערוצים מציירים אותה מעטפת, ושתי היציאות הפוכות: ${E('EOR')} גבוה רק בירידה, ${E('EOC')} נמוך רק בירידה.`,
+ '2trig':`ערוץ 1 עולה, ובשיא ה־${E('EOR')} קופץ ומפעיל את ערוץ 4 פעם אחת.`,
+ '2cyc':`ערוץ 4 חוזר על עצמו כל עוד ה־${E('EOR')} גבוה, כלומר לאורך כל הירידה של ערוץ 1. במנוחה הוא שותק.`,
+ '3trig':`ערוץ 4 עולה ויורד, וכשהוא מסיים ה־${E('EOC')} קופץ ומפעיל את ערוץ 1 פעם אחת. במנוחה ה־${E('EOC')} גבוה אבל לא קורה כלום, כי ${E('Trig in')} מגיב רק לקפיצה.`,
+ '3cyc':`ערוץ 1 רץ כבר במנוחה, כי ה־${E('EOC')} גבוה. לחצו על ${E('T-Gate')}: הוא ממשיך גם בזמן העלייה של ערוץ 4, ונעצר רק בירידה.`};
+const TR='M38 350C44 430 316 430 316 250S290 90 249 75',CR='M38 350C44 430 330 420 272 272',TC='M281 350C278 415 8 430 8 230S20 40 71 75',CC='M281 350C278 425 -8 425 47 272';
+for(const b of document.querySelectorAll('#gv button'))b.onclick=()=>{const g=b.dataset.g;vis[g]=!vis[g];b.setAttribute('aria-pressed',vis[g])};
+const show=(id,v)=>$(id).style.display=v?'':'none';
+function ui(){document.body.className='t'+tab;const cy=dest==='cyc';
+  for(const b of document.querySelectorAll('#tabs button'))b.setAttribute('aria-pressed',+b.dataset.s===tab);
+  for(const b of document.querySelectorAll('#dests button'))b.setAttribute('aria-pressed',b.dataset.d===dest);
+  for(const b of document.querySelectorAll('#gv button'))b.style.display=tab===1||(tab===2)===(b.dataset.g==='r')?'':'none';
+  $('say').innerHTML=SAY[tab===1?'1':tab+dest];
+  show('cT1',tab!==3);show('cT4',tab!==2);show('cR',tab===2);show('cC',tab===3);$('cR').setAttribute('d',cy?CR:TR);$('cC').setAttribute('d',cy?CC:TC);
+  const j=cy?'Cycle in':'Trig in';
+  $('cables').innerHTML=(tab===1?['Brains T-Gate out → Maths ch 1 Trig in','Brains T-Gate out (mult) → Maths ch 4 Trig in']:tab===2?['Brains T-Gate out → Maths ch 1 Trig in','Maths ch 1 EOR out → Maths ch 4 '+j]:['Brains T-Gate out → Maths ch 4 Trig in','Maths ch 4 EOC out → Maths ch 1 '+j]).map(c=>`<tr><td>${c}</td></tr>`).join('')}
+function clear(){for(const m of[M1,M4]){m.st=0;m.ph=0;m.btn=m.gate=false}eor=false;eoc=true;seen.r=0;seen.c=1;hist=[];for(const y of['y1','y4'])$(y).setAttribute('aria-pressed',false)}
+function setTab(n){if(P.r1!==undefined)store[tab]={...P};tab=n;for(const k in store[n])knobs[k](store[n][k]);clear();ui()}
+for(const b of document.querySelectorAll('#tabs button'))b.onclick=()=>{if(+b.dataset.s!==tab)setTab(+b.dataset.s)};
+for(const b of document.querySelectorAll('#dests button'))b.onclick=()=>{dest=b.dataset.d;clear();ui()};
+$('reset').onclick=()=>{for(const k in DEFS[tab])knobs[k](DEFS[tab][k]);clear();ui()};
+
+// ---------- loop ----------
+const op=(id,x)=>$(id).setAttribute('stroke-opacity',(.4+.6*x).toFixed(2)),fo=(id,x)=>$(id).setAttribute('fill-opacity',(.12+.88*x).toFixed(2));
+function tick(now){
+  if(on&&ctx.state==='running')last=null;else simulate(now);
+  drawScope();
+  for(const[id,m]of[['tR',M1],['tC',M4]])[...$(id).children].forEach((c,i)=>c.classList.toggle('now',i===m.st+1));
+  $('vR').textContent='EOR '+(eor?'10V':'0V');$('vC').textContent='EOC '+(eoc?'10V':'0V');$('vR').setAttribute('fill',eor?'#1c9a43':'var(--mute)');$('vC').setAttribute('fill',eoc?'#b9770f':'var(--mute)');
+  op('cR',eor?1:0);op('cC',eoc?1:0);op('cT1',tgl);op('cT4',tgl);fo('ledR',eor?1:0);fo('ledC',eoc?1:0);fo('led1',M1.ph);fo('led4',M4.ph);
+  fo('ly1',M1.btn||M1.gate?1:0);fo('ly4',M4.btn||M4.gate?1:0);$('tg').setAttribute('fill',tgl>.2?'#fff2c4':'#e0a43c');
+  requestAnimationFrame(tick)}
+
+// ---------- module picture ----------
+function closePop(){$('pop').hidden=true}
+document.querySelector('#patch .lk').addEventListener('click',()=>{$('popT').textContent='Maths';const i=new Image();i.src='img/maths_full.jpg';i.alt='Maths';$('popI').replaceChildren(i);$('pop').hidden=false;$('popX').focus()});
+$('popX').onclick=closePop;$('pop').addEventListener('click',e=>{if(e.target.id==='pop')closePop()});addEventListener('keydown',e=>{if(e.key==='Escape')closePop()});
+
+// ---------- theme: light by default, even when the browser is dark ----------
+function applyTheme(t){document.documentElement.setAttribute('data-theme',t);const b=$('theme');b.setAttribute('aria-pressed',t==='dark');b.textContent=t==='dark'?'מצב בהיר':'מצב כהה';try{localStorage.setItem('theme',t)}catch(e){}}
+{let t='light';try{t=localStorage.getItem('theme')||'light'}catch(e){}applyTheme(t)}
+$('theme').onclick=()=>applyTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark');
+
+setTab({'#eor':2,'#eoc':3}[location.hash]||1);requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>
