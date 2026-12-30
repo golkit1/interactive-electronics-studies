@@ -117,7 +117,7 @@ body.t1 .x23{display:none}
 .red .knob .face{fill:#d8232f;stroke:#222}.blue .knob .face{fill:#5bbbe8;stroke:#222}.red .knob .ptr{stroke:#fff}.blue .knob .ptr{stroke:#111}
 #kick{touch-action:none;user-select:none;-webkit-user-select:none}.vars .grp+span{margin-inline-start:10px}
 .scope{height:420px}
-.tabs[hidden]{display:none}
+.tabs[hidden],.vars[hidden]{display:none}
 </style>
 </head>
 <body class="t1">
@@ -137,7 +137,8 @@ body.t1 .x23{display:none}
 </div>
 <!-- tabs 2-4 are hidden for now: remove "hidden" to bring them (and #eor / #eof / #halfr) back -->
 <div class="tabs" role="group" aria-label="חלקי הדף" id="tabs" hidden><button data-s="1" aria-pressed="true">1 · שלוש היציאות</button><button data-s="2" aria-pressed="false">2 · מה <span class="en">EOR</span> מפעיל</button><button data-s="3" aria-pressed="false">3 · מה <span class="en">EOF</span> מפעיל</button><button data-s="4" aria-pressed="false">4 · מה <span class="en">Half-R</span> מפעיל</button></div>
-<div class="vars"><span class="x23">הכבל נכנס אל:</span><span class="x23 grp" id="dests"><button data-go data-d="async">Async in</button><button data-go data-d="qnt">QNT in</button></span><span>היציאות מוציאות:</span><span class="grp" id="kinds"><button data-go data-k="gate">Gate</button><button data-go data-k="trig">Trigger</button></span></div>
+<!-- input and Gate / Trigger choice, hidden for now together with tabs 2-4: remove "hidden" to bring it back -->
+<div class="vars" hidden><span class="x23">הכבל נכנס אל:</span><span class="x23 grp" id="dests"><button data-go data-d="async">Async in</button><button data-go data-d="qnt">QNT in</button></span><span>היציאות מוציאות:</span><span class="grp" id="kinds"><button data-go data-k="gate">Gate</button><button data-go data-k="trig">Trigger</button></span></div>
 <p class="say" id="say" aria-live="polite"></p>
 <div class="main">
 <div class="mod dia"><span class="screw a"></span><span class="screw b"></span>
@@ -185,6 +186,7 @@ body.t1 .x23{display:none}
 </table>
 <p class="note">ככה המודול יוצא מהמפעל. אם יציאה לא מתנהגת כמו בדף, ייתכן שמישהו שינה אותה ב־<span class="en">System Mode</span>, וההגדרה נשמרת גם אחרי כיבוי.</p>
 <h3><span class="en">System Mode</span></h3>
+<p>כאן מחליפים מה כל יציאה עושה. אפשר גם לבחור שהיא תשלח רק פולס קצר ברגע שהיא עולה (<span class="en">trigger</span>), במקום להישאר גבוהה (<span class="en">gate</span>).</p>
 <ol>
 <li>מחזיקים את <span class="en">Ping</span> של הערוץ חמש שניות, עד שהאורות מהבהבים, ועוזבים. ה־<span class="en">Ping</span> נמחק בדרך.</li>
 <li>מקישים על <span class="en">Ping</span> עד שנדלקת הנורה של היציאה שרוצים לשנות.</li>
@@ -200,19 +202,18 @@ body.t1 .x23{display:none}
 </table>
 <p class="note"><span class="en">Tap clock</span> הופך את <span class="en">EOF</span> לשעון קבוע בקצב שהקשתם, בלי קשר למעטפת.</p>
 </details>
-<details><summary><h2><span class="en">Async</span> או <span class="en">QNT</span>, <span class="en">Gate</span> או <span class="en">Trigger</span></h2></summary>
+<details><summary><h2>לאן מחברים: <span class="en">Async</span> או <span class="en">QNT</span></h2></summary>
 <ul>
 <li><b><span class="en">Async in</span></b> מפעיל מעטפת אחת מיד. אם השער נשאר גבוה, המעטפת נשארת למעלה ויורדת רק כשהוא נגמר.</li>
 <li><b><span class="en">QNT in</span></b> מחכה לפעימת ה־<span class="en">Ping</span> הבאה. אם השער נשאר גבוה, המעטפת חוזרת על עצמה.</li>
-<li><b><span class="en">Trigger</span></b> הוא פולס של 4 אלפיות שנייה ברגע שהיציאה עולה. הוא תמיד מפעיל מעטפת אחת. זו הגדרה ב־<span class="en">System Mode</span>.</li>
 </ul>
 <table>
-<tr><th><span class="en">Gate</span></th><th><span class="en">Async in</span></th><th><span class="en">QNT in</span></th></tr>
+<tr><th></th><th><span class="en">Async in</span></th><th><span class="en">QNT in</span></th></tr>
 <tr><td><span class="en">EOR</span></td><td>עולה בשיא של האדום ונשאר למעלה לאורך הירידה שלו</td><td>חוזר לאורך הירידה, שקט במנוחה</td></tr>
 <tr><td><span class="en">EOF</span></td><td>למעלה כל הזמן, גם במנוחה. יורד רק כשהאדום יורד</td><td>חוזר כל הזמן, נעצר כשהאדום יורד</td></tr>
 <tr><td><span class="en">Half-R</span></td><td>עולה באמצע העלייה ויורד מאמצע הירידה</td><td>חוזר לאורך חצי מהמעטפת, באמצע שלה</td></tr>
 </table>
-<p class="note">זאת הטעות הנפוצה: מחברים <span class="en">EOF</span> ומצפים לשקט עד הטריגר, אבל <span class="en">EOF</span> גבוהה במנוחה. כדי שהכחול יתחיל רק אחרי שהאדום סיים, מעבירים את <span class="en">EOF</span> ל־<span class="en">Trigger</span>.</p>
+<p class="note">זאת הטעות הנפוצה: מחברים <span class="en">EOF</span> ומצפים לשקט עד הטריגר, אבל <span class="en">EOF</span> גבוהה במנוחה. כדי שהכחול יתחיל רק אחרי שהאדום סיים, מגדירים ב־<span class="en">System Mode</span> שהיא תשלח פולס קצר.</p>
 </details>
 <details><summary><h2>הפאץ'</h2></summary>
 <table class="patchlist" dir="ltr" id="cables2"></table>
