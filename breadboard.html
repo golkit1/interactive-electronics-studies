@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>ברדבורד מההתחלה</title>
-<meta name="claude:search" content="Hebrew interactive breadboard trainer for complete beginners. In nine short steps the learner finds connected holes, drags resistor, LED and jumper-wire legs on a vertical breadboard, and sees at once which rows and power rails are joined, what is shorted and when the lamp lights. White 30-row breadboard with power rails and a 9V battery on a yellow ground. Also: breadboard simulator, short circuit lesson, jumper wire, electronics for beginners.">
+<meta name="claude:search" content="Hebrew interactive breadboard trainer for complete beginners. In ten short steps the learner finds connected holes, drags resistor, LED and jumper-wire legs on a vertical breadboard, and sees at once which rows and power rails are joined, what is shorted and when the lamp lights. White 30-row breadboard with power rails and a 9V battery on a yellow ground. Also: breadboard simulator, short circuit lesson, jumper wire, electronics for beginners.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap">
 <style>
@@ -23,7 +23,7 @@ button{font:inherit;color:inherit;cursor:pointer;min-height:44px}
 <h1>ברדבורד מההתחלה</h1>
 
 <style>
-nav{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px;margin-bottom:18px}
+nav{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;margin-bottom:18px}
 nav button{border:2px solid var(--ink);background:transparent;border-radius:10px;font-weight:700;font-size:15px;line-height:1.15;padding:6px 4px}
 nav button[aria-current=step]{background:var(--ink);color:#fff}
 nav button.done::after{content:" ✓"}
@@ -33,7 +33,7 @@ nav button.done::after{content:" ✓"}
 .say{grid-column:1}.board{grid-column:2;grid-row:1/4}.under{grid-column:1}
 @media(max-width:620px){.work{display:flex;flex-direction:column;align-items:stretch}}
 h2{font-size:26px;line-height:1.15;margin:0 0 6px;font-weight:800}
-.say p{margin:0}
+.say p{margin:0}#opts{margin-top:10px;gap:6px}#opts button{padding:6px 11px;font-size:15px}
 #msg{background:#fff;border-radius:12px;padding:12px 14px;margin-top:12px;font-weight:500;font-size:16px;height:136px;overflow:auto;display:flex;align-items:center}
 #msg.ok{background:var(--mid);color:#fff}#msg.bad{background:var(--plus);color:#fff}
 @media(max-width:620px){#msg{position:fixed;z-index:5;inset:auto 0 0;height:100px;margin:0;padding:8px 14px;border-radius:14px 14px 0 0;font-size:15px;line-height:1.35;box-shadow:0 -2px 0 var(--ink)}h2{font-size:22px}}
@@ -41,7 +41,7 @@ h2{font-size:26px;line-height:1.15;margin:0 0 6px;font-weight:800}
 <nav id="nav" aria-label="שלבים"></nav>
 <div class="work">
 <section class="say">
-<h2 id="ttl"></h2><p id="task"></p>
+<h2 id="ttl"></h2><p id="task"></p><div id="opts" class="btns" role="group" aria-label="דרכי חיבור"></div>
 <div id="msg" role="status" aria-live="polite"></div>
 </section>
 
@@ -119,10 +119,16 @@ const STEPS=[
 {tab:'פס קטוע',t:'יש לוחות שהפס שלהם נקטע באמצע',task:'רואים את הרווח בקו הצבעוני? מתחתיו אין סוללה. חברו את החלק העליון של כל פס לחלק התחתון שלו.',
  ...BAT,parts:{E:[[10,16],[3,12]],F:[[11,15],[3,9]],A:[[10,20],[0,20]],B:[[11,28],[0,28]],R:[[1,20],[1,24]],L:[[3,24],[3,28]]},mv:['E1','F1'],rails:1,split:1,far:'הסוללה מחוברת רק לחלק העליון של הפסים שמשמאל.',
  ok:'הנורה דולקת! החוטים חיברו את שני חלקי הפס, והסוללה מגיעה עד למטה.'},
+{tab:'עוד דרכים',t:'אותו מעגל, כמה דרכים לחבר',task:'עברו בין הדרכים. המעגל תמיד אותו מעגל: פלוס, נגד, נורה, מינוס.',...BAT,opts:[
+ {n:'עם חוטים',parts:{A,B,R:[[1,3],[1,8]],L:[[2,8],[2,13]]},mv:[],ok:'חוט אדום מביא פלוס לשורה 3, וחוט שחור מביא מינוס לשורה 13.'},
+ {n:'בלי חוטים',parts:{R:[[10,3],[2,5]],L:[[3,5],[11,9]]},mv:[],ok:'הנגד יושב ישר בפס הפלוס, והנורה ישר בפס המינוס. הרגליים של הרכיבים מחליפות את החוטים.'},
+ {n:'מעל השקע',parts:{A,B:[[11,9],[5,8]],R:[[3,3],[6,3]],L:[[7,3],[7,8]]},mv:[],ok:"הנגד עצמו עובר מעל השקע, ולכן לא צריך ג'אמפר."},
+ {n:'נסו אתם',parts:{R:[[2,16],[2,20]],L:[[2,22],[2,26]]},mv:['R0','R1','L0','L1'],task:'הדליקו את הנורה בלי אף חוט, רק עם הנגד והנורה.',ok:'הנורה דולקת בלי אף חוט!'}]},
 {tab:'לבד',t:'עכשיו בונים לבד',task:"הדליקו את הנורה: מהפלוס, דרך הנגד והנורה, אל המינוס. בג'אמפר משתמשים רק אם צריך.",
  ...BAT,parts:{A,B,R:[[1,6],[3,6]],L:[[3,9],[3,10]],W:[[7,6],[7,10]]},mv:['R0','R1','L0','L1','W0','W1'],free:1,
- ok:'הנורה דולקת! בניתם מעגל שלם על הברדבורד.'}];
-let cur=0,parts={},sel=null,xray=false,done=[],q={t:[1,4],found:[],bad:null};
+ ok:'הנורה דולקת! עכשיו בנו את אותו מעגל על ברדבורד אמיתי.'}];
+let cur=0,opt=0,parts={},sel=null,xray=false,done=[],q={t:[1,4],found:[],bad:null};
+const step=()=>STEPS[cur].opts?{...STEPS[cur],...STEPS[cur].opts[opt]}:STEPS[cur];
 const copy=o=>JSON.parse(JSON.stringify(o));
 
 /* ---------- which rows are joined, and what that means ---------- */
@@ -182,7 +188,7 @@ function base(){
  $('holes').innerHTML=HOLES.map(([c,r])=>`<g class="hole" data-h="${c},${r}"><rect x="${X(c)-12}" y="${Y(r,c)-12}" width="24" height="24" fill="transparent"/><rect x="${X(c)-4}" y="${Y(r,c)-4}" width="8" height="8" rx="1.5" fill="#3b382f"/></g>`).join('')}
 const battery=o=>`<path d="M196 30H50V${Y(1,10)}" fill="none" stroke="#fff" stroke-width="8"/><path d="M196 30H50V${Y(1,10)}" fill="none" stroke="${WIRE.A}" stroke-width="5" stroke-linejoin="round"/><path d="M196 62H74V${Y(1,10)}" fill="none" stroke="#fff" stroke-width="8"/><path d="M196 62H74V${Y(1,10)}" fill="none" stroke="${WIRE.B}" stroke-width="5" stroke-linejoin="round"/><rect x="190" y="20" width="16" height="20" rx="3" fill="#a9adb3"/><rect x="190" y="50" width="16" height="24" rx="3" fill="#8b9097"/><rect x="204" y="8" width="216" height="78" rx="7" fill="#33353a"/><path d="M211 8H262V86H211A7 7 0 0 1 204 79V15A7 7 0 0 1 211 8" fill="#c98a4e"/><rect x="208" y="12" width="208" height="8" rx="4" fill="#fff" opacity=".16"/><text x="224" y="40" font-size="26" font-weight="800" fill="#1c1a14" text-anchor="middle">+</text><text x="224" y="72" font-size="26" font-weight="800" fill="#1c1a14" text-anchor="middle">−</text><text x="341" y="58" font-size="32" font-weight="800" fill="#fff" text-anchor="middle">9V</text>`+(o.short?'<rect x="186" y="3" width="239" height="88" rx="11" fill="none" stroke="#e0261c" stroke-width="6"/>':'');
 function render(){
- const S=STEPS[cur];let n='',p='',o=null;
+ const S=step();let n='',p='',o=null;
  if(xray){for(let r=1;r<=ROWS;r++)n+=strip(r*2,'#aab0b8')+strip(r*2+1,'#aab0b8');for(let c=10;c<14;c++)n+=strip(1000+c,'#aab0b8')+(split?strip(1100+c,'#aab0b8'):'')}
  if(!S.P){ // step 1
   const k=key(q.t);if(q.bad!==null)n+=q.bad>=1000?strip(q.bad,q.bad%2?C.m:C.p,.62):strip(q.bad,'#ffb38a');
@@ -201,7 +207,7 @@ function render(){
  }
  $('nets').innerHTML=n;$('parts').innerHTML=p;place();
  if(drag)return; // text waits for the drop, so nothing moves under the finger
- if(o){if(o.lit)done[cur]=true;msg(o.msg,o.kind);chain(o)}
+ if(o){if(o.lit&&S.mv.length)done[cur]=true;msg(o.msg,o.kind);chain(o)}
  $('chain').hidden=!o;nav();
 }
 const LIFT={W:26,A:12,B:12,E:12,F:12};
@@ -217,7 +223,7 @@ function draw(i,[A,B],o,S){
  }
  return s+leg(A,0)+leg(B,1)}
 function chain(o){
- const S=STEPS[cur],has=(i,x)=>parts[i].some(h=>o.n(h)===x),[a,b]=o.first==='R'?['R','L']:['L','R'];
+ const S=step(),has=(i,x)=>parts[i].some(h=>o.n(h)===x),[a,b]=o.first==='R'?['R','L']:['L','R'];
  const m=!o.rb&&!o.lb&&parts[a].some(h=>{const x=o.n(h);return x!==o.P&&x!==o.M&&has(b,x)});
  const box=i=>`<b class="${(i==='R'?o.rb:o.lb)?'off':i==='L'&&o.lit?'on':''}">${i==='R'?'נגד':'נורה'}</b>`,ln=(y,c)=>y?`<i style="background:${c}"></i>`:'<i class="no"></i>';
  $('chain').innerHTML='<b>פלוס</b>'+ln(has(a,o.P),C.p)+box(a)+ln(m,C.mid)+box(b)+ln(has(b,o.M),C.m)+'<b>מינוס</b>'}
@@ -229,9 +235,9 @@ function nav(){
 
 /* ---------- moving legs ---------- */
 const holeOf=id=>parts[id[0]][+id[1]];
-const taken=(h,skip)=>{const S=STEPS[cur];if(same(h,S.P)||same(h,S.M))return true;for(const i in parts)for(const j of[0,1])if(!skip.includes(i+j)&&same(parts[i][j],h))return true;return false};
+const taken=(h,skip)=>{const S=step();if(same(h,S.P)||same(h,S.M))return true;for(const i in parts)for(const j of[0,1])if(!skip.includes(i+j)&&same(parts[i][j],h))return true;return false};
 function hits(){ // made once per step, so a drag never loses its target
- const S=STEPS[cur];let s='';
+ const S=step();let s='';
  $('b').setAttribute('viewBox',S.P?'0 0 508 900':'0 88 508 804');
  if(S.mv){for(const i in parts)if(S.mv.includes(i+0)&&S.mv.includes(i+1))s+=`<circle class="body" data-b="${i}" r="17"/>`;
  for(const id of S.mv)s+=`<circle class="leg" data-l="${id}" r="19" tabindex="0" role="button"/>`}
@@ -250,7 +256,7 @@ $('b').addEventListener('pointerdown',ev=>{
  const l=ev.target.closest('[data-l]'),b=ev.target.closest('[data-b]'),h=ev.target.closest('[data-h]');
  if(l){drag={id:l.dataset.l,was:sel,moved:false};sel=drag.id;$('b').setPointerCapture(ev.pointerId);place()}
  else if(b){const i=b.dataset.b;drag={b:i,p:pt(ev),o:copy(parts[i])};$('b').setPointerCapture(ev.pointerId)}
- else if(h&&!STEPS[cur].P)pick(h.dataset.h.split(',').map(Number));
+ else if(h&&!step().P)pick(h.dataset.h.split(',').map(Number));
  else if(h&&sel){const t=h.dataset.h.split(',').map(Number);if(!taken(t,[sel])){parts[sel[0]][+sel[1]]=t;sel=null;render()}}
 });
 // touch-action alone does not stop phones from scrolling when a drag starts on a shape inside an svg
@@ -265,7 +271,7 @@ for(const n of['pointerup','pointercancel'])$('b').addEventListener(n,()=>{if(dr
 $('b').addEventListener('keydown',ev=>{
  const l=ev.target.closest('[data-l]'),h=ev.target.closest('[data-h]'),d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[ev.key];
  if(l&&d){ev.preventDefault();const id=l.dataset.l;let t=holeOf(id),k=0;do t=shift(t,d[0],d[1]);while(++k<9&&(!inside(t)||taken(t,[id])));if(taken(t,[id]))return;if(inside(t)){parts[id[0]][+id[1]]=t;render()}}
- if(h&&!STEPS[cur].P&&(ev.key==='Enter'||ev.key===' ')){ev.preventDefault();pick(h.dataset.h.split(',').map(Number))}
+ if(h&&!step().P&&(ev.key==='Enter'||ev.key===' ')){ev.preventDefault();pick(h.dataset.h.split(',').map(Number))}
 });
 
 /* ---------- step 1: find the connected holes ---------- */
@@ -279,17 +285,19 @@ function pick(h){
  render()}
 
 function start(keep){
- const S=STEPS[cur];sel=null;drag=null;
+ const S=step();sel=null;drag=null;
  if(!keep){parts=S.parts?copy(S.parts):{};if(!S.P)q={t:done[0]?[Math.floor(Math.random()*10),1+Math.floor(Math.random()*ROWS)]:[1,4],found:[],bad:null}}
  $('ttl').textContent=S.t;$('task').textContent=S.task;
  if(!S.P)msg('לחצו על חור בלוח. לא בטוחים? הציצו מתחת ללוח.');
+ $('opts').hidden=!S.opts;$('opts').innerHTML=(S.opts||[]).map((v,i)=>`<button data-o="${i}" aria-pressed="${i===opt}">${v.n}</button>`).join('');
  split=!!S.split;base();hits();render()}
-const go=i=>{cur=i;start()};
+const go=i=>{cur=i;opt=0;start()};
+$('opts').addEventListener('click',e=>{const b=e.target.closest('button');if(b){opt=+b.dataset.o;start();$('opts').children[opt].focus()}});
 $('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b){const i=+b.dataset.i;go(i);$('nav').children[i].focus()}});
 $('next').onclick=()=>go(cur+1);$('reset').onclick=()=>start();
 $('xray').onclick=e=>{xray=!xray;e.currentTarget.setAttribute('aria-pressed',xray);render()};
-const hot=window.claude?.hot,boot=d=>{if(d&&d.v===3){({cur,parts,xray,done,q}=d);$('xray').setAttribute('aria-pressed',xray);start(true)}else start()};
-hot?.snapshot?.(()=>({v:3,cur,parts,xray,done,q}));
+const hot=window.claude?.hot,boot=d=>{if(d&&d.v===4){({cur,opt,parts,xray,done,q}=d);$('xray').setAttribute('aria-pressed',xray);start(true)}else start()};
+hot?.snapshot?.(()=>({v:4,cur,opt,parts,xray,done,q}));
 hot?.ready?hot.ready(boot):boot(hot?.data);
 }
 </script>
