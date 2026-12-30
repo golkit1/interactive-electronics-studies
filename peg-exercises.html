@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>התרגילים במערכת הגדולה · 4ms PEG</title>
+<script src="pause.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+
+/* באותו סגנון כמו maths-dpo-event.html: לוח מודולים, צג ירקרק, כבלים צבעוניים */
+:root{color-scheme:light;--bg:light-dark(#e7e6e1,#141619);--panel:light-dark(#f4f3ef,#1d2024);--ink:light-dark(#17181a,#ecebe6);--mute:light-dark(#5d5f63,#9ea2a8);--line:light-dark(#c9c7bf,#33373d);--env:#e2553a;--trem:#6c5fd6;--vol:#169a78;--amb:#BA7517;--scr:#08110d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+a{color:var(--trem)}
+.band{padding:14px max(2vw,12px);max-width:1240px;margin:auto}
+h1{font-size:clamp(22px,3vw,32px);line-height:1.1;margin:0;font-weight:700}
+.lede{color:var(--mute);margin:2px 0 0;font-size:15px}
+.top{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:10px;margin-bottom:10px}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button.go{background:var(--env);border-color:var(--env);color:#fff;font-weight:500;min-width:9em}
+button.go:active{transform:translateY(1px)}
+button[aria-pressed=true]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+button:focus-visible,.knob:focus-visible{outline:3px solid var(--trem);outline-offset:2px}
+.mod{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px;position:relative}
+.mod h2{font-size:15px;font-weight:500;margin:0 0 6px;color:var(--mute)}
+.screw{position:absolute;width:9px;height:9px;border-radius:50%;background:var(--line);top:7px}
+.screw.a{left:7px}.screw.b{right:7px}
+.main{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:12px;margin-bottom:12px}
+.dia{display:flex;align-items:center}
+#patch{width:100%;height:auto;display:block;max-height:calc(100vh - 380px);min-height:260px}
+#patch text.l{fill:var(--mute);font-size:13px}
+#patch text.h{fill:var(--ink);font-size:14px;font-weight:500}
+#patch text.e{fill:var(--mute);font-size:12px}
+#patch .lk{cursor:pointer}#patch .lk:hover text.l{text-decoration:underline}
+.scope{background:var(--scr);border-radius:8px;position:relative;height:calc(100vh - 470px);min-height:220px;max-height:400px}
+.scope canvas{position:absolute;inset:0;width:100%;height:100%}
+.read{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:6px}
+.read div{background:var(--bg);border-radius:8px;padding:5px 10px}
+.read b{display:block;font-size:20px;font-weight:500;font-variant-numeric:tabular-nums}
+.read span{font-size:13px;color:var(--mute)}
+.rack{display:grid;grid-template-columns:1.25fr 1.5fr 1fr 1fr;gap:12px;margin-bottom:12px}
+.rack .mod h2{color:var(--ink);font-weight:700;font-size:15px;direction:ltr;text-align:left;margin-bottom:2px}
+.rack .mod h2 small{font-weight:400;color:var(--mute);font-size:12px}
+.knobs{display:flex;flex-wrap:wrap;gap:6px 12px;justify-content:space-around;direction:ltr}
+.kn{display:flex;flex-direction:column;align-items:center;width:84px;text-align:center}
+.kn .nm{font-size:13px;font-weight:500;direction:ltr}
+.kn .val{font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums;direction:ltr;white-space:nowrap;min-height:1.5em}
+.knob{width:58px;height:58px;touch-action:none;cursor:ns-resize;border-radius:50%}
+.knob svg{width:100%;height:100%;display:block}
+.knob .face{fill:var(--bg);stroke:var(--mute);stroke-width:1.5}
+.knob .trk{fill:none;stroke:var(--line);stroke-width:4;stroke-linecap:round}
+.knob .arc{fill:none;stroke:var(--env);stroke-width:4;stroke-linecap:round}
+.knob .ptr{stroke:var(--ink);stroke-width:3;stroke-linecap:round}
+.fixed{font-size:12px;color:var(--mute);direction:ltr;text-align:center;margin-top:2px}
+.seg{display:inline-grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:8px;overflow:hidden;direction:ltr;margin-top:6px}
+.seg button{border:0;border-radius:0;min-height:36px;padding:0 10px;font-size:13px}
+.rack{grid-template-columns:1.4fr 1.1fr 1.5fr 1fr}
+.rack{direction:ltr}.rack>.mod{direction:rtl}
+.kn.var .knob{box-shadow:0 0 0 2px var(--panel),0 0 0 4px #e02020}
+.vtag{font-size:11px;color:#e02020;border:1px solid #e02020;border-radius:3px;padding:0 4px;margin-top:2px}
+.dot{display:inline-block;width:14px;height:6px;border-radius:3px;vertical-align:middle}
+.txt summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px}
+.txt summary::-webkit-details-marker{display:none}
+.txt summary::before{content:'◂';color:var(--mute);font-size:14px;transition:transform .15s}
+.txt details[open]>summary::before{transform:rotate(-90deg)}
+.txt summary h2{margin:2px 0}.txt details[open]>summary{margin-bottom:8px}
+.txt{align-items:start}
+.txt details+details{margin-top:10px;padding-top:8px;border-top:1px solid var(--line)}
+.kn{position:relative}
+.knobs{user-select:none;-webkit-user-select:none}.kn.dis{opacity:.4}.kn.dis .knob{pointer-events:none;cursor:default}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.tabs button{min-height:40px}
+.doclink{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:15px;background:var(--bg)}.doclink:hover{border-color:var(--ink)}
+.hint{font-size:13px;color:var(--mute);margin:0 0 12px}
+.txt{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:12px}
+.txt h2{color:var(--ink);font-size:18px;font-weight:700;margin:2px 0 8px}
+.txt h3{font-size:16px;font-weight:500;margin:12px 0 4px}
+.txt ol,.txt ul{margin:0;padding-inline-start:1.3em}.txt li{margin-bottom:6px}
+.en{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+table{border-collapse:collapse;width:100%;font-size:14px}
+td,th{border-bottom:1px solid var(--line);padding:4px 6px;text-align:right;vertical-align:top}
+th{font-weight:500;color:var(--mute)}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+.pop{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;z-index:20;padding:16px}.pop[hidden]{display:none}
+.pop .card{background:var(--panel);border-radius:12px;padding:16px 18px;max-width:min(900px,96vw);max-height:94vh;overflow:auto;position:relative}
+.pop h3{margin:0 0 10px;font-size:18px;font-weight:500;padding-inline-end:40px;direction:ltr;text-align:right}
+.pop .imgs{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.pop img{height:min(55vh,420px);width:auto;max-width:100%;object-fit:contain;border-radius:6px;border:1px solid var(--line);background:#fff}
+.pop .x{position:absolute;top:10px;inset-inline-end:10px;min-height:36px;padding:0 12px}
+.pop .more{display:inline-block;margin-top:12px;margin-inline-end:16px;font-size:15px}
+@media(max-width:1000px){.rack{grid-template-columns:1fr 1fr}}
+@media(max-width:860px){.main,.txt{grid-template-columns:minmax(0,1fr)}.scope{height:260px}#patch{max-height:none}}
+@media(max-width:520px){.rack{grid-template-columns:minmax(0,1fr)}.read b{font-size:17px}}
+/* --- PEG page --- */
+.main{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+#patch{max-height:calc(100vh - 130px);min-height:420px}
+#patch text.h{font-size:29px;font-weight:500}#patch text.e{font-size:24px}
+#patch .pk{cursor:ns-resize;touch-action:none}#patch .pb{cursor:pointer}
+.scp{display:flex;flex-direction:column}.scope{flex:1;height:auto;max-height:none;min-height:340px}
+.rack{grid-template-columns:1.35fr 1.1fr 1.3fr .9fr}
+.kn{width:78px}.kn .nm{white-space:nowrap}#kV .kn{width:92px}
+.red{border-top:4px solid #e2001a}.blue{border-top:4px solid #4fb4e6}
+.swr{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;direction:ltr;margin-top:6px}.swr button{min-height:36px;padding:0 10px;font-size:13px}
+.seg.four{grid-template-columns:repeat(2,1fr)}
+.txt table .en{white-space:nowrap}
+/* --- exercises page --- */
+.rack{grid-template-columns:repeat(auto-fit,minmax(215px,1fr))!important}
+.sub{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}.sub button{min-height:36px;padding:0 12px;font-size:14px}.sub:empty{display:none}
+.ex{margin-bottom:12px}.ex p{margin:0 0 6px}.ex q{quotes:none;color:var(--mute)}.ex .idea{font-size:17px;margin:0}
+.ctl{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:0 0 12px;font-size:14px}.ctl:empty{display:none}
+.ctl .grp{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.ctl .grp>span{color:var(--mute)}.ctl button{min-height:36px;padding:0 12px;font-size:14px}
+#patch text.j{fill:var(--ink);font-size:23px}#patch .box{fill:var(--bg);stroke:var(--ink);stroke-width:2}#patch .jk{fill:#d9d9d9;stroke:#222;stroke-width:3}#patch .jh{fill:#222}
+.ball{max-width:760px}.ball a.big{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:8px;background:var(--env);color:#fff;text-decoration:none;font-weight:500;margin:6px 0 10px}
+.mini .kn{width:52px}.mini .knob{width:40px;height:40px}.mini .kn .nm{font-size:11px}.mini .kn .val{font-size:11px}
+.scope{min-height:360px}
+.read{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+[hidden]{display:none!important}
+.rack{align-items:start}
+.gv{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px;font-size:14px}.gv span{color:var(--mute)}.gv button{min-height:36px;padding:0 12px;font-size:14px;direction:ltr}
+#labs text{paint-order:stroke;stroke:var(--bg);stroke-width:7px;stroke-linejoin:round}
+@media(max-width:860px){.main{grid-template-columns:minmax(0,1fr)}#patch{max-height:none;min-height:0}.scope{height:300px;flex:none;min-height:300px}}
+</style>
+</head>
+<body>
+<div class="band">
+<div class="top">
+<div><h1>התרגילים במערכת הגדולה</h1><p class="lede">אותם תרגילים שפתרנו עם <span class="en">Maths</span>, הפעם עם <span class="en">4ms PEG</span></p></div>
+<div class="btns">
+<button class="go" id="trig"></button>
+<button id="pause" aria-pressed="false">⏸ פאוזה</button>
+<button id="reset">חזרה להגדרות הפאץ'</button>
+<button id="theme" aria-pressed="false">מצב כהה</button>
+</div>
+</div>
+<div class="tabs" role="group" aria-label="תרגילים" id="tabs"></div>
+<div class="mod ex"><p><q id="exT"></q></p><p class="idea" id="idea"></p></div>
+<div class="mod ball" id="ball" hidden>
+<p>הפתרון של התרגיל הזה כבר נמצא בדף משלו, עם צג, צליל וכל הכפתורים:</p>
+<a class="big" href="peg-bouncing-ball.html">הכדור המקפץ עם PEG ◂</a>
+<p>ארבעת הכבלים שעושים את הכדור: <span class="en">AEP</span> לשתי כניסות ה־<span class="en">Async</span>, <span class="en">ENV</span> האדום ל־<span class="en">Div CV</span> הכחול, ושתי יציאות <span class="en">+5V ENV</span> לשני ערוצי <span class="en">Veils</span>.</p>
+<p class="note">במערכת הקטנה: <a href="maths-bouncing-ball.html">הכדור המקפץ עם Maths</a></p>
+</div>
+<div id="work">
+<div class="sub" role="group" aria-label="חלקי התרגיל" id="modes"></div>
+<div class="ctl" id="ctl"></div>
+<div class="main">
+<div class="mod dia"><span class="screw a"></span><span class="screw b"></span>
+<svg id="patch" direction="ltr" role="img"><g id="peg"><image href="img/peg_panel.png" x="0" y="0" width="861" height="1092"/><rect id="dimB" x="440" y="4" width="417" height="1010" fill="#fff" opacity=".62"/><g id="face"></g></g><g id="mods"></g><g id="cables" fill="none" stroke-linecap="round" pointer-events="none"></g><g id="labs" pointer-events="none"></g></svg>
+</div>
+<div class="mod scp"><span class="screw a"></span><span class="screw b"></span>
+<h2 id="scT">צג</h2>
+<div class="scope"><canvas id="scope"></canvas></div>
+<div class="gv" id="gv"></div>
+<div class="read" id="read"></div>
+</div>
+</div>
+<p class="hint">גוררים כפתור למעלה או למטה, כאן או על ציור ה־<span class="en">PEG</span>. לחיצה כפולה מחזירה להגדרת הפאץ'. את <span class="en">Ping</span> מקישים פעמיים, והזמן בין ההקשות הוא הקצב. לחיצה על מודול פותחת תמונה שלו.</p>
+<div class="rack" id="rack"></div>
+<div class="txt">
+<div class="mod"><details><summary><h2>איך זה עובד</h2></summary><ol id="how"></ol></details><details><summary><h2>נסו</h2></summary><ul id="tryL"></ul></details></div>
+<div class="mod"><details><summary><h2>החיווט וההגדרות</h2></summary><table id="wires"></table><h3>הגדרות התחלה</h3><table id="sets"></table><p class="note" id="asm"></p></details></div>
+</div>
+<p class="note" id="small"></p>
+</div>
+</div>
+<div id="pop" class="pop" hidden><div class="card" role="dialog" aria-modal="true" aria-labelledby="popT"><button class="x" id="popX" aria-label="סגירה">✕</button><h3 id="popT"></h3><div class="imgs" id="popI"></div></div></div>
+<script src="peg-exercises.js?v=1"></script>
+</body>
+</html>
