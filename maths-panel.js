@@ -66,7 +66,7 @@ function build(el){
   const face=el.querySelector('.mp-face'),lines=el.querySelector('.mp-lines');
   const lay=()=>{const w=el.clientWidth;if(!w)return;const nar=w<600;el.classList.toggle('nar',nar);
     if(nar){for(const o of ps)el.append(o.p);return}
-    for(const o of ps)el.querySelector('.mp-col.'+o.side).append(o.p);
+    for(const o of[...L,...Rr])el.querySelector('.mp-col.'+o.side).append(o.p);
     const e=el.getBoundingClientRect(),f=face.getBoundingClientRect(),k=f.width/506,q=[];
     for(const o of ps){const b=o.p.getBoundingClientRect(),[t,x,y]=P[o.at[0]],l=o.side==='l';
       const x0=(l?b.right:b.left)-e.left,y0=b.top+b.height/2-e.top,cx=f.left-e.left+x*k,cy=f.top-e.top+y*k,d=Math.hypot(cx-x0,cy-y0),g=(R[t]+5)*k;
