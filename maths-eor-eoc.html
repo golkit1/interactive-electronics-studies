@@ -111,6 +111,7 @@ body.t1 .x23{display:none}
 @media(min-width:861px){.main{grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr)}}
 .dia{justify-content:center}#patch{max-width:380px}
 .vt{margin-top:10px;font-size:15px}.vt td{border:2px solid transparent;border-bottom-color:var(--line)}.vt td.hi{font-weight:700}.vt td:first-child{text-align:right}.vt td.now{border-color:var(--env);background:var(--bg)}
+.tabs[hidden]{display:none}
 </style>
 </head>
 <body class="t1">
@@ -128,7 +129,8 @@ body.t1 .x23{display:none}
 <button id="theme" aria-pressed="false">מצב כהה</button>
 </div>
 </div>
-<div class="tabs" role="group" aria-label="חלקי הדף" id="tabs"><button data-s="1" aria-pressed="true">1 · שתי היציאות</button><button data-s="2" aria-pressed="false">2 · מה <span class="en">EOR</span> מפעיל</button><button data-s="3" aria-pressed="false">3 · מה <span class="en">EOC</span> מפעיל</button></div>
+<!-- tabs 2-3 are hidden for now: remove "hidden" to bring them (and #eor / #eoc) back -->
+<div class="tabs" role="group" aria-label="חלקי הדף" id="tabs" hidden><button data-s="1" aria-pressed="true">1 · שתי היציאות</button><button data-s="2" aria-pressed="false">2 · מה <span class="en">EOR</span> מפעיל</button><button data-s="3" aria-pressed="false">3 · מה <span class="en">EOC</span> מפעיל</button></div>
 <div class="vars x23" id="dests"><span>הכבל נכנס אל:</span><button data-d="trig">Trig in</button><button data-d="cyc">Cycle in</button></div>
 <p class="say" id="say" aria-live="polite"></p>
 <div class="main">
@@ -170,6 +172,7 @@ body.t1 .x23{display:none}
 <div class="mod"><span class="screw a"></span><span class="screw b"></span>
 <h2>צג: שמונה השניות האחרונות</h2>
 <div class="scope"><canvas id="scope"></canvas></div>
+<div class="gv" id="chans"><span>ערוץ:</span><button data-c="0">שניהם</button><button data-c="1">ערוץ 1</button><button data-c="4">ערוץ 4</button></div>
 <div class="gv" id="gv"><span>להציג על המעטפת:</span><button data-g="r" aria-pressed="true">EOR</button><button data-g="c" aria-pressed="true">EOC</button></div>
 <table class="vt" id="states">
 <tr><th></th><th>מנוחה</th><th>עלייה</th><th>ירידה</th></tr>
@@ -190,7 +193,7 @@ body.t1 .x23{display:none}
 <ol>
 <li><b><span class="en">EOR</span>, End of Rise, בערוץ 1.</b> במנוחה היציאה על <span class="en">0V</span>. כשהעלייה מגיעה לשיא היא קופצת ל־<span class="en">10V</span>, ונשארת שם לאורך כל הירידה.</li>
 <li><b><span class="en">EOC</span>, End of Cycle, בערוץ 4.</b> במנוחה היציאה דווקא על <span class="en">10V</span>, והיא נשארת שם גם בזמן העלייה. בתחילת הירידה היא יורדת ל־<span class="en">0V</span>, וכשהירידה נגמרת היא קופצת חזרה ל־<span class="en">10V</span>.</li>
-<li><b>הן הפוכות זו לזו.</b> אם שני הערוצים מציירים אותה מעטפת, תמיד אחת גבוהה והשנייה נמוכה. רואים את זה בטאב 1.</li>
+<li><b>הן הפוכות זו לזו.</b> אם שני הערוצים מציירים אותה מעטפת, תמיד אחת גבוהה והשנייה נמוכה. רואים את זה כשמציגים את שניהם.</li>
 <li><b>הכפתורים קובעים את הרוחב.</b> ה־<span class="en">EOR</span> גבוה בדיוק כמו משך ה־<span class="en">Fall</span>. ה־<span class="en">EOC</span> נמוך בדיוק כמו משך ה־<span class="en">Fall</span>.</li>
 <li><b>לכל ערוץ יש רק אחת.</b> לערוץ 1 אין <span class="en">EOC</span>, ולערוץ 4 אין <span class="en">EOR</span>. לכן ההודעה שצריך קובעת איזה ערוץ מתחיל.</li>
 </ol>
@@ -214,10 +217,10 @@ body.t1 .x23{display:none}
 <details><summary><h2>נסו</h2></summary>
 <ul>
 <li><b>ניחוש:</b> כבו את <span class="en">EOR</span> ואת <span class="en">EOC</span> מתחת לצג, שלחו <span class="en">T-Gate</span>, ונסו לומר מתי כל אחת גבוהה. אחר כך הציגו אותן ובדקו.</li>
-<li><b>דופק:</b> בטאב 1 הדליקו <span class="en">Cycle</span> בשני הערוצים. ה־<span class="en">EOR</span> וה־<span class="en">EOC</span> נעשים גלים מרובעים. מה עושה ה־<span class="en">Rise</span> לכל אחד מהם, ומה עושה ה־<span class="en">Fall</span>?</li>
-<li><b>השהיה:</b> בטאב 2, <span class="en">Trig in</span>, האריכו את ה־<span class="en">Rise</span> של ערוץ 1. ערוץ 4 מתחיל מאוחר יותר.</li>
-<li><b>כמה חזרות:</b> בטאב 2, <span class="en">Cycle in</span>, שנו את ה־<span class="en">Fall</span> של ערוץ 1 וספרו כמה פעמים ערוץ 4 חוזר.</li>
-<li><b>מי שותק מתי:</b> בטאב 3, <span class="en">Cycle in</span>, אל תלחצו על כלום. למה ערוץ 1 כבר רץ?</li>
+<li><b>דופק:</b> הדליקו <span class="en">Cycle</span> בשני הערוצים. ה־<span class="en">EOR</span> וה־<span class="en">EOC</span> נעשים גלים מרובעים. מה עושה ה־<span class="en">Rise</span> לכל אחד מהם, ומה עושה ה־<span class="en">Fall</span>?</li>
+<li class="x23"><b>השהיה:</b> בטאב 2, <span class="en">Trig in</span>, האריכו את ה־<span class="en">Rise</span> של ערוץ 1. ערוץ 4 מתחיל מאוחר יותר.</li>
+<li class="x23"><b>כמה חזרות:</b> בטאב 2, <span class="en">Cycle in</span>, שנו את ה־<span class="en">Fall</span> של ערוץ 1 וספרו כמה פעמים ערוץ 4 חוזר.</li>
+<li class="x23"><b>מי שותק מתי:</b> בטאב 3, <span class="en">Cycle in</span>, אל תלחצו על כלום. למה ערוץ 1 כבר רץ?</li>
 </ul>
 </details>
 </div><div class="mod"><span class="screw a"></span><span class="screw b"></span>
@@ -236,7 +239,8 @@ body.t1 .x23{display:none}
 <script>
 {
 const $=id=>document.getElementById(id),clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
-const P={};let tab=1,dest='trig';
+const P={};let tab=1,dest='trig',chan=0;               // chan (tab 1): 0 = both, 1 = CH1, 4 = CH4
+const sees=c=>tab>1||!chan||chan===c;
 // Knob scale shared with maths-create-shape.html
 const T=p=>.001*Math.pow(10,1.83*p+3.96*p*p),iT=s=>(-1.83+Math.sqrt(3.3489+15.84*Math.log10(s/.001)))/7.92;
 const FULL=8,WIN=8;
@@ -266,13 +270,13 @@ function tgate(){setPause(false);tgl=1;if(tab!==3)M1.trig();if(tab!==2)M4.trig()
 
 // ---------- sound: CH1 = low note, CH4 = high note ----------
 let ctx=null,on=false,master,hist=[],simT=0,cnt=0,last=null,a1=0,a4=0,p1=0,p4=0;const pg=[0,0],pp=[0,0];
-function ping(i){if(tab===1)pg[i]=1}                     // tab 1 only: a short click when an output jumps up
+function ping(i){if(tab===1&&sees(i?4:1))pg[i]=1}                     // tab 1 only: a short click when an output jumps up
 const TAU=2*Math.PI;
 const seen={r:0,c:1};                                    // latched between samples, so that a 1 ms pulse is not lost
 function push(){hist.push({t:simT,e1:M1.ph,e4:M4.ph,s1:M1.st,s4:M4.st,...seen});seen.r=eor?1:0;seen.c=eoc?1:0;if(hist.length>9000)hist.splice(0,3000)}
 function process(e){const L=e.outputBuffer.getChannelData(0),dt=1/ctx.sampleRate,k=1-Math.exp(-dt/.003);
   for(let n=0;n<L.length;n++){if((n&7)===0&&!paused)control(dt*8);pz+=((paused?0:1)-pz)*k;
-    a1+=(M1.ph-a1)*k;a4+=(M4.ph-a4)*k;p1=(p1+220*dt)%1;p4=(p4+330*dt)%1;
+    a1+=((sees(1)?M1.ph:0)-a1)*k;a4+=((sees(4)?M4.ph:0)-a4)*k;p1=(p1+220*dt)%1;p4=(p4+330*dt)%1;
     let y=.2*a1*a1*(Math.sin(TAU*p1)+.3*Math.sin(TAU*2*p1))+.16*a4*a4*(Math.sin(TAU*p4)+.3*Math.sin(TAU*2*p4));
     for(let i=0;i<2;i++)if(pg[i]>.001){pp[i]=(pp[i]+(i?1320:1760)*dt)%1;y+=.12*pg[i]*Math.sin(TAU*pp[i]);pg[i]*=Math.exp(-dt/.03)}
     L[n]=y*pz;if(paused)continue;simT+=dt;if(++cnt>=ctx.sampleRate/400){cnt=0;push()}}}
@@ -331,8 +335,8 @@ function bands(pts,X,k,y,h){let j=0;while(j<pts.length){const c=pts[j][k],s=j;wh
   sx.fillStyle=n[1];sx.fillRect(x0,y,x1-x0,h);const m=Math.min((x0+x1)/2,X(simT)-74);if(x1-x0>44&&m-x0>20){sx.fillStyle=n[2];sx.font='500 13px Rubik,sans-serif';sx.textAlign='center';sx.direction='rtl';sx.fillText(n[0],m,y+15)}}}
 function lab(t,col,y,right){sx.font='500 13px Rubik,sans-serif';sx.direction='ltr';sx.textAlign='left';const tw=sx.measureText(t).width,x=right?right-tw-8:8;sx.fillStyle='rgba(8,17,13,.85)';sx.fillRect(x-4,y-12,tw+8,17);sx.fillStyle=col;sx.fillText(t,x,y)}
 function drawScope(){const w=sc.clientWidth,H=sc.clientHeight;if(!w)return;sx.clearRect(0,0,w,H);if(hist.length<2)return;
-  const L=LANES[tab],t0=simT-WIN,X=t=>(t-t0)/WIN*w,h=H/2;let i0=hist.length-1;while(i0>0&&hist[i0].t>t0)i0--;const pts=hist.slice(i0);
-  if(tab===1){bands(pts,X,'s1',0,h);bands(pts,X,'s4',h,h)}else bands(pts,X,tab===2?'s1':'s4',0,H);
+  const L=tab===1?LANES[1].filter((_,i)=>sees(i?4:1)):LANES[tab],t0=simT-WIN,X=t=>(t-t0)/WIN*w,h=H/L.length;let i0=hist.length-1;while(i0>0&&hist[i0].t>t0)i0--;const pts=hist.slice(i0);
+  if(tab===1)L.forEach(([e],i)=>bands(pts,X,e===E1?'s1':'s4',i*h,h));else bands(pts,X,tab===2?'s1':'s4',0,H);
   L.forEach(([env,g],i)=>{const y=i*h,bot=y+h-12,hh=h-50;                                  // the output is drawn a little taller: 10V against 8V
     sx.strokeStyle='rgba(160,200,180,.22)';sx.lineWidth=1;sx.beginPath();sx.moveTo(0,y+h-.5);sx.lineTo(w,y+h-.5);sx.stroke();
     const line=([k,,col],a,lw,sq)=>{sx.strokeStyle=col;sx.lineWidth=lw;sx.beginPath();pts.forEach((p,n)=>{const x=X(p.t),v=bot-p[k]*a;if(!n)return sx.moveTo(x,v);if(sq&&p[k]!==pts[n-1][k])sx.lineTo(x,bot-pts[n-1][k]*a);sx.lineTo(x,v)});sx.stroke()};
@@ -342,6 +346,8 @@ function drawScope(){const w=sc.clientWidth,H=sc.clientHeight;if(!w)return;sx.cl
 // ---------- texts ----------
 const E=s=>`<span class="en">${s}</span>`;
 const SAY={'1':`לחצו על ${E('T-Gate')}. שני הערוצים מציירים אותה מעטפת, ושתי היציאות הפוכות: ${E('EOR')} גבוה רק בירידה, ${E('EOC')} נמוך רק בירידה.`,
+ '11':`לחצו על ${E('T-Gate')}. ה־${E('EOR')} קופץ ל־${E('10V')} בשיא, ונשאר גבוה לאורך כל הירידה.`,
+ '14':`לחצו על ${E('T-Gate')}. ה־${E('EOC')} גבוה במנוחה ובעלייה, נמוך לאורך הירידה, וקופץ חזרה ל־${E('10V')} כשהיא נגמרת.`,
  '2trig':`ערוץ 1 עולה, ובשיא ה־${E('EOR')} קופץ ומפעיל את ערוץ 4 פעם אחת.`,
  '2cyc':`ערוץ 4 חוזר על עצמו כל עוד ה־${E('EOR')} גבוה, כלומר לאורך כל הירידה של ערוץ 1. במנוחה הוא שותק.`,
  '3trig':`ערוץ 4 עולה ויורד, וכשהוא מסיים ה־${E('EOC')} קופץ ומפעיל את ערוץ 1 פעם אחת. במנוחה ה־${E('EOC')} גבוה אבל לא קורה כלום, כי ${E('Trig in')} מגיב רק לקפיצה.`,
@@ -352,11 +358,14 @@ const show=(id,v)=>$(id).style.display=v?'':'none';
 function ui(){document.body.className='t'+tab;const cy=dest==='cyc';
   for(const b of document.querySelectorAll('#tabs button'))b.setAttribute('aria-pressed',+b.dataset.s===tab);
   for(const b of document.querySelectorAll('#dests button'))b.setAttribute('aria-pressed',b.dataset.d===dest);
-  for(const b of document.querySelectorAll('#gv button'))b.style.display=tab===1||(tab===2)===(b.dataset.g==='r')?'':'none';
-  $('say').innerHTML=SAY[tab===1?'1':tab+dest];
-  show('cT1',tab!==3);show('cT4',tab!==2);show('cR',tab===2);show('cC',tab===3);$('cR').setAttribute('d',cy?CR:TR);$('cC').setAttribute('d',cy?CC:TC);
+  for(const b of document.querySelectorAll('#gv button'))b.style.display=(tab===1?sees(b.dataset.g==='r'?1:4):(tab===2)===(b.dataset.g==='r'))?'':'none';
+  show('chans',tab===1);for(const b of document.querySelectorAll('#chans button'))b.setAttribute('aria-pressed',+b.dataset.c===chan);
+  for(const[c,ids]of[[1,['tR','vR']],[4,['tC','vC']]]){for(const i of ids)show(i,sees(c));$('kCH'+c).parentNode.style.display=sees(c)?'':'none'}
+  $('say').innerHTML=SAY[tab===1?'1'+(chan||''):tab+dest];
+  show('cT1',tab!==3&&sees(1));show('cT4',tab!==2&&sees(4));show('cR',tab===2);show('cC',tab===3);$('cR').setAttribute('d',cy?CR:TR);$('cC').setAttribute('d',cy?CC:TC);
   const j=cy?'Cycle in':'Trig in';
-  $('cables').innerHTML=(tab===1?['Brains T-Gate out → Maths ch 1 Trig in','Brains T-Gate out (mult) → Maths ch 4 Trig in']:tab===2?['Brains T-Gate out → Maths ch 1 Trig in','Maths ch 1 EOR out → Maths ch 4 '+j]:['Brains T-Gate out → Maths ch 4 Trig in','Maths ch 4 EOC out → Maths ch 1 '+j]).map(c=>`<tr><td>${c}</td></tr>`).join('')}
+  $('cables').innerHTML=(tab===1?chan?[`Brains T-Gate out → Maths ch ${chan} Trig in`]:['Brains T-Gate out → Maths ch 1 Trig in','Brains T-Gate out (mult) → Maths ch 4 Trig in']:tab===2?['Brains T-Gate out → Maths ch 1 Trig in','Maths ch 1 EOR out → Maths ch 4 '+j]:['Brains T-Gate out → Maths ch 4 Trig in','Maths ch 4 EOC out → Maths ch 1 '+j]).map(c=>`<tr><td>${c}</td></tr>`).join('')}
+for(const b of document.querySelectorAll('#chans button'))b.onclick=()=>{chan=+b.dataset.c;ui()};
 function clear(){setPause(false);for(const m of[M1,M4]){m.st=0;m.ph=0;m.btn=m.gate=false}eor=false;eoc=true;seen.r=0;seen.c=1;hist=[];for(const y of['y1','y4'])$(y).setAttribute('aria-pressed',false)}
 function setTab(n){if(P.r1!==undefined)store[tab]={...P};tab=n;for(const k in store[n])knobs[k](store[n][k]);clear();ui()}
 for(const b of document.querySelectorAll('#tabs button'))b.onclick=()=>{if(+b.dataset.s!==tab)setTab(+b.dataset.s)};
@@ -384,7 +393,7 @@ function applyTheme(t){document.documentElement.setAttribute('data-theme',t);con
 {let t='light';try{t=localStorage.getItem('theme')||'light'}catch(e){}applyTheme(t)}
 $('theme').onclick=()=>applyTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark');
 
-setTab({'#eor':2,'#eoc':3}[location.hash]||1);requestAnimationFrame(tick);
+setTab(!$('tabs').hidden&&{'#eor':2,'#eoc':3}[location.hash]||1);requestAnimationFrame(tick);
 }
 </script>
 </body>
