@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EOR, EOF ו־Half-R · 4ms PEG</title>
+<script src="pause.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* באותו סגנון כמו maths-eor-eoc.html */
+:root{color-scheme:light;--bg:light-dark(#e7e6e1,#141619);--panel:light-dark(#f4f3ef,#1d2024);--ink:light-dark(#17181a,#ecebe6);--mute:light-dark(#5d5f63,#9ea2a8);--line:light-dark(#c9c7bf,#33373d);--env:#e2553a;--trem:#6c5fd6;--vol:#169a78;--amb:#BA7517;--scr:#08110d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+a{color:var(--trem)}
+.band{padding:14px max(2vw,12px);max-width:1240px;margin:auto}
+h1{font-size:clamp(22px,3vw,32px);line-height:1.1;margin:0;font-weight:700}
+.lede{color:var(--mute);margin:4px 0 0;font-size:15px}
+.top{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:10px;margin-bottom:10px}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button.go{background:var(--env);border-color:var(--env);color:#fff;font-weight:500;min-width:9em}
+button[aria-pressed=true]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+button.go[aria-pressed=true]{background:var(--env);border-color:var(--env);color:#fff}
+button:focus-visible,.knob:focus-visible{outline:3px solid var(--trem);outline-offset:2px}
+.mod{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px;position:relative}
+.mod h2{font-size:15px;font-weight:500;margin:0 0 6px;color:var(--mute)}
+.screw{position:absolute;width:9px;height:9px;border-radius:50%;background:var(--line);top:7px}
+.screw.a{left:7px}.screw.b{right:7px}
+.main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:12px;margin-bottom:12px}
+.dia{display:flex;align-items:center}
+#patch{width:100%;height:auto;display:block}
+#patch .lk{cursor:pointer}
+.side{display:flex;flex-direction:column;gap:12px}
+.room{position:relative;height:240px;background:var(--bg);border-radius:8px}
+.room canvas,.scope canvas{position:absolute;inset:0;width:100%;height:100%}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.seg button{min-height:36px;padding:0 10px;font-size:14px}
+.scope{background:var(--scr);border-radius:8px;position:relative;height:230px}
+.read{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:6px}
+.read div{background:var(--bg);border-radius:8px;padding:5px 10px}
+.read b{display:block;font-size:19px;font-weight:500;font-variant-numeric:tabular-nums;direction:ltr;text-align:right}
+.read span{font-size:13px;color:var(--mute)}
+.rack{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-bottom:6px;direction:ltr}
+.rack>.mod{direction:rtl}
+.rack .mod h2{color:var(--ink);font-weight:700;font-size:15px;direction:ltr;text-align:left;margin-bottom:2px}
+.rack .mod h2 small{font-weight:400;color:var(--mute);font-size:12px}
+.knobs{display:flex;flex-wrap:wrap;gap:6px 12px;justify-content:space-around;direction:ltr;user-select:none;-webkit-user-select:none}
+.kn{display:flex;flex-direction:column;align-items:center;width:96px;text-align:center;position:relative}
+.kn .nm{font-size:13px;font-weight:500;direction:ltr}
+.kn .val{font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums;direction:ltr;white-space:nowrap;min-height:1.5em}
+.knob{width:58px;height:58px;touch-action:none;cursor:ns-resize;border-radius:50%}
+.knob svg{width:100%;height:100%;display:block}
+.knob .face{fill:var(--bg);stroke:var(--mute);stroke-width:1.5}
+.knob .trk{fill:none;stroke:var(--line);stroke-width:4;stroke-linecap:round}
+.knob .arc{fill:none;stroke:var(--env);stroke-width:4;stroke-linecap:round}
+.knob .ptr{stroke:var(--ink);stroke-width:3;stroke-linecap:round}
+.cyc{display:flex;gap:8px;justify-content:center;margin-top:6px;direction:ltr}
+.cyc button{min-height:36px;font-size:14px;padding:0 12px}
+button.nm.info{font:inherit;font-size:13px;font-weight:500;min-height:0;padding:0 6px;border-radius:6px;border:1px dashed var(--mute);background:transparent;color:var(--ink);cursor:pointer;direction:ltr}
+.qi{display:inline-block;width:14px;height:14px;line-height:14px;border-radius:50%;background:var(--ink);color:var(--panel);font-size:10px;font-weight:700;text-align:center}
+.kinfo{position:absolute;top:24px;left:50%;transform:translateX(-50%);width:250px;z-index:5;direction:rtl;text-align:right;background:var(--panel);border:1px solid var(--ink);border-radius:8px;padding:8px 10px;font-size:13px;line-height:1.5;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.kinfo[hidden]{display:none}
+.man{margin-top:8px;padding:8px 10px;background:var(--bg);border-radius:8px;border:1px solid var(--env);display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center}
+.man[hidden]{display:none}.man label{grid-column:1/-1;font-size:13px}.man input{width:100%;accent-color:var(--env)}.man b{font-variant-numeric:tabular-nums;min-width:3.5em}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.tabs button{min-height:40px}
+.hint{font-size:13px;color:var(--mute);margin:0 0 12px}
+.txt{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:12px;align-items:start}
+.txt h2{color:var(--ink);font-size:18px;font-weight:700;margin:2px 0 8px}
+.txt h3{font-size:16px;font-weight:500;margin:12px 0 4px}
+.txt ol,.txt ul{margin:0;padding-inline-start:1.3em}.txt li{margin-bottom:6px}
+.txt summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px}
+.txt summary::-webkit-details-marker{display:none}
+.txt summary::before{content:'◂';color:var(--mute);font-size:14px;transition:transform .15s}
+.txt details[open]>summary::before{transform:rotate(-90deg)}
+.txt summary h2{margin:2px 0}.txt details[open]>summary{margin-bottom:8px}
+.txt details+details{margin-top:10px;padding-top:8px;border-top:1px solid var(--line)}
+.en{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+.eq{direction:ltr;text-align:center;font-size:17px;background:var(--bg);border-radius:8px;padding:6px;margin:6px 0}
+.dot{display:inline-block;width:14px;height:6px;border-radius:3px;vertical-align:middle}
+table{border-collapse:collapse;width:100%;font-size:14px}
+td,th{border-bottom:1px solid var(--line);padding:4px 6px;text-align:right;vertical-align:top}
+th{font-weight:500;color:var(--mute)}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+.vt td,.vt th{text-align:center;font-variant-numeric:tabular-nums}.vt tr.cur td{background:var(--bg);font-weight:700}
+.pop{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;z-index:20;padding:16px}.pop[hidden]{display:none}
+.pop .card{background:var(--panel);border-radius:12px;padding:16px 18px;max-width:min(900px,96vw);max-height:94vh;overflow:auto;position:relative}
+.pop h3{margin:0 0 10px;font-size:18px;font-weight:500;padding-inline-end:40px;direction:ltr;text-align:right}
+.pop .imgs{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.pop img{height:min(55vh,420px);width:auto;max-width:100%;object-fit:contain;border-radius:6px;border:1px solid var(--line);background:#fff}
+.pop .x{position:absolute;top:10px;inset-inline-end:10px;min-height:36px;padding:0 12px}
+.pop .more{display:inline-block;margin-top:12px;margin-inline-end:16px;font-size:15px}
+@media(max-width:860px){.main,.txt{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.read{grid-template-columns:1fr 1fr}}
+.doclink{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:15px;background:var(--bg)}.doclink:hover{border-color:var(--ink)}
+button:disabled{opacity:.45;cursor:default}
+.pop h3{padding-left:48px}
+@media(min-width:861px){.main{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}}
+.pop img[src*="shape"]{height:150px;align-self:center}
+.scope{height:360px}
+.kn{width:88px}
+.knob.blue .face{fill:#2f63c8;stroke:#222}.knob.blue .ptr{stroke:#fff}
+.knob.white .face{fill:#fff;stroke:#222}.knob.white .ptr{stroke:#222}
+.knobs+.knobs{margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
+.read .c1{color:#c2402a}.read .c4{color:var(--trem)}.read .c3{color:var(--vol)}
+.patchlist td{direction:ltr;text-align:left}
+.vars{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 12px}.vars span{font-size:14px;color:var(--mute)}.vars button{min-height:36px;padding:0 12px;font-size:14px;direction:ltr}
+body.t1 .x23{display:none}
+.gv{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px;font-size:14px}.gv span{color:var(--mute)}.gv button{min-height:36px;padding:0 12px;font-size:14px}
+.say{margin:0 0 12px;font-size:16px;min-height:1.6em}
+@media(min-width:861px){.main{grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr)}}
+.dia{justify-content:center}#patch{max-width:380px}
+.vt{margin-top:10px;font-size:15px}.vt td{border:2px solid transparent;border-bottom-color:var(--line)}.vt td.hi{font-weight:700}.vt td:first-child{text-align:right}.vt td.now{border-color:var(--env);background:var(--bg)}
+.grp{display:inline-flex;gap:6px}#patch .pk{cursor:pointer;touch-action:none}#patch{max-width:430px}
+.red{border-top:4px solid #e2001a}.blue{border-top:4px solid #5bbbe8}
+.red .knob .face{fill:#d8232f;stroke:#222}.blue .knob .face{fill:#5bbbe8;stroke:#222}.red .knob .ptr{stroke:#fff}.blue .knob .ptr{stroke:#111}
+#kick{touch-action:none;user-select:none;-webkit-user-select:none}.vars .grp+span{margin-inline-start:10px}
+.scope{height:420px}
+</style>
+</head>
+<body class="t1">
+<div class="band">
+<div class="top">
+<div>
+<h1><span class="en">EOR</span>, <span class="en">EOF</span> ו־<span class="en">Half-R</span> · <span class="en">4ms PEG</span></h1>
+<p class="lede">שלוש יציאות שלא מוציאות מעטפת אלא מודיעות איפה היא נמצאת. בכל רגע הן גבוהות או נמוכות, בלי שום דבר באמצע. ל־<span class="en">EOC</span> של <span class="en">Maths</span> קוראים כאן <span class="en">EOF</span></p>
+</div>
+<div class="btns">
+<button class="go" id="kick" title="אפשר גם מקש רווח">טריגר ▸ Async</button>
+<button id="pause" aria-pressed="false">⏸ פאוזה</button>
+<button id="snd" aria-pressed="false">▸ הפעלת צליל</button>
+<button id="reset">↺ חזרה לערכי ההתחלה</button>
+<button id="theme" aria-pressed="false">מצב כהה</button>
+</div>
+</div>
+<div class="tabs" role="group" aria-label="חלקי הדף" id="tabs"><button data-s="1" aria-pressed="true">1 · שלוש היציאות</button><button data-s="2" aria-pressed="false">2 · מה <span class="en">EOR</span> מפעיל</button><button data-s="3" aria-pressed="false">3 · מה <span class="en">EOF</span> מפעיל</button><button data-s="4" aria-pressed="false">4 · מה <span class="en">Half-R</span> מפעיל</button></div>
+<div class="vars"><span class="x23">הכבל נכנס אל:</span><span class="x23 grp" id="dests"><button data-go data-d="async">Async in</button><button data-go data-d="qnt">QNT in</button></span><span>היציאות מוציאות:</span><span class="grp" id="kinds"><button data-go data-k="gate">Gate</button><button data-go data-k="trig">Trigger</button></span></div>
+<p class="say" id="say" aria-live="polite"></p>
+<div class="main">
+<div class="mod dia"><span class="screw a"></span><span class="screw b"></span>
+<svg id="patch" direction="ltr" viewBox="-10 -130 881 1232" role="img" aria-label="תרשים הפאץ' על הפאנל של PEG. רשימת הכבלים מופיעה למטה, תחת הפאץ'.">
+<image href="img/peg_panel.png" x="0" y="0" width="861" height="1092"/>
+<g id="face"></g>
+<g class="lk" id="serge"><title>תמונה מהמודול</title><rect x="290" y="-122" width="280" height="76" rx="10" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/>
+<text x="430" y="-91" text-anchor="middle" font-size="27" font-weight="700" fill="var(--ink)">Serge sequencer</text><text x="430" y="-60" text-anchor="middle" font-size="24" fill="var(--mute)">AEP out</text></g>
+<g id="cables" fill="none" stroke-linecap="round" pointer-events="none"></g>
+</svg>
+</div>
+<div class="side">
+<div class="mod"><span class="screw a"></span><span class="screw b"></span>
+<h2>צג: שמונה השניות האחרונות</h2>
+<div class="scope"><canvas id="scope"></canvas></div>
+<div class="gv" id="gv"><span>להציג על המעטפת:</span><button data-g="0" aria-pressed="true">EOR</button><button data-g="1" aria-pressed="true">EOF</button><button data-g="2" aria-pressed="true">Half-R</button></div>
+<table class="vt" id="states"></table>
+<p class="note">המסגרת מסמנת איפה הערוץ נמצא עכשיו. ההחזקה קיימת רק כשב־<span class="en">Async</span> נכנס שער ארוך.</p>
+</div>
+</div>
+</div>
+<div class="rack">
+<div class="mod red"><span class="screw a"></span><span class="screw b"></span><h2>PEG red <small>· EOR, EOF</small></h2><div class="knobs" id="k0"></div><div class="cyc"><button id="p0"></button><button id="y0" aria-pressed="false">Cycle</button></div></div>
+<div class="mod blue"><span class="screw a"></span><span class="screw b"></span><h2>PEG blue <small>· EOF, Half-R</small></h2><div class="knobs" id="k1"></div><div class="cyc"><button id="p1"></button><button id="y1" aria-pressed="false">Cycle</button></div></div>
+</div>
+<p class="hint">לחיצה קצרה על כפתור הטריגר (או על מקש רווח) שולחת טריגר. לחיצה ארוכה שולחת שער, והמעטפת נשארת למעלה עד שעוזבים. את הכפתורים גוררים למעלה או למטה, ולחיצה כפולה מחזירה לערך ההתחלה. את <span class="en">Ping</span> מקישים פעמיים, והזמן בין ההקשות הוא אורך המעטפת. בצליל, הערוץ האדום הוא התו הנמוך והכחול הגבוה.</p>
+<div class="txt"><div class="mod"><span class="screw a"></span><span class="screw b"></span>
+<details><summary><h2>איך זה עובד</h2></summary>
+<ol>
+<li><b><span class="en">EOR</span>, End of Rise: "המעטפת יורדת".</b> היא קופצת למעלה כשהירידה מתחילה, ויורדת כשהמעטפת נגמרת. במנוחה, בעלייה ובהחזקה היא נמוכה.</li>
+<li><b><span class="en">EOF</span>, End of Fall: "המעטפת עולה או נחה".</b> היא קופצת למעלה כשהירידה נגמרת, ונשארת גבוהה במנוחה ובעלייה. בהחזקה ובירידה היא נמוכה.</li>
+<li><b><span class="en">Half-R</span>, Half-Rise: "אמצע המעטפת".</b> היא עולה אחרי חצי מזמן העלייה ויורדת אחרי חצי מזמן הירידה. בהחזקה היא גבוהה, במנוחה נמוכה.</li>
+<li><b><span class="en">Half-R</span> מודדת זמן ולא מתח.</b> לכן <span class="en">Curve</span> משנה את צורת המעטפת אבל לא מזיז את ה־<span class="en">Half-R</span>.</li>
+<li><b><span class="en">Skew</span> קובע את הרוחב של <span class="en">EOR</span> ו־<span class="en">EOF</span>.</b> ימינה: הירידה ארוכה, אז ה־<span class="en">EOR</span> רחב וה־<span class="en">EOF</span> צר. שמאלה: להפך.</li>
+<li><b>ב־<span class="en">Half-R</span> ה־<span class="en">Skew</span> קובע רק מתי.</b> הרוחב שלה תמיד חצי מאורך המעטפת, וה־<span class="en">Skew</span> מזיז אותה קדימה או אחורה.</li>
+</ol>
+</details>
+<details><summary><h2>איזו יציאה נמצאת איפה</h2></summary>
+<table>
+<tr><th></th><th>ערוץ אדום</th><th>ערוץ כחול</th></tr>
+<tr><td><span class="en">EOR</span></td><td>יש</td><td>רק דרך <span class="en">System Mode</span></td></tr>
+<tr><td><span class="en">EOF</span></td><td>יש</td><td>יש</td></tr>
+<tr><td><span class="en">Half-R</span></td><td>רק דרך <span class="en">System Mode</span></td><td>יש</td></tr>
+</table>
+<p class="note">ככה המודול יוצא מהמפעל. אם יציאה לא מתנהגת כמו בדף, ייתכן שמישהו שינה אותה ב־<span class="en">System Mode</span>, וההגדרה נשמרת גם אחרי כיבוי.</p>
+<h3><span class="en">System Mode</span></h3>
+<ol>
+<li>מחזיקים את <span class="en">Ping</span> של הערוץ חמש שניות, עד שהאורות מהבהבים, ועוזבים. ה־<span class="en">Ping</span> נמחק בדרך.</li>
+<li>מקישים על <span class="en">Ping</span> עד שנדלקת הנורה של היציאה שרוצים לשנות.</li>
+<li>לוחצים על <span class="en">Cycle</span> כדי לבחור. הנורה של <span class="en">Cycle</span> מראה מה נבחר, לפי הטבלה.</li>
+<li>מחזיקים את <span class="en">Ping</span> שתי שניות כדי לצאת, ומקישים קצב חדש.</li>
+</ol>
+<table>
+<tr><th>נורת <span class="en">Cycle</span></th><th><span class="en">EOR / Half-R</span></th><th><span class="en">EOF</span></th></tr>
+<tr><td>כבויה</td><td class="en">EOR gate</td><td class="en">EOF gate</td></tr>
+<tr><td>מהבהבת חלש ולאט</td><td class="en">EOR trigger</td><td class="en">EOF trigger</td></tr>
+<tr><td>דולקת</td><td class="en">Half-R gate</td><td class="en">Tap clock gate</td></tr>
+<tr><td>מהבהבת חזק ומהר</td><td class="en">Half-R trigger</td><td class="en">Tap clock trigger</td></tr>
+</table>
+<p class="note"><span class="en">Tap clock</span> הופך את <span class="en">EOF</span> לשעון קבוע בקצב שהקשתם, בלי קשר למעטפת.</p>
+</details>
+<details><summary><h2><span class="en">Async</span> או <span class="en">QNT</span>, <span class="en">Gate</span> או <span class="en">Trigger</span></h2></summary>
+<ul>
+<li><b><span class="en">Async in</span></b> מפעיל מעטפת אחת מיד. אם השער נשאר גבוה, המעטפת נשארת למעלה ויורדת רק כשהוא נגמר.</li>
+<li><b><span class="en">QNT in</span></b> מחכה לפעימת ה־<span class="en">Ping</span> הבאה. אם השער נשאר גבוה, המעטפת חוזרת על עצמה.</li>
+<li><b><span class="en">Trigger</span></b> הוא פולס של 4 אלפיות שנייה ברגע שהיציאה עולה. הוא תמיד מפעיל מעטפת אחת. זו הגדרה ב־<span class="en">System Mode</span>.</li>
+</ul>
+<table>
+<tr><th><span class="en">Gate</span></th><th><span class="en">Async in</span></th><th><span class="en">QNT in</span></th></tr>
+<tr><td><span class="en">EOR</span></td><td>עולה בשיא של האדום ונשאר למעלה לאורך הירידה שלו</td><td>חוזר לאורך הירידה, שקט במנוחה</td></tr>
+<tr><td><span class="en">EOF</span></td><td>למעלה כל הזמן, גם במנוחה. יורד רק כשהאדום יורד</td><td>חוזר כל הזמן, נעצר כשהאדום יורד</td></tr>
+<tr><td><span class="en">Half-R</span></td><td>עולה באמצע העלייה ויורד מאמצע הירידה</td><td>חוזר לאורך חצי מהמעטפת, באמצע שלה</td></tr>
+</table>
+<p class="note">זאת הטעות הנפוצה: מחברים <span class="en">EOF</span> ומצפים לשקט עד הטריגר, אבל <span class="en">EOF</span> גבוהה במנוחה. כדי שהכחול יתחיל רק אחרי שהאדום סיים, מעבירים את <span class="en">EOF</span> ל־<span class="en">Trigger</span>.</p>
+</details>
+<details><summary><h2>הפאץ'</h2></summary>
+<table class="patchlist" dir="ltr" id="cables2"></table>
+<p class="note">כדי לשמוע את זה על המערכת מחברים את <span class="en">+5V ENV</span> של כל ערוץ ל־<span class="en">CV</span> של <span class="en">Veils</span>.</p>
+<p class="note">הדף נבנה לפי המדריך של <span class="en">PEG</span> (גרסה 4.3) ועוד לא נבדק מול המודול. המדריך לא כותב מה המתח של היציאות האלה, ולכן כתוב כאן רק גבוה ונמוך.</p>
+</details>
+<details><summary><h2>נסו</h2></summary>
+<ul>
+<li><b>ניחוש:</b> כבו את שלוש היציאות מתחת לצג, שלחו טריגר, ונסו לומר מתי כל אחת גבוהה. אחר כך הציגו אותן ובדקו.</li>
+<li><b>החזקה:</b> החזיקו את כפתור הטריגר לחוץ שתי שניות. איזו יציאה גבוהה בזמן שהמעטפת מחכה למעלה?</li>
+<li><b>רוחב או זמן:</b> הדליקו <span class="en">Cycle</span> בשני הערוצים וסובבו את ה־<span class="en">Skew</span>. ה־<span class="en">EOR</span> מתרחב, וה־<span class="en">Half-R</span> רק זז.</li>
+<li><b>כמה חזרות:</b> בטאב 2, <span class="en">QNT in</span>, סובבו את ה־<span class="en">Skew</span> האדום וספרו כמה פעמים הכחול חוזר.</li>
+<li><b>מי מתחיל אחרי מי:</b> בטאב 3, <span class="en">Async in</span>, החליפו בין <span class="en">Gate</span> ל־<span class="en">Trigger</span>. למה עם <span class="en">Gate</span> הכחול פתוח עוד לפני הטריגר?</li>
+</ul>
+</details>
+</div><div class="mod"><span class="screw a"></span><span class="screw b"></span>
+<h2>מ־<span class="en">Maths</span> אל <span class="en">PEG</span></h2>
+<table>
+<tr><th class="en">Maths</th><th class="en">PEG</th><th></th></tr>
+<tr><td class="en">EOR</td><td class="en">EOR</td><td>גבוהה בירידה</td></tr>
+<tr><td class="en">EOC</td><td class="en">EOF</td><td>נמוכה בירידה, גבוהה במנוחה</td></tr>
+<tr><td>אין</td><td class="en">Half-R</td><td>גבוהה באמצע המעטפת</td></tr>
+<tr><td class="en">Cycle in</td><td class="en">QNT in</td><td>חוזר כל עוד השער גבוה</td></tr>
+<tr><td class="en">Trig in</td><td class="en">Async in</td><td>מתחיל מיד. ב־<span class="en">PEG</span> שער ארוך גם מחזיק למעלה</td></tr>
+</table>
+<ul style="margin-top:12px">
+<li><a href="maths-eor-eoc.html"><span class="en">EOR</span> ו־<span class="en">EOC</span> ב־<span class="en">Maths</span></a>: אותו הסבר למערכת הקטנה.</li>
+<li><a href="peg-bouncing-ball.html#eor">כדורים מקפצים</a>: <span class="en">EOR</span> אל <span class="en">QNT in</span>. הכדור קופץ כל עוד האדום יורד.</li>
+</ul>
+</div></div>
+</div>
+<div id="pop" class="pop" hidden><div class="card" role="dialog" aria-modal="true" aria-labelledby="popT"><button class="x" id="popX" aria-label="סגירה">✕</button><h3 id="popT"></h3><div class="imgs" id="popI"></div></div></div>
+<script>
+{
+const $=id=>document.getElementById(id),clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+const WIN=8,PULSE=.004;                                  // trigger mode: 4 ms (manual p.8)
+let tab=1,dest='async',kind='gate';
+const factor=i=>i>=0?i+1:1/(1-i),divName=i=>i===0?'=':i>0?'x'+(i+1):'/'+(1-i);
+// Curve: 17 positions (-8..8), same model as peg-bouncing-ball.html
+function curveRF(c){if(Math.abs(c)<=4)return[c/4,c/4];return c<0?[-1,-1+(-4-c)/2]:[1,1-(c-4)/2]}
+function shape(x,r){if(r===0)return x;const y=r<0?x*x*x*x:1-Math.pow(1-x,4),a=Math.abs(r);return(1-a)*x+a*y}
+
+// ---------- PEG channel: st 0 = rest, 1 = rise, 2 = sustain (gate held in Async), 3 = fall ----------
+const mk=()=>({p:{ping:3,div:0,skew:.5,curve:0},cyc:false,
+  zero(){this.st=0;this.ph=0;this.gate=false;this.q=false;this.pend=false;this.ck=0;this.tk=0},
+  T(){return this.p.ping/factor(this.p.div)},
+  go(){this.st=1;this.pend=false},
+  async(v){if(v&&!this.gate)this.go();this.gate=v},       // starts at once; a held gate sustains
+  qnt(v){if(v&&!this.q)this.pend=true;this.q=v},          // waits for the next ping; a held gate repeats
+  step(dt){const T=this.T(),k=this.p.skew;let tick=false;this.ck+=dt/T;if(this.ck>=1){this.ck%=1;this.tk++;tick=true}
+    if(this.st===0){if(this.cyc||(tick&&(this.q||this.pend)))this.go()}
+    if(this.st===1){this.ph+=dt/Math.max(1e-5,T*(1-k));if(this.ph>=1){this.ph=1;this.st=this.gate?2:3}}
+    else if(this.st===2){if(!this.gate)this.st=3}
+    else if(this.st===3){this.ph-=dt/Math.max(2e-4,T*k);if(this.ph<=0){this.ph=0;this.st=0;
+      if(this.cyc||((this.q||this.pend)&&(this.ck<.03||this.ck>.97)))this.go()}}},
+  lvl(){return shape(this.ph,curveRF(this.p.curve)[this.st===3?1:0])}});
+const CH=[mk(),mk()],R=CH[0],B=CH[1];
+// the three outputs, manual p.7: 0 = red EOR, 1 = red EOF, 2 = blue Half-R. Half-R goes by time (ph), not by voltage
+const OUT=[()=>R.st===3,()=>R.st<2,()=>(B.st===1&&B.ph>=.5)||B.st===2||(B.st===3&&B.ph>.5)];
+const NAME=['EOR','EOF','Half-R'],SRC=[0,0,1];
+let raw=[false,true,false],tm=[0,0,0],out=[0,1,0],shown=[0,1,0],latch=[null,null,null],hand=false;
+function control(dt){
+  if(tab>1){const i=tab-2,t=CH[1-SRC[i]],v=!!out[i];if(dest==='async')t.async(v);else t.qnt(v)}
+  R.step(dt);B.step(dt);
+  for(let i=0;i<3;i++){const v=OUT[i]();if(v&&!raw[i])tm[i]=PULSE;raw[i]=v;out[i]=(kind==='gate'?v:tm[i]>0)?1:0;tm[i]-=dt;
+    if(out[i]!==shown[i])latch[i]=out[i]}}                 // so that a short pulse is not lost between two samples
+const srcs=()=>tab===1?[R,B]:[CH[SRC[tab-2]]];
+function press(v){if(v&&window.PAUSED)$('pause').click();hand=v;for(const c of srcs())c.async(v)}
+
+// ---------- sound: red = low note, blue = high note ----------
+let ctx=null,on=false,master,hist=[],simT=0,cnt=0,last=null;const a=[0,0],ph=[0,0],TAU=2*Math.PI;
+function push(){for(let i=0;i<3;i++){shown[i]=latch[i]===null?out[i]:latch[i];latch[i]=null}
+  hist.push({t:simT,e0:R.lvl(),e1:B.lvl(),s0:R.st,s1:B.st,k0:R.tk,k1:B.tk,g0:shown[0],g1:shown[1],g2:shown[2]});if(hist.length>9000)hist.splice(0,3000)}
+function process(e){const L=e.outputBuffer.getChannelData(0),dt=1/ctx.sampleRate,k=1-Math.exp(-dt/.003);let l0=R.lvl(),l1=B.lvl();
+  for(let n=0;n<L.length;n++){if((n&7)===0){control(dt*8);l0=R.lvl();l1=B.lvl()}
+    a[0]+=(l0-a[0])*k;a[1]+=(l1-a[1])*k;let y=0;
+    for(let i=0;i<2;i++){ph[i]=(ph[i]+(i?330:220)*dt)%1;y+=(i?.16:.2)*a[i]*a[i]*(Math.sin(TAU*ph[i])+.3*Math.sin(TAU*2*ph[i]))}
+    L[n]=y;simT+=dt;if(++cnt>=ctx.sampleRate/400){cnt=0;push()}}}
+function init(){if(ctx)return true;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;
+  ctx=new AC();const node=ctx.createScriptProcessor(1024,0,1);node.onaudioprocess=process;window._keep=node;
+  master=ctx.createGain();master.gain.value=0;node.connect(master);master.connect(ctx.destination);return true}
+function setSound(v){if(!init())return;on=v;if(on)ctx.resume().catch(()=>{});else setTimeout(()=>{if(!on)ctx.suspend()},200);master.gain.setTargetAtTime(on?1:0,ctx.currentTime,.03);
+  $('snd').setAttribute('aria-pressed',on);$('snd').textContent=on?'■ כיבוי צליל':'▸ הפעלת צליל'}
+$('snd').onclick=()=>setSound(!on);
+function simulate(now){if(last===null){last=now;return}const d=Math.min(.1,(now-last)/1000);last=now;if(d<=0)return;
+  const N=Math.ceil(d/.0005);for(let i=0;i<N;i++){control(d/N);simT+=d/N;if(++cnt>=5){cnt=0;push()}}}
+
+// ---------- trigger button: a short press is a trigger, a long one is a gate ----------
+$('kick').addEventListener('pointerdown',e=>{if(e.button)return;$('kick').setPointerCapture(e.pointerId);press(true)});
+for(const t of['pointerup','pointercancel','lostpointercapture'])$('kick').addEventListener(t,()=>{if(hand)press(false)});
+const isKey=e=>(e.key===' '||(e.key==='Enter'&&e.target===$('kick')))&&$('pop').hidden&&(e.target===$('kick')||!(e.target.closest&&e.target.closest('button,summary,a')));
+addEventListener('keydown',e=>{if(isKey(e)){e.preventDefault();if(!e.repeat)press(true)}});
+addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter'){if(e.target===$('kick'))e.preventDefault();if(hand)press(false)}});
+addEventListener('blur',()=>{if(hand)press(false)});
+
+// ---------- knobs: rack + the same knobs on the panel ----------
+const DEFS={1:[{ping:3,div:0,skew:.5,curve:0},{ping:3,div:0,skew:.5,curve:0}],2:[{ping:4,div:0,skew:.7,curve:0},{ping:.5,div:0,skew:.8,curve:0}],
+  3:[{ping:4,div:0,skew:.5,curve:0},{ping:.5,div:0,skew:.8,curve:0}],4:[{ping:.5,div:0,skew:.8,curve:0},{ping:4,div:0,skew:.5,curve:0}]};
+const store=JSON.parse(JSON.stringify(DEFS));
+const pct=v=>Math.round(v*100)+'%',cur=v=>v===0?'Linear':v===-4?'Expo':v===4?'Log':v<-4?'Expo rise':v>4?'Log rise':v<0?'→ Expo':'→ Log',secs=t=>t<1?Math.round(t*1000)+' ms':t.toFixed(2)+' s';
+const KN=[[0,'div','Div/Mult',-7,7,divName,1,[100,318]],[0,'skew','Skew',0,1,pct,0,[286,454]],[0,'curve','Curve',-8,8,cur,1,[318,646]],
+ [1,'div','Div/Mult',-7,7,divName,1,[761,318]],[1,'skew','Skew',0,1,pct,0,[576,454]],[1,'curve','Curve',-8,8,cur,1,[545,646]]];
+const ARC=(a0,a1)=>{const p=a=>[29+22*Math.sin(a*Math.PI/180),29-22*Math.cos(a*Math.PI/180)],[x0,y0]=p(a0),[x1,y1]=p(a1);return`M${x0} ${y0}A22 22 0 ${Math.abs(a1-a0)>180?1:0} 1 ${x1} ${y1}`};
+const svgEl=(t,at,p)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',t);for(const k in at)e.setAttribute(k,at[k]);p.appendChild(e);return e},face=$('face'),setters=[{},{}];
+for(const[c,k,name,min,max,fmt,q,pos]of KN){
+  const w=document.createElement('div'),z=min<0?0:-150;w.className='kn';let v=0,acc=0;
+  w.innerHTML=`<div class="nm">${name}</div><div class="knob" tabindex="0" role="slider" aria-label="PEG ${c?'blue':'red'} ${name}" aria-valuemin="${min}" aria-valuemax="${max}"><svg viewBox="0 0 58 58"><path class="trk" d="${ARC(-150,150)}"/><path class="arc"/><circle class="face" cx="29" cy="29" r="16"/><line class="ptr" x1="29" y1="29" x2="29" y2="15"/></svg></div><div class="val"></div>`;
+  $('k'+c).appendChild(w);const el=w.querySelector('.knob'),arc=w.querySelector('.arc'),ptr=w.querySelector('.ptr'),val=w.querySelector('.val');
+  const pg=svgEl('g',{class:'pk'},face);svgEl('title',{},pg).textContent=name;svgEl('circle',{cx:pos[0],cy:pos[1],r:52,fill:'#b1b3b6'},pg);const pl=svgEl('line',{x1:pos[0],y1:pos[1],x2:pos[0],y2:pos[1]-51,stroke:'#000','stroke-width':6},pg);
+  const set=setters[c][k]=x=>{acc=clamp(x,min,max);v=q?Math.round(acc):acc;CH[c].p[k]=v;const an=-150+300*(v-min)/(max-min);
+    ptr.setAttribute('transform',`rotate(${an} 29 29)`);pl.setAttribute('transform',`rotate(${an} ${pos[0]} ${pos[1]})`);arc.setAttribute('d',Math.abs(an-z)<.5?'':ARC(Math.min(an,z),Math.max(an,z)));
+    val.textContent=fmt(v);el.setAttribute('aria-valuenow',v);el.setAttribute('aria-valuetext',fmt(v));pings()};
+  for(const n of[el,pg]){let y0=null,v0=0;
+    n.addEventListener('pointerdown',e=>{y0=e.clientY;v0=acc;n.setPointerCapture(e.pointerId);if(n===el)el.focus();e.preventDefault()});
+    n.addEventListener('pointermove',e=>{if(y0!==null)set(v0+(y0-e.clientY)/(e.shiftKey?600:180)*(max-min))});
+    for(const t of['pointerup','pointercancel'])n.addEventListener(t,()=>y0=null);
+    n.addEventListener('dblclick',()=>set(DEFS[tab][c][k]))}
+  el.addEventListener('wheel',e=>{e.preventDefault();set(v-Math.sign(e.deltaY)*(q||.02))},{passive:false});
+  el.addEventListener('keydown',e=>{const s={ArrowUp:1,ArrowRight:1,ArrowDown:-1,ArrowLeft:-1}[e.key];if(s){e.preventDefault();set(v+s*(q||.01))}else if(e.key==='Home'||e.key==='End'){e.preventDefault();set(e.key==='Home'?min:max)}});
+}
+function pings(){for(const c of[0,1])$('p'+c).textContent='Ping · '+secs(CH[c].p.ping)}
+const lastTap=[-99,-99];
+function tap(c){const n=performance.now()/1000,d=n-lastTap[c];lastTap[c]=n;if(d>.06&&d<12){CH[c].p.ping=d;CH[c].ck=0}pings()}
+const flip=c=>{CH[c].cyc=!CH[c].cyc;$('y'+c).setAttribute('aria-pressed',CH[c].cyc)};
+const canCycle=c=>srcs().includes(CH[c]);                 // the triggered channel runs only from the cable
+function btn(x,y,r,t,fn){const c=svgEl('circle',{cx:x,cy:y,r,stroke:'#fff','stroke-width':3,class:'pk'},face);svgEl('title',{},c).textContent=t;c.addEventListener('click',fn);return c}
+const lit=[0,1].map(c=>{$('p'+c).onclick=()=>tap(c);$('y'+c).onclick=()=>flip(c);
+  return{ping:btn(c?660:202,134,28,'Ping',()=>tap(c)),cyc:btn(c?500:360,124,27,'Cycle',()=>{if(canCycle(c))flip(c)}),env:svgEl('circle',{cx:c?717:141,cy:640,r:12},face)}});
+const LED=[[214,773],[330,773],[649,773]].map(([cx,cy])=>svgEl('circle',{cx,cy,r:15,stroke:'#fff','stroke-width':3},face)),LED4=svgEl('circle',{cx:530,cy:773,r:15,stroke:'#fff','stroke-width':3},face);
+
+// ---------- cables ----------
+const COL=['#1fae4a','#f0a020','#ff4fa0'],UP='S600 420 625 320S600 235 571 221';
+const CB={in0:['M412 -46C340 30 150 40 195 215S290 300 352 320','#2fa6c9'],in1:['M448 -46C520 30 710 40 665 215S570 300 508 320','#2fa6c9'],
+ o0async:['M205 842C300 800 440 760 440 600S460 440 500 322',COL[0]],o0qnt:['M205 842C300 800 440 760 440 600'+UP,COL[0]],
+ o1async:['M330 842C360 780 435 720 435 600S455 440 500 322',COL[1]],o1qnt:['M330 842C360 780 440 720 440 600'+UP,COL[1]],
+ o2async:['M655 842C560 800 425 740 425 600S405 440 360 322',COL[2]],o2qnt:['M655 842C560 800 425 740 425 600S260 420 235 320S260 235 289 221',COL[2]]},cab={};
+for(const k in CB){const g=svgEl('g',{},$('cables'));svgEl('path',{d:CB[k][0],stroke:'#1b1b1b','stroke-width':17,'stroke-opacity':.55},g);cab[k]=svgEl('path',{d:CB[k][0],stroke:CB[k][1],'stroke-width':11},g);cab[k].g=g}
+
+// ---------- scope: every lane is an envelope with its output drawn on top ----------
+const sc=$('scope'),sx=sc.getContext('2d');
+new ResizeObserver(()=>{const d=devicePixelRatio||1;sc.width=sc.clientWidth*d;sc.height=sc.clientHeight*d;sx.setTransform(d,0,0,d,0,0)}).observe(sc);
+const ENV=[['PEG red','#ff8a6e'],['PEG blue','#6fc3f5']],GC=['#4fdc7f','#ffc55c','#ff8cc8'],vis=[true,true,true];
+const PH=[['מנוחה','rgba(255,255,255,.05)','#b9c4be'],['עלייה','rgba(95,170,240,.20)','#9fd0ff'],['החזקה','rgba(200,170,60,.20)','#f0dc92'],['ירידה','rgba(226,85,58,.20)','#ffab98']];
+function bands(pts,X,k,y,h){let j=0;while(j<pts.length){const c=pts[j][k],s=j;while(j<pts.length&&pts[j][k]===c)j++;const x0=Math.max(0,X(pts[s].t)),x1=X(pts[Math.min(j,pts.length-1)].t),n=PH[c];
+  sx.fillStyle=n[1];sx.fillRect(x0,y,x1-x0,h);const m=Math.min((x0+x1)/2,X(simT)-80);if(x1-x0>44&&m-x0>20&&m>95){sx.fillStyle=n[2];sx.font='500 13px Rubik,sans-serif';sx.textAlign='center';sx.direction='rtl';sx.fillText(n[0],m,y+15)}}}
+function lab(t,col,y,right){sx.font='500 13px Rubik,sans-serif';sx.direction='ltr';sx.textAlign='left';const tw=sx.measureText(t).width,x=right?right-tw-8:8;sx.fillStyle='rgba(8,17,13,.85)';sx.fillRect(x-4,y-12,tw+8,17);sx.fillStyle=col;sx.fillText(t,x,y)}
+function drawScope(){const w=sc.clientWidth,H=sc.clientHeight;if(!w)return;sx.clearRect(0,0,w,H);if(hist.length<2)return;
+  const L=tab===1?[[0,0],[0,1],[1,2]]:[[SRC[tab-2],tab-2],[1-SRC[tab-2],-1]],t0=simT-WIN,X=t=>(t-t0)/WIN*w,h=H/L.length;
+  let i0=hist.length-1;while(i0>0&&hist[i0].t>t0)i0--;const pts=hist.slice(i0);
+  L.forEach(([c,g],i)=>{const y=i*h,bot=y+h-9,hh=h-44;
+    bands(pts,X,'s'+(tab===1?c:L[0][0]),y,h);
+    sx.strokeStyle='rgba(160,200,180,.22)';sx.lineWidth=1;sx.beginPath();sx.moveTo(0,y+h-.5);sx.lineTo(w,y+h-.5);sx.stroke();
+    if(g<0&&dest==='qnt'){sx.strokeStyle='rgba(220,230,240,.35)';sx.setLineDash([3,5]);sx.beginPath();for(let j=1;j<pts.length;j++)if(pts[j]['k'+c]!==pts[j-1]['k'+c]){sx.moveTo(X(pts[j].t),y+22);sx.lineTo(X(pts[j].t),y+h)}sx.stroke();sx.setLineDash([])}
+    const line=(k,col,am,lw,sq)=>{sx.strokeStyle=col;sx.lineWidth=lw;sx.beginPath();pts.forEach((p,n)=>{const x=X(p.t),v=bot-p[k]*am;if(!n)return sx.moveTo(x,v);if(sq&&p[k]!==pts[n-1][k])sx.lineTo(x,bot-pts[n-1][k]*am);sx.lineTo(x,v)});sx.stroke()};
+    line('e'+c,ENV[c][1],hh,2.6);lab(ENV[c][0],ENV[c][1],y+16);
+    if(g<0&&dest==='qnt')lab('- - Ping','#c9d3dc',y+16,w);
+    if(g>=0&&vis[g]){line('g'+g,GC[g],hh+10,2,true);lab(NAME[g],GC[g],y+16,w)}})}
+
+// ---------- texts ----------
+const E=s=>`<span class="en">${s}</span>`;
+const SAY={gate1:`לחצו על הטריגר. בשני הערוצים אותה מעטפת: ${E('EOR')} גבוהה בירידה, ${E('EOF')} גבוהה בעלייה ובמנוחה, ו־${E('Half-R')} גבוהה מאמצע העלייה עד אמצע הירידה.`,
+ trig1:`כל יציאה שולחת רק פולס קצר ברגע שהיא עולה: ${E('EOR')} בתחילת הירידה, ${E('EOF')} בסוף הירידה, ו־${E('Half-R')} באמצע העלייה.`,
+ gate2async:`בשיא של האדום ה־${E('EOR')} עולה והכחול מתחיל מיד. השער נשאר גבוה לאורך כל הירידה, אז הכחול מחכה למעלה ויורד רק כשהאדום סיים.`,
+ gate2qnt:`הכחול חוזר על עצמו כל עוד ה־${E('EOR')} גבוהה, כלומר לאורך הירידה של האדום. במנוחה הוא שותק. הקווים המקווקווים הם ה־${E('Ping')} של הכחול.`,
+ trig2async:`ה־${E('EOR')} שולחת פולס בשיא של האדום, והכחול עושה מעטפת אחת מיד.`,
+ trig2qnt:`ה־${E('EOR')} שולחת פולס בשיא של האדום. הכחול מחכה ל־${E('Ping')} הבא שלו ועושה מעטפת אחת.`,
+ gate3async:`הכחול פתוח כבר במנוחה, כי ה־${E('EOF')} גבוהה. לחצו על הטריגר: הוא יורד כשהאדום מתחיל לרדת, ועולה שוב כשהאדום סיים.`,
+ gate3qnt:`הכחול חוזר על עצמו כבר במנוחה, כי ה־${E('EOF')} גבוהה. לחצו על הטריגר: הוא ממשיך גם בעלייה של האדום, ונעצר רק בירידה.`,
+ trig3async:`האדום עולה ויורד, וברגע שהוא סיים ה־${E('EOF')} שולחת פולס והכחול עושה מעטפת אחת. במנוחה שקט.`,
+ trig3qnt:`כשהאדום סיים, ה־${E('EOF')} שולחת פולס. הכחול מחכה ל־${E('Ping')} הבא שלו ועושה מעטפת אחת. במנוחה שקט.`,
+ gate4async:`כאן הכחול מפעיל את האדום. באמצע העלייה של הכחול האדום עולה ומחכה למעלה, ומאמצע הירידה הוא יורד.`,
+ gate4qnt:`כאן הכחול מפעיל את האדום. האדום חוזר על עצמו מאמצע העלייה עד אמצע הירידה של הכחול, בערך חצי מהזמן.`,
+ trig4async:`כאן הכחול מפעיל את האדום. באמצע העלייה של הכחול האדום עושה מעטפת אחת, עוד לפני השיא.`,
+ trig4qnt:`כאן הכחול מפעיל את האדום. אחרי אמצע העלייה של הכחול, האדום מחכה ל־${E('Ping')} הבא שלו ועושה מעטפת אחת.`};
+const hi='גבוהה',lo='נמוכה';
+const ST={gate:[[lo,lo,lo,hi],[hi,hi,lo,lo],[lo,'נמוכה ואז גבוהה',hi,'גבוהה ואז נמוכה']],trig:[['','','','פולס בהתחלה'],['','','','פולס בסוף'],['','פולס באמצע','','']]};
+const show=(el,v)=>el.style.display=v?'':'none';
+for(const b of document.querySelectorAll('#gv button'))b.onclick=()=>{const g=+b.dataset.g;vis[g]=!vis[g];b.setAttribute('aria-pressed',vis[g])};
+function ui(){document.body.className='t'+tab;const i=tab-2;
+  for(const b of document.querySelectorAll('#tabs button'))b.setAttribute('aria-pressed',+b.dataset.s===tab);
+  for(const b of document.querySelectorAll('#dests button'))b.setAttribute('aria-pressed',b.dataset.d===dest);
+  for(const b of document.querySelectorAll('#kinds button'))b.setAttribute('aria-pressed',b.dataset.k===kind);
+  for(const b of document.querySelectorAll('#gv button'))show(b,tab===1||+b.dataset.g===i);
+  $('say').innerHTML=SAY[kind+tab+(tab===1?'':dest)];
+  for(const c of[0,1])show($('y'+c),canCycle(c));
+  for(const k in cab)show(cab[k].g,k==='in0'?canCycle(0):k==='in1'?canCycle(1):k==='o'+i+dest);
+  $('states').innerHTML='<tr><th></th><th>מנוחה</th><th>עלייה</th><th>החזקה</th><th>ירידה</th></tr>'+ST[kind].map((r,g)=>tab===1||g===i?`<tr data-g="${g}"><td>${E(NAME[g])} · ${SRC[g]?'כחול':'אדום'}</td>${r.map(x=>`<td${x===hi||x.startsWith('פולס')?' class="hi"':''}>${x}</td>`).join('')}</tr>`:'').join('');
+  const n=['red','blue'],l=tab===1?['Serge AEP out → PEG red Async in','Serge AEP out (mult) → PEG blue Async in']:[`Serge AEP out → PEG ${n[SRC[i]]} Async in`,`PEG ${n[SRC[i]]} ${NAME[i]} out → PEG ${n[1-SRC[i]]} ${dest==='async'?'Async':'QNT'} in`];
+  $('cables2').innerHTML=l.map(c=>`<tr><td>${c}</td></tr>`).join('')}
+function clear(){for(const c of[0,1]){CH[c].zero();CH[c].cyc=false;$('y'+c).setAttribute('aria-pressed',false)}
+  hand=false;raw=[false,true,false];tm=[0,0,0];out=[0,kind==='gate'?1:0,0];shown=[...out];latch=[null,null,null];hist=[]}
+function load(s){for(const c of[0,1]){CH[c].p.ping=s[c].ping;for(const k in setters[c])setters[c][k](s[c][k])}}
+let first=true;
+function setTab(n){if(!first)store[tab]=[{...R.p},{...B.p}];first=false;tab=n;load(store[n]);clear();ui()}
+for(const b of document.querySelectorAll('#tabs button'))b.onclick=()=>{if(+b.dataset.s!==tab)setTab(+b.dataset.s)};
+for(const b of document.querySelectorAll('#dests button'))b.onclick=()=>{dest=b.dataset.d;clear();ui()};
+for(const b of document.querySelectorAll('#kinds button'))b.onclick=()=>{kind=b.dataset.k;clear();ui()};
+$('reset').onclick=()=>{load(DEFS[tab]);clear();ui()};
+
+// ---------- loop ----------
+const mix=(p,q,x)=>'rgb('+p.map((v,i)=>Math.round(v+(q[i]-v)*x)).join()+')';
+function tick(now){
+  if(on&&ctx.state==='running')last=null;else simulate(now);
+  drawScope();
+  for(const r of document.querySelectorAll('#states tr[data-g]'))[...r.children].forEach((c,i)=>c.classList.toggle('now',i===CH[SRC[+r.dataset.g]].st+1));
+  const off=[[70,12,12],[14,40,70]],full=[[255,150,130],[150,225,255]];
+  [0,1,2].forEach(i=>LED[i].setAttribute('fill',mix(off[SRC[i]],full[SRC[i]],shown[i])));
+  LED4.setAttribute('fill',mix(off[1],full[1],kind==='gate'&&B.st<2?1:0));
+  for(const c of[0,1]){lit[c].env.setAttribute('fill',mix(off[c],full[c],CH[c].lvl()));lit[c].cyc.setAttribute('fill',CH[c].cyc?'#3fe03a':'#2c5a2a');lit[c].ping.setAttribute('fill',CH[c].ck*CH[c].T()<Math.min(.12,CH[c].T()/2)?'#fff':'#9fb3d0');cab['in'+c].setAttribute('stroke-opacity',hand?1:.5)}
+  if(tab>1)cab['o'+(tab-2)+dest].setAttribute('stroke-opacity',shown[tab-2]?1:.45);
+  requestAnimationFrame(tick)}
+
+// ---------- module picture ----------
+function closePop(){$('pop').hidden=true}
+$('serge').addEventListener('click',()=>{$('popT').textContent='Serge sequencer';const i=new Image();i.src='img/serge_seq.jpg';i.alt='Serge sequencer';$('popI').replaceChildren(i);$('pop').hidden=false;$('popX').focus()});
+$('popX').onclick=closePop;$('pop').addEventListener('click',e=>{if(e.target.id==='pop')closePop()});addEventListener('keydown',e=>{if(e.key==='Escape')closePop()});
+
+// ---------- theme: light by default, even when the browser is dark ----------
+function applyTheme(t){document.documentElement.setAttribute('data-theme',t);const b=$('theme');b.setAttribute('aria-pressed',t==='dark');b.textContent=t==='dark'?'מצב בהיר':'מצב כהה';try{localStorage.setItem('theme',t)}catch(e){}}
+{let t='light';try{t=localStorage.getItem('theme')||'light'}catch(e){}applyTheme(t)}
+$('theme').onclick=()=>applyTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark');
+
+setTab({'#eor':2,'#eof':3,'#halfr':4}[location.hash]||1);requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>
