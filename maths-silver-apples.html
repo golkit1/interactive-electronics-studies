@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>תרגיל 5 · תפוחי הכסף</title>
+<script src="pause.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* באותו סגנון כמו maths-optomix-panning.html */
+:root{color-scheme:light;--bg:light-dark(#e7e6e1,#141619);--panel:light-dark(#f4f3ef,#1d2024);--ink:light-dark(#17181a,#ecebe6);--mute:light-dark(#5d5f63,#9ea2a8);--line:light-dark(#c9c7bf,#33373d);--env:#e2553a;--trem:#6c5fd6;--vol:#169a78;--amb:#BA7517;--scr:#08110d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+a{color:var(--trem)}
+.band{padding:14px max(2vw,12px);max-width:1240px;margin:auto}
+h1{font-size:clamp(22px,3vw,32px);line-height:1.1;margin:0;font-weight:700}
+.lede{color:var(--mute);margin:4px 0 0;font-size:15px}
+.top{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:10px;margin-bottom:10px}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button.go{background:var(--env);border-color:var(--env);color:#fff;font-weight:500;min-width:9em}
+button[aria-pressed=true]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+button.go[aria-pressed=true]{background:var(--env);border-color:var(--env);color:#fff}
+button:focus-visible,.knob:focus-visible{outline:3px solid var(--trem);outline-offset:2px}
+.mod{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px;position:relative}
+.mod h2{font-size:15px;font-weight:500;margin:0 0 6px;color:var(--mute)}
+.screw{position:absolute;width:9px;height:9px;border-radius:50%;background:var(--line);top:7px}
+.screw.a{left:7px}.screw.b{right:7px}
+.main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:12px;margin-bottom:12px}
+.dia{display:flex;align-items:center}
+#patch{width:100%;height:auto;display:block}
+#patch .lk{cursor:pointer}
+.side{display:flex;flex-direction:column;gap:12px}
+.room{position:relative;height:240px;background:var(--bg);border-radius:8px}
+.room canvas,.scope canvas{position:absolute;inset:0;width:100%;height:100%}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.seg button{min-height:36px;padding:0 10px;font-size:14px}
+.scope{background:var(--scr);border-radius:8px;position:relative;height:230px}
+.read{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:6px}
+.read div{background:var(--bg);border-radius:8px;padding:5px 10px}
+.read b{display:block;font-size:19px;font-weight:500;font-variant-numeric:tabular-nums;direction:ltr;text-align:right}
+.read span{font-size:13px;color:var(--mute)}
+.rack{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-bottom:6px;direction:ltr}
+.rack>.mod{direction:rtl}
+.rack .mod h2{color:var(--ink);font-weight:700;font-size:15px;direction:ltr;text-align:left;margin-bottom:2px}
+.rack .mod h2 small{font-weight:400;color:var(--mute);font-size:12px}
+.knobs{display:flex;flex-wrap:wrap;gap:6px 12px;justify-content:space-around;direction:ltr;user-select:none;-webkit-user-select:none}
+.kn{display:flex;flex-direction:column;align-items:center;width:96px;text-align:center;position:relative}
+.kn .nm{font-size:13px;font-weight:500;direction:ltr}
+.kn .val{font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums;direction:ltr;white-space:nowrap;min-height:1.5em}
+.knob{width:58px;height:58px;touch-action:none;cursor:ns-resize;border-radius:50%}
+.knob svg{width:100%;height:100%;display:block}
+.knob .face{fill:var(--bg);stroke:var(--mute);stroke-width:1.5}
+.knob .trk{fill:none;stroke:var(--line);stroke-width:4;stroke-linecap:round}
+.knob .arc{fill:none;stroke:var(--env);stroke-width:4;stroke-linecap:round}
+.knob .ptr{stroke:var(--ink);stroke-width:3;stroke-linecap:round}
+.cyc{display:flex;gap:8px;justify-content:center;margin-top:6px;direction:ltr}
+.cyc button{min-height:36px;font-size:14px;padding:0 12px}
+button.nm.info{font:inherit;font-size:13px;font-weight:500;min-height:0;padding:0 6px;border-radius:6px;border:1px dashed var(--mute);background:transparent;color:var(--ink);cursor:pointer;direction:ltr}
+.qi{display:inline-block;width:14px;height:14px;line-height:14px;border-radius:50%;background:var(--ink);color:var(--panel);font-size:10px;font-weight:700;text-align:center}
+.kinfo{position:absolute;top:24px;left:50%;transform:translateX(-50%);width:250px;z-index:5;direction:rtl;text-align:right;background:var(--panel);border:1px solid var(--ink);border-radius:8px;padding:8px 10px;font-size:13px;line-height:1.5;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.kinfo[hidden]{display:none}
+.man{margin-top:8px;padding:8px 10px;background:var(--bg);border-radius:8px;border:1px solid var(--env);display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center}
+.man[hidden]{display:none}.man label{grid-column:1/-1;font-size:13px}.man input{width:100%;accent-color:var(--env)}.man b{font-variant-numeric:tabular-nums;min-width:3.5em}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.tabs button{min-height:40px}
+.hint{font-size:13px;color:var(--mute);margin:0 0 12px}
+.txt{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:12px;align-items:start}
+.txt h2{color:var(--ink);font-size:18px;font-weight:700;margin:2px 0 8px}
+.txt h3{font-size:16px;font-weight:500;margin:12px 0 4px}
+.txt ol,.txt ul{margin:0;padding-inline-start:1.3em}.txt li{margin-bottom:6px}
+.txt summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px}
+.txt summary::-webkit-details-marker{display:none}
+.txt summary::before{content:'◂';color:var(--mute);font-size:14px;transition:transform .15s}
+.txt details[open]>summary::before{transform:rotate(-90deg)}
+.txt summary h2{margin:2px 0}.txt details[open]>summary{margin-bottom:8px}
+.txt details+details{margin-top:10px;padding-top:8px;border-top:1px solid var(--line)}
+.en{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+.eq{direction:ltr;text-align:center;font-size:17px;background:var(--bg);border-radius:8px;padding:6px;margin:6px 0}
+.dot{display:inline-block;width:14px;height:6px;border-radius:3px;vertical-align:middle}
+table{border-collapse:collapse;width:100%;font-size:14px}
+td,th{border-bottom:1px solid var(--line);padding:4px 6px;text-align:right;vertical-align:top}
+th{font-weight:500;color:var(--mute)}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+.vt td,.vt th{text-align:center;font-variant-numeric:tabular-nums}.vt tr.cur td{background:var(--bg);font-weight:700}
+.pop{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;z-index:20;padding:16px}.pop[hidden]{display:none}
+.pop .card{background:var(--panel);border-radius:12px;padding:16px 18px;max-width:min(900px,96vw);max-height:94vh;overflow:auto;position:relative}
+.pop h3{margin:0 0 10px;font-size:18px;font-weight:500;padding-inline-end:40px;direction:ltr;text-align:right}
+.pop .imgs{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.pop img{height:min(55vh,420px);width:auto;max-width:100%;object-fit:contain;border-radius:6px;border:1px solid var(--line);background:#fff}
+.pop .x{position:absolute;top:10px;inset-inline-end:10px;min-height:36px;padding:0 12px}
+.pop .more{display:inline-block;margin-top:12px;margin-inline-end:16px;font-size:15px}
+@media(max-width:860px){.main,.txt{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.read{grid-template-columns:1fr 1fr}}
+.doclink{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:15px;background:var(--bg)}.doclink:hover{border-color:var(--ink)}
+button:disabled{opacity:.45;cursor:default}
+.pop h3{padding-left:48px}
+@media(min-width:861px){.main{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}}
+.scope{height:300px}
+.kn{width:88px}
+.knob.blue .face{fill:#2f63c8;stroke:#222}.knob.blue .ptr{stroke:#fff}
+.knob.black .face{fill:#222;stroke:#222}.knob.black .ptr{stroke:#fff}
+.knob.white .face{fill:#fff;stroke:#222}.knob.white .ptr{stroke:#222}
+.knobs+.knobs{margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
+.read .c1{color:#c2402a}.read .c4{color:var(--trem)}.read .c3{color:var(--vol)}
+.patchlist td{direction:ltr;text-align:left}
+body.t1 .p2,body.t2 .p1,body:not(.t1) .o1,body:not(.t2) .o2,body:not(.t3) .o3{display:none}
+.vars{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 12px}.vars[hidden]{display:none}.vars span{font-size:14px;color:var(--mute)}.vars button{min-height:36px;padding:0 12px;font-size:14px}
+.read{grid-template-columns:repeat(auto-fit,minmax(110px,1fr))}.read .ch{color:#1f86a6}
+#kPP .kn{width:76px}#kPP{gap:6px 2px}#kPP .val{white-space:normal}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;direction:ltr;touch-action:none;user-select:none;-webkit-user-select:none}
+.strip button{height:110px;padding:8px 4px;border:2px solid #7a5a1e;color:#fff;background:repeating-linear-gradient(#3a2c12 0 7px,#b98a34 7px 10px);display:flex;flex-direction:column;justify-content:space-between;align-items:center;touch-action:none}
+.strip b,.strip span{background:#1b1b1b;border-radius:5px;padding:0 8px;font-size:14px;pointer-events:none}
+.strip .on{border-color:var(--env);background:repeating-linear-gradient(#7a4a1a 0 7px,#ffd27a 7px 10px)}
+#plates{cursor:pointer;touch-action:none}#plates .on rect{fill:#a8641f}
+</style>
+</head>
+<body class="t1">
+<div class="band">
+<div class="top">
+<div>
+<h1>תרגיל 5 · תפוחי הכסף</h1>
+<p class="lede o1">תפקיד ראשון: קבוצה קטנה של צלילים שחוזרת בכל פעם בסדר אחר. מנגנים אותה ביד, על ארבעת הלוחות</p>
+<p class="lede o2">תפקיד שני: התפרצויות של צלילים גבוהים וקצרים. ה־<span class="en">Wogglebug</span> מחליט מתי הן מגיעות</p>
+<p class="lede o3">שני התפקידים יחד, על אותה מערכת. ההתפרצויות נכנסות לבד, ואתם מנגנים את הצלילים סביבן</p>
+</div>
+<div class="btns">
+<button class="go" id="snd" aria-pressed="false">▸ הפעלת צליל</button>
+<button id="pause" aria-pressed="false">⏸ פאוזה</button>
+<button id="reset">↺ חזרה לערכי ההתחלה</button>
+<button id="theme" aria-pressed="false">מצב כהה</button>
+</div>
+</div>
+<div class="tabs" role="group" aria-label="התפקידים" id="tabs"><button data-s="1" aria-pressed="true">1 · קבוצת הצלילים</button><button data-s="2" aria-pressed="false">2 · ההתפרצויות</button><button data-s="3" aria-pressed="false">שניהם יחד</button></div>
+<div class="vars" id="vars"></div>
+<div class="main">
+<div class="mod dia"><span class="screw a"></span><span class="screw b"></span>
+<svg id="patch" direction="ltr" viewBox="0 0 760 625" role="img" aria-label="תרשים הפאץ'. רשימת הכבלים המלאה מופיעה למטה, תחת הפאץ'.">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.6"/></marker></defs>
+<g class="lk" data-part="maths"><title>תמונה מהמודול</title>
+<rect x="20" y="30" width="280" height="361" rx="4" fill="#dcdcd8" stroke="#9a9a95"/>
+<text x="160" y="58" text-anchor="middle" font-size="22" font-weight="700" fill="#2a2a2a" letter-spacing="2">MATHS</text>
+<g id="mFace"></g>
+<!-- every jack labelled as on the real Maths panel -->
+<g fill="#333" font-size="7">
+<g text-anchor="middle"><text x="38" y="59">IN</text><text x="71" y="59">TRIG</text><text x="249" y="59">TRIG</text><text x="281" y="59">IN</text>
+<text x="118" y="95">IN 2</text><text x="198" y="95">IN 3</text>
+<text x="38" y="368">EOR</text><text x="72" y="368">UNITY</text><text x="247" y="368">UNITY</text><text x="281" y="368">EOC</text>
+<text x="102" y="286" font-size="7.5">CH1</text><text x="217" y="286" font-size="7.5">CH4</text>
+<text x="127" y="337" font-weight="700">OR</text><text x="159" y="337" font-weight="700">SUM</text><text x="191" y="337" font-weight="700">INV</text></g>
+<g text-anchor="start"><text x="50" y="175">RISE</text><text x="57" y="207">BOTH</text><text x="50" y="239">FALL</text><text x="59" y="275">CYCLE</text></g>
+<g text-anchor="end"><text x="269" y="175">RISE</text><text x="262" y="207">BOTH</text><text x="269" y="239">FALL</text><text x="260" y="275">CYCLE</text></g>
+</g>
+<g font-size="9" font-weight="700" fill="#333" text-anchor="middle"><text x="110" y="301">1</text><text x="144" y="301">2</text><text x="176" y="301">3</text><text x="208" y="301">4</text></g>
+</g>
+<!-- Wogglebug: photo from the manual (old version, the one in the small system), live pointers on top -->
+<g class="lk p2" data-part="wog"><title>תמונה מהמודול</title>
+<image href="img/wogglebug.jpg" x="325" y="30" width="130" height="235.6"/>
+<g id="wFace"></g>
+<g font-size="9" fill="var(--mute)" text-anchor="middle"><text x="390" y="278">Burst · Woggle CV</text></g>
+</g>
+<!-- DPO: only the parts this patch uses -->
+<g class="lk" data-part="dpo"><title>תמונה מהמודול</title>
+<rect x="480" y="30" width="260" height="215" rx="4" fill="#dcdcd8" stroke="#9a9a95"/>
+<text x="610" y="145" text-anchor="middle" font-size="22" font-weight="700" fill="#2a2a2a" letter-spacing="2">DPO</text>
+<g font-size="7.5" fill="#333" text-anchor="middle">
+<g class="p2"><text x="520" y="47" font-size="8.5" font-weight="700">VCO A</text><text x="520" y="91">1V/OCT</text><text x="520" y="157">FREQ</text><text x="520" y="233">SINE</text></g>
+<g class="p1"><text x="700" y="47" font-size="8.5" font-weight="700">VCO B</text><text x="700" y="91">1V/OCT</text><text x="700" y="157">FREQ</text><text x="700" y="233">SQUARE</text></g></g>
+<g id="dFace"></g>
+</g>
+<!-- Optomix: CH1 = the bursts, CH2 = the notes -->
+<g class="lk" data-part="opto"><title>תמונה מהמודול</title>
+<rect x="435" y="310" width="290" height="180" rx="4" fill="#dcdcd8" stroke="#9a9a95"/>
+<text x="580" y="331" text-anchor="middle" font-size="15" font-weight="700" fill="#2a2a2a" letter-spacing="1">OPTOMIX</text>
+<g font-size="7.5" fill="#333" text-anchor="middle"><text x="580" y="478">SUM OUT</text>
+<g class="p2"><text x="498" y="331" font-size="8.5" font-weight="700">CH 1</text><text x="465" y="370">IN</text><text x="535" y="370">CTRL</text><text x="465" y="453">CTRL ATT</text></g>
+<g class="p1"><text x="662" y="331" font-size="8.5" font-weight="700">CH 2</text><text x="630" y="370">IN</text><text x="695" y="370">CTRL</text><text x="695" y="453">CTRL ATT</text></g></g>
+<path class="p2" d="M498 428L572 456" stroke="#9a9a95"/><path class="p1" d="M662 428L588 456" stroke="#9a9a95"/>
+<polygon class="p2" id="lpg1" points="480,390 516,390 498,424" fill="#1f86a6" stroke="#1f86a6" fill-opacity=".1"/>
+<polygon class="p1" id="lpg2" points="644,390 680,390 662,424" fill="#e2553a" stroke="#e2553a" fill-opacity=".1"/>
+<g id="oFace"></g>
+</g>
+<!-- Pressure Points: only row Y and the plates. The plates are played by hand -->
+<g class="p1">
+<g class="lk" data-part="pp"><title>תמונה מהמודול</title>
+<rect x="20" y="420" width="320" height="195" rx="4" fill="#1b1b1b" stroke="#000"/>
+<text x="146" y="437" text-anchor="middle" font-size="12" font-weight="700" fill="#eee" letter-spacing="1">PRESSURE POINTS</text>
+<text x="317" y="488" text-anchor="middle" font-size="8" fill="#eee">Y OUT</text>
+<g id="pFace"></g></g>
+<g id="plates"></g>
+<g class="lk" data-part="brains"><title>תמונה מהמודול</title>
+<rect x="350" y="420" width="62" height="195" rx="4" fill="#1b1b1b" stroke="#000"/>
+<text x="381" y="437" text-anchor="middle" font-size="11" font-weight="700" fill="#eee">BRAINS</text>
+<text x="381" y="545" text-anchor="middle" font-size="8.5" font-weight="700" fill="#e0b84c">T-GATE</text>
+<circle cx="381" cy="522" r="8" fill="#bdbdb8" stroke="#555"/><circle cx="381" cy="522" r="4" fill="#111"/><circle id="ledT" cx="381" cy="560" r="4" fill="#ffc23c"/></g>
+</g>
+<g fill="none" stroke-linecap="round" stroke-width="5" pointer-events="none">
+<path class="p1" id="cY" d="M317 465C317 420 313 420 313 380V40C313 14 330 12 360 12H660C690 12 700 30 700 72" stroke="#e0a43c"/>
+<path class="p1" id="cT" d="M381 522C381 430 370 406 330 406H40C14 406 8 390 8 350V110C8 84 20 74 38 74" stroke="#1fae4a"/>
+<path class="p1" id="cU1" d="M72 350C84 396 230 398 320 392S480 296 580 296S690 310 695 352" stroke="#e2553a"/>
+<path class="p2" id="cBu" d="M414.5 133C370 150 340 275 272 272" stroke="#1fae4a"/>
+<path class="p2" id="cWo" d="M444 230C430 300 308 300 306 190S270 40 198 74" stroke="#2fa6c9"/>
+<path class="p2" id="cO3" d="M176 316C190 400 420 340 462 240S470 72 520 72" stroke="#e86fb0"/>
+<path class="p2" id="cU4" d="M247 350C262 400 340 385 400 335S528 285 535 352" stroke="#6c5fd6"/>
+<path class="p2" d="M520 215C520 280 452 270 465 352" stroke="#8a8a8a"/>
+<path class="p1" d="M700 215C700 285 622 280 630 352" stroke="#8a8a8a"/>
+<path id="cOut" d="M580 462C590 520 650 540 712 540" stroke="#169a78" marker-end="url(#ar)"/>
+</g>
+<text x="700" y="562" font-size="12" fill="var(--mute)" text-anchor="middle">מיקסר</text>
+</svg>
+</div>
+<div class="side">
+<div class="mod p1"><span class="screw a"></span><span class="screw b"></span>
+<h2>הלוחות: לוחצים, מחזיקים, או מחליקים מלוח ללוח. במקלדת: <span class="en">1 2 3 4</span></h2>
+<div class="strip" id="strip"></div>
+</div>
+<div class="mod"><span class="screw a"></span><span class="screw b"></span>
+<h2>צג: כל צליל לפי הגובה שלו</h2>
+<div class="scope"><canvas id="scope"></canvas></div>
+<div class="read">
+<div class="p1"><span>הצליל</span><b class="c1" id="r1"></b></div>
+<div class="p1"><span>T-Gate</span><b id="r2"></b></div>
+<div class="p2"><span>הצליל הגבוה</span><b class="ch" id="r3"></b></div>
+<div class="p2"><span>צלילים בשנייה</span><b id="r4"></b></div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="rack">
+<div class="mod p1"><span class="screw a"></span><span class="screw b"></span><h2>Pressure Points <small>· row Y = the pitches</small></h2><div class="knobs" id="kPP"></div></div>
+<div class="mod p1"><span class="screw a"></span><span class="screw b"></span><h2>Maths CH1 <small>· the shape of a note</small></h2><div class="knobs" id="kCH1"></div></div>
+<div class="mod p1"><span class="screw a"></span><span class="screw b"></span><h2>DPO VCO B <small>· + Optomix CH2</small></h2><div class="knobs" id="kB"></div></div>
+<div class="mod p2"><span class="screw a"></span><span class="screw b"></span><h2>Wogglebug <small>· when, and how high</small></h2><div class="knobs" id="kW"></div></div>
+<div class="mod p2"><span class="screw a"></span><span class="screw b"></span><h2>Maths CH4 <small>· the short envelopes</small></h2><div class="knobs" id="kCH4"></div></div>
+<div class="mod p2"><span class="screw a"></span><span class="screw b"></span><h2>Maths CH3 + DPO VCO A <small>· + Optomix CH1</small></h2><div class="knobs" id="kA"></div></div>
+</div>
+<p class="hint">גוררים כפתור למעלה או למטה (או גלגלת, או חיצים במקלדת). גרירה עם <span class="en">Shift</span> מדויקת יותר. לחיצה כפולה מחזירה לערך ההתחלה. לחיצה על מודול בתרשים פותחת תמונה שלו.</p>
+
+<div class="txt"><div class="mod"><span class="screw a"></span><span class="screw b"></span>
+<details><summary><h2>התרגיל</h2></summary>
+<p>נסו לייצר את התפקידים השונים בקטע הפותח ביצירה "תפוחי הכסף של הירח" (<span class="en">Silver Apples of the Moon</span>) מאת מורטון סובוטניק.</p>
+<p>החלוקה לשני תפקידים מבוססת על <a href="https://www.loc.gov/static/programs/national-recording-preservation-board/documents/SilverApples.pdf" target="_blank" rel="noopener">המאמר של בארי שרדר לספריית הקונגרס</a>. הוא מתאר קבוצה קטנה של צלילים שחוזרים לא תמיד באותו סדר, ומולה התפרצויות של צלילים גבוהים עם מעטפת קצרה. ביחד הם יוצרים מעין קונטרפונקט חופשי.</p>
+<p class="note">הגבהים, המהירויות והגוונים בדף הם נקודת התחלה ולא תעתיק של היצירה. מאזינים להקלטה ומכוונים לפיה.</p>
+</details>
+<details><summary><h2>הפאץ'</h2></summary>
+<table class="patchlist" dir="ltr" id="cables"></table>
+<p class="note p1">את ה־<span class="en">Pressure Points</span> מנגנים ביד. כשה־<span class="en">Brains</span> מחובר אליו, ה־<span class="en">T-Gate</span> גבוה כל עוד נוגעים באחד הלוחות.</p>
+<p class="note p2">ב־<span class="en">Wogglebug</span> הישן יש שתי יציאות באמצע הפאנל, אחת של השעון ואחת של ה־<span class="en">Burst</span>, והמנואל נותן לשתיהן אותו שם. ה־<span class="en">Burst</span> היא זו שהנורה שלה מהבהבת לא סדיר.</p>
+</details>
+<details><summary><h2>מיקום הכפתורים</h2></summary>
+<table class="patchlist" dir="ltr" id="pos"></table>
+<p class="note">המספרים הם נקודת התחלה מהסימולציה. על המערכת מכוונים לפי האוזן.</p>
+</details>
+<details><summary><h2>איך זה עובד</h2></summary>
+<div class="p1"><h3>קבוצת הצלילים</h3>
+<ol>
+<li><b>ארבעה לוחות, ארבעה צלילים.</b> כל כפתור בשורה <span class="en">Y</span> שומר מתח אחד. הנגיעה בוחרת איזה מהם יוצא אל ה־<span class="en">DPO</span>.</li>
+<li><b>הסדר והמשך באים מהיד.</b> אין כאן סיקוונסר. לכן אותם צלילים חוזרים, אבל בכל פעם אחרת.</li>
+<li><b>ערוץ 1 מעצב כל תו.</b> ה־<span class="en">T-Gate</span> נכנס לכניסת הסיגנל שלו ולא ל־<span class="en">Trig</span>. הוא עולה כשנוגעים, נשאר למעלה כל עוד מחזיקים, ויורד כשעוזבים.</li>
+<li><b>החלקה.</b> כשהאצבע עוברת מלוח ללוח בלי להתרומם, ה־<span class="en">T-Gate</span> נשאר גבוה. הגובה קופץ והעוצמה לא נקטעת. גם לסובוטניק היו לוחות מגע, ושרדר כותב שאפשר היה להחליק עליהם את האצבע במהירות.</li>
+<li><b>לא בסולם.</b> לפי שרדר הצלילים לא בהכרח מכוונים לסולם דיאטוני. לכן מכוונים את הכפתורים באוזן ולא לפי טיונר.</li>
+</ol></div>
+<div class="p2"><h3>ההתפרצויות</h3>
+<ol>
+<li><b>מתי.</b> יציאת ה־<span class="en">Burst</span> של ה־<span class="en">Wogglebug</span> נותנת גייטים אקראיים שקשורים לשעון שלו.</li>
+<li><b>מגייט אחד לקבוצה.</b> הגייט נכנס ל־<span class="en">Cycle</span> של ערוץ 4. כל עוד הוא גבוה הערוץ רץ במחזוריות, ומגייט אחד יוצאים כמה צלילים קצרים.</li>
+<li><b>כמה גבוה.</b> ה־<span class="en">Woggle CV</span> רודף אחרי מתח אקראי ומתנדנד סביבו. כל צליל קצר תופס אותו במקום אחר, ולכן הגבהים בתוך ההתפרצות זזים.</li>
+<li><b>מקטינים את הקפיצות.</b> ערוץ 3 של <span class="en">Maths</span> מחליש את המתח בדרך לאוסילטור. בלעדיו הגבהים מתפזרים על פני אוקטבות רבות מדי.</li>
+</ol>
+<div class="eq">notes per second = 1 ÷ (CH4 Rise + Fall)</div></div>
+<div class="o3"><h3>יחד</h3><p>לכל תפקיד יש אוסילטור, מעטפת וערוץ של ה־<span class="en">Optomix</span> משלו, ולכן שום דבר לא מתנגש. הזמן של תפקיד אחד הוא היד, והזמן של השני הוא השעון של ה־<span class="en">Wogglebug</span>. אין ביניהם סנכרון.</p></div>
+</details>
+<details><summary><h2>נסו</h2></summary>
+<ul>
+<li class="p1"><b>כוונו לפי ההקלטה:</b> האזינו לפתיחה, מצאו ארבעה צלילים שחוזרים, וכוונו אליהם את שורה <span class="en">Y</span>.</li>
+<li class="p1"><b>אותה קבוצה, סדר אחר:</b> נגנו את ארבעת הצלילים שוב ושוב בלי לחזור על אותו סדר ובלי פעמה קבועה. מתי זה עדיין נשמע כמו אותו רעיון?</li>
+<li class="p1"><b>מעטפת:</b> סובבו את ה־<span class="en">Fall</span> של ערוץ 1. מתי תו נדבק לתו הבא?</li>
+<li class="p2"><b>צפיפות:</b> סובבו את ה־<span class="en">Clock Rate</span>. הוא קובע גם כל כמה זמן יש התפרצות וגם כמה היא נמשכת.</li>
+<li class="p2"><b>מצלילים לרעד:</b> קצרו את ה־<span class="en">Fall</span> של ערוץ 4. מתי מפסיקים לספור צלילים?</li>
+<li class="p2"><b>ציפור או מכונה:</b> הורידו את ה־<span class="en">Attenuverter</span> של ערוץ 3 לאמצע. הגובה קופא, ונשאר רק המקצב.</li>
+<li class="o3"><b>פיסוק:</b> חכו להתפרצות וענו לה בתו אחד. אחר כך נסו להיכנס באמצע שלה.</li>
+</ul>
+</details>
+</div></div>
+</div>
+
+<div id="pop" class="pop" hidden><div class="card" role="dialog" aria-modal="true" aria-labelledby="popT"><button class="x" id="popX" aria-label="סגירה">✕</button><h3 id="popT"></h3><div class="imgs" id="popI"></div></div></div>
+
+<script>
+{
+const $=id=>document.getElementById(id),clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+// ---------- parameters: every knob is 0..1 = its position on the panel ----------
+const P={};let tab=1;
+// Knob scales shared with maths-question-answer.html
+const T=p=>.001*Math.pow(10,1.83*p+3.96*p*p);            // Rise / Fall knob -> seconds, linear response
+const iT=s=>(-1.83+Math.sqrt(3.3489+15.84*Math.log10(s/.001)))/7.92;
+const hz=v=>84.1*Math.pow(2,(v-.4)*12.2),iH=f=>.4+Math.log2(f/84.1)/12.2;
+const clk=p=>.02*Math.pow(2000,p),iclk=f=>Math.log(f/.02)/Math.log(2000);   // Wogglebug clock ~1 min .. 40 Hz; the knob taper is an assumption
+const bi=v=>2*v-1,LIN=.33,TAU=2*Math.PI;
+const rn=r=>r<LIN?1+2.2*Math.pow((LIN-r)/.08,.6):1+3*(r-LIN)/(1-LIN);
+const slow=r=>r<LIN?1+2.6*(rn(r)-1):1/rn(r);
+const curve=(x,r)=>r<LIN?1-Math.pow(1-x,rn(r)):Math.pow(x,rn(r));
+const iTs=(s,r)=>clamp(iT(s/slow(r)),0,1);               // seconds -> knob, for a given Response
+const has1=()=>tab!==2,has2=()=>tab!==1;                 // which parts are patched in this tab
+
+// ---------- Pressure Points + Brains: played by hand only ----------
+const held=[];let stage=0;                               // the last touched stage keeps its voltage after the release
+const press=(id,n)=>{const h=held.find(x=>x.id===id);if(h){if(h.n===n)return;h.n=n}else held.push({id,n});stage=n;lit()};
+const release=id=>{const i=held.findIndex(x=>x.id===id);if(i>=0){held.splice(i,1);lit()}};
+const ROW=['y1','y2','y3','y4'],YV=5.5;                  // row Y: 0..5.5V (manual)
+
+// ---------- Maths CH1 as a slew on the T-Gate, CH4 as a gated cycle ----------
+const C1={ph:0},C4={st:0,ph:0};
+const R1=()=>T(P.r1)*slow(P.s1),F1=()=>T(P.f1)*slow(P.s1),R4=()=>T(P.r4)*slow(P.s4),F4=()=>T(P.f4)*slow(P.s4),per4=()=>R4()+F4();
+
+// ---------- Wogglebug ----------
+// Assumptions: a random gate starts on 60% of the clocks and lasts half a clock; the Woggle CV is a ringing chase after the stepped value
+const W={ph:.7,v:5,x:5,dx:0,gate:0,led:0};
+function wog(dt){const f=clk(P.wr);W.ph+=f*dt;W.led*=Math.exp(-dt/.06);
+  if(W.ph>=1){W.ph%=1;W.led=1;W.v=clamp(5+(Math.random()*10-5)*P.wc,0,10);W.on=Math.random()<.6}
+  W.gate=W.on&&W.ph<.5?1:0;
+  const w=TAU*(.6*Math.pow(16,P.ww));W.dx+=(w*w*(W.v-W.x)-.24*w*W.dx)*dt;W.x+=W.dx*dt}
+
+// ---------- DPO + Optomix ----------
+const V={a:0,b:0,l:0,m:0,l2:0,m2:0,pa:0,pb:0,x:0,y:0};
+const vk=(c,x,dt)=>1-Math.exp(-dt/(c>x?.004:.045));      // vactrol: fast on, slow off
+const xf=v=>Math.sin(Math.PI/2*clamp(v/8,0,1));
+let S={u1:0,u4:0,o3:0};
+function control(dt){
+  const g=has1()&&held.length?1:0;
+  C1.ph=g?Math.min(1,C1.ph+dt/R1()):Math.max(0,C1.ph-dt/F1());
+  if(has2())wog(dt);
+  if(C4.st===0&&has2()&&W.gate)C4.st=1;                  // Burst -> CH4 Cycle in: keeps starting a new cycle while it is high
+  if(C4.st===1){C4.ph+=dt/R4();if(C4.ph>=1){C4.ph=1;C4.st=2}}else if(C4.st===2){C4.ph-=dt/F4();if(C4.ph<=0){C4.ph=0;C4.st=0}}
+  S={g,u1:10*curve(C1.ph,P.s1),u4:8*curve(C4.ph,P.s4),o3:clamp(W.x,0,10)*bi(P.a3)};
+  const c1=has2()?xf(P.o1*S.u4):0,c2=has1()?xf(P.o2*S.u1):0;
+  V.a+=(c1-V.a)*vk(c1,V.a,dt);V.b+=(c2-V.b)*vk(c2,V.b,dt)}
+const fA=()=>clamp(hz(P.fa)*Math.pow(2,S.o3),5,12000),fN=n=>clamp(hz(P.fb)*Math.pow(2,YV*P[ROW[n]]),5,9000),fB=()=>fN(stage);
+function voice(dt,sr){V.pa=(V.pa+fA()*dt)%1;V.pb=(V.pb+fB()*dt)%1;
+  const lpg=(y,g,l,m)=>{const k=1-Math.exp(-TAU*Math.min(sr*.45,80*Math.pow(2,7.2*g))*dt);V[l]+=k*(y-V[l]);V[m]+=k*(V[l]-V[m]);return V[m]*g};
+  const o=lpg(Math.sin(TAU*V.pa),V.a,'l','m')*.3+lpg(V.pb<.5?1:-1,V.b,'l2','m2')*.24;
+  V.y=o-V.x+.9995*V.y;V.x=o;return clamp(V.y,-.95,.95)}
+
+// ---------- audio ----------
+let ctx=null,master=null,on=false,hist=[],simT=0,last=null,cnt=0;
+const WIN=8,RES=WIN/2500;
+function push(){hist.push({t:simT,a:V.a,b:V.b,fa:fA(),fb:fB(),g:W.gate&&has2()?1:0});if(hist.length>9000)hist.splice(0,3000)}
+function process(e){const L=e.outputBuffer.getChannelData(0),sr=ctx.sampleRate,dt=1/sr;
+  for(let n=0;n<L.length;n++){if((n&7)===0)control(dt*8);L[n]=voice(dt,sr);simT+=dt;if(++cnt>=sr*RES){cnt=0;push()}}}
+function init(){if(ctx)return true;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;
+  ctx=new AC();const node=ctx.createScriptProcessor(512,0,1);node.onaudioprocess=process;window._keep=node;
+  master=ctx.createGain();master.gain.value=0;node.connect(master);master.connect(ctx.destination);return true}
+function setSound(v){if(!init())return;on=v;if(on)ctx.resume().catch(()=>{});master.gain.setTargetAtTime(on?1:0,ctx.currentTime,.01);
+  $('snd').setAttribute('aria-pressed',on);$('snd').textContent=on?'■ כיבוי צליל':'▸ הפעלת צליל'}
+$('snd').onclick=()=>setSound(!on);
+function simulate(now){if(last===null){last=now;return}const d=Math.min(.1,(now-last)/1000);last=now;
+  const N=Math.ceil(d/.0005);for(let i=0;i<N;i++){control(d/N);simT+=d/N;if(++cnt>=2000*RES){cnt=0;push()}}}
+
+// ---------- the plates: big ones beside the scope, and the ones on the module. Slide = drag from plate to plate ----------
+{let h='',s='';for(let n=0;n<4;n++){const x=30+n*67;let c='';for(let i=0;i<8;i++)c+=`M${x+4} ${506+i*13}h54v6h-54`;
+   s+=`<g data-plate="${n}"><rect x="${x}" y="500" width="62" height="107" rx="3" fill="#3a2c12"/><path d="${c}" stroke="#d9a441" stroke-width="2.5" fill="none"/></g>`;
+   h+=`<button data-plate="${n}" aria-label="לוח ${n+1}"><b>${n+1}</b><span id="ph${n}"></span></button>`}
+ $('plates').innerHTML=s;$('strip').innerHTML=h}
+const plateAt=e=>{const el=document.elementFromPoint(e.clientX,e.clientY),p=el&&el.closest('[data-plate]');return p?+p.dataset.plate:-1};
+for(const box of[$('strip'),$('plates')])box.addEventListener('pointerdown',e=>{const n=plateAt(e);if(n<0)return;e.preventDefault();try{e.target.releasePointerCapture(e.pointerId)}catch(x){}if(!on)setSound(true);press('p'+e.pointerId,n)});
+addEventListener('pointermove',e=>{if(!held.some(h=>h.id==='p'+e.pointerId))return;const n=plateAt(e);if(n>=0)press('p'+e.pointerId,n)});
+for(const t of['pointerup','pointercancel'])addEventListener(t,e=>release('p'+e.pointerId));
+const keyN=e=>/^(Digit|Numpad)[1-4]$/.test(e.code)?+e.code.slice(-1)-1:-1;
+addEventListener('keydown',e=>{const n=keyN(e);if(n<0||e.repeat||e.ctrlKey||e.metaKey||e.altKey||!has1())return;if(!on)setSound(true);press('k'+n,n)});
+addEventListener('keyup',e=>{const n=keyN(e);if(n>=0)release('k'+n)});
+for(const b of $('strip').children){b.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();if(!on)setSound(true);press('f',+b.dataset.plate)}});b.addEventListener('keyup',()=>release('f'));b.addEventListener('blur',()=>release('f'))}
+addEventListener('blur',()=>{held.length=0;lit()});
+function lit(){for(const el of document.querySelectorAll('[data-plate]'))el.classList.toggle('on',held.length>0&&+el.dataset.plate===stage)}
+
+// ---------- knobs ----------
+const pct=v=>Math.round(v*100)+'%',sg=v=>(v>.04?'+':v<-.04?'−':'')+Math.abs(v).toFixed(1)+'V';
+const sec=t=>t<.1?(t*1000).toFixed(t<.01?1:0)+' ms':t.toFixed(t<10?2:0)+' s';
+const rs=v=>pct(v)+' · '+(Math.abs(v-LIN)<.01?'Lin':v<LIN?'Log':'Exp'),fq=v=>pct(v)+' · '+Math.round(hz(v))+' Hz';
+const tm=k=>v=>pct(v)+' · '+sec(T(v)*slow(P[k]??LIN)),yv=v=>(YV*v).toFixed(2)+'V'+(P.fb===undefined?'':' · '+Math.round(hz(P.fb)*Math.pow(2,YV*v))+' Hz');
+const E1=.45,E4=.85;
+// [box, key, name, default, format, colour, bipolar]
+const KN=[['kPP','y1','1',1.07/YV,yv,'black'],['kPP','y2','2',1.52/YV,yv,'black'],['kPP','y3','3',1.87/YV,yv,'black'],['kPP','y4','4',2.62/YV,yv,'black'],
+ ['kCH1','r1','Rise',iTs(.012,E1),tm('s1'),'blue'],['kCH1','f1','Fall',iTs(1.1,E1),tm('s1'),'blue'],['kCH1','s1','Response',E1,rs,'blue'],
+ ['kB','fb','Freq B',iH(130),fq,'blue'],['kB','o2','Ctrl CH2',.8,pct,'white'],
+ ['kW','wr','Clock Rate',iclk(.8),v=>pct(v)+' · '+(clk(v)<10?clk(v).toFixed(2):Math.round(clk(v)))+' Hz','blue'],['kW','wc','Chaos Bal.',.8,pct,'blue'],['kW','ww','Woggle',.45,pct,'blue'],
+ ['kCH4','r4','Rise',0,tm('s4'),'blue'],['kCH4','f4','Fall',iTs(.11,E4),tm('s4'),'blue'],['kCH4','s4','Response',E4,rs,'blue'],
+ ['kA','a3','Atten. 3',.65,v=>pct(v)+' · '+(Math.abs(v-.5)<.005?'off':'×'+bi(v).toFixed(2)),'white',1],['kA','fa','Freq A',iH(900),fq,'blue'],['kA','o1','Ctrl CH1',1,pct,'white']];
+const DEF={};for(const k of KN)DEF[k[1]]=k[3];
+const ARC=(a0,a1)=>{const p=a=>[29+22*Math.sin(a*Math.PI/180),29-22*Math.cos(a*Math.PI/180)],[x0,y0]=p(a0),[x1,y1]=p(a1);return`M${x0} ${y0}A22 22 0 ${Math.abs(a1-a0)>180?1:0} 1 ${x1} ${y1}`};
+const knobs={};let dirty=true;
+for(const[box,k,name,,fmt,col,bp,cls]of KN){
+  const w=document.createElement('div');w.className='kn'+(cls?' '+cls:'');
+  w.innerHTML=`<div class="nm">${name}</div><div class="knob ${col}" tabindex="0" role="slider" aria-label="${$(box).closest('.mod').querySelector('h2').firstChild.textContent.trim()} ${name}" aria-valuemin="0" aria-valuemax="100"><svg viewBox="0 0 58 58"><path class="trk" d="${ARC(-150,150)}"/><path class="arc"/><circle class="face" cx="29" cy="29" r="16"/><line class="ptr" x1="29" y1="29" x2="29" y2="15"/></svg></div><div class="val"></div>`;
+  $(box).appendChild(w);
+  const el=w.querySelector('.knob'),arc=w.querySelector('.arc'),ptr=w.querySelector('.ptr'),val=w.querySelector('.val');
+  const set=knobs[k]=v=>{P[k]=v=clamp(v,0,1);const a=-150+300*v,z=bp?0:-150;
+    ptr.setAttribute('transform',`rotate(${a} 29 29)`);arc.setAttribute('d',Math.abs(a-z)<.5?'':ARC(Math.min(a,z),Math.max(a,z)));
+    val.textContent=fmt(v);el.setAttribute('aria-valuenow',Math.round(v*100));el.setAttribute('aria-valuetext',fmt(v));dirty=true;if(k==='s1'||k==='s4')for(const j of k==='s1'?['r1','f1']:['r4','f4'])if(P[j]!==undefined)knobs[j](P[j])};
+  let y0=null,v0=0;
+  el.addEventListener('pointerdown',e=>{y0=e.clientY;v0=P[k];el.setPointerCapture(e.pointerId);el.focus();e.preventDefault()});
+  el.addEventListener('pointermove',e=>{if(y0!==null)set(v0+(y0-e.clientY)/(e.shiftKey?1200:180))});
+  el.addEventListener('pointerup',()=>y0=null);el.addEventListener('pointercancel',()=>y0=null);
+  el.addEventListener('wheel',e=>{e.preventDefault();set(P[k]-Math.sign(e.deltaY)*(e.shiftKey?.002:.01))},{passive:false});
+  el.addEventListener('dblclick',()=>set(DEF[k]));
+  el.addEventListener('keydown',e=>{const s={ArrowUp:.01,ArrowRight:.01,ArrowDown:-.01,ArrowLeft:-.01,PageUp:.1,PageDown:-.1,Home:-1,End:1}[e.key];if(s){e.preventDefault();set(P[k]+s)}});
+}
+
+// ---------- presets ----------
+const tune=a=>a.forEach((v,i)=>knobs[ROW[i]](v/YV)),env1=(r,f)=>{knobs.s1(E1);knobs.r1(iTs(r,E1));knobs.f1(iTs(f,E1))};
+const bur=(c,f,a)=>{knobs.s4(E4);knobs.r4(0);knobs.wr(iclk(c));knobs.f4(iTs(f,E4));knobs.a3(a);knobs.ww(DEF.ww);knobs.wc(DEF.wc);W.ph=.999};
+const D4=[1.07,1.52,1.87,2.62];
+const VARS={1:[['צלילים נפרדים',()=>{tune(D4);env1(.012,1.1)}],['קצרים ויבשים',()=>{tune(D4);env1(.004,.12)}],['נכנסים לאט',()=>{tune(D4);env1(.5,2.5)}],['קבוצה צפופה',()=>{tune([1.4,1.53,1.71,1.95]);env1(.012,1.1)}],['קבוצה רחבה',()=>{tune([.35,1.62,2.47,3.9]);env1(.012,1.1)}]],
+ 2:[['התפרצויות',()=>bur(.8,.11,.65)],['נדירות',()=>bur(.3,.13,.65)],['צפופות ומהירות',()=>bur(2.2,.06,.68)],['טיפות איטיות',()=>bur(.6,.22,.7)],['גובה קבוע',()=>bur(.8,.11,.5)]],3:[]};
+function presets(){$('vars').hidden=!VARS[tab].length;$('vars').innerHTML='<span>נסו:</span>';for(const v of VARS[tab]){const b=document.createElement('button');b.textContent=v[0];b.onclick=v[1];$('vars').appendChild(b)}}
+$('reset').onclick=()=>{for(const k in DEF)knobs[k](DEF[k])};
+
+// ---------- faceplates (Maths coordinates as in maths-bouncing-ball.html) ----------
+const FK=[];
+{let h='';const jack=(x,y)=>h+=`<circle cx="${x}" cy="${y}" r="8" fill="#bdbdb8" stroke="#555"/><circle cx="${x}" cy="${y}" r="4" fill="#111"/>`;
+ const knob=(x,y,r,col,k)=>{if(k)FK.push(k);h+=`<circle cx="${x}" cy="${y}" r="${r}" fill="${col}" stroke="#222" stroke-width="1.2"/><line ${k?`id="fk_${k}" data-c="${x} ${y}"`:''} x1="${x}" y1="${y}" x2="${x}" y2="${y-r+2}" stroke="${col==='#fff'?'#222':'#fff'}" stroke-width="2.4" stroke-linecap="round"/>`},BL='#2f63c8';
+ for(const[x,y]of[[38,74],[71,75],[118,74],[198,74],[249,75],[281,74],[38,172],[45,204],[38,236],[47,272],[281,172],[274,204],[281,236],[272,272],[110,316],[144,316],[176,316],[208,316],[38,350],[72,350],[127,350],[159,350],[191,350],[247,350],[281,350]])jack(x,y);
+ h+='<circle cx="35" cy="119" r="9" fill="#222"/><circle cx="35" cy="119" r="4" fill="#ff3030" fill-opacity=".15"/><circle cx="281" cy="119" r="9" fill="#222"/><circle id="ledc" cx="281" cy="119" r="4" fill="#ff3030" fill-opacity=".15"/><circle id="led1" cx="56" cy="90" r="3.5" fill="#1fae4a"/><circle id="led4" cx="265" cy="90" r="3.5" fill="#1fae4a"/>';
+ knob(102,123,15,BL,'r1');knob(102,186,15,BL,'f1');knob(102,254,15,BL,'s1');knob(217,123,15,BL,'r4');knob(217,186,15,BL,'f4');knob(217,254,15,BL,'s4');
+ knob(159,91,12,'#fff');knob(159,149,12,'#fff');knob(159,204,12,'#fff','a3');knob(159,259,12,'#fff');$('mFace').innerHTML=h;
+ h='<g class="p2">';jack(520,72);jack(520,215);knob(520,125,15,'#333','fa');h+='</g><g class="p1">';jack(700,72);jack(700,215);knob(700,125,15,'#333','fb');h+='</g>';$('dFace').innerHTML=h;
+ h='';jack(580,462);h+='<g class="p2">';jack(465,352);jack(535,352);knob(465,430,10,'#fff','o1');h+='</g><g class="p1">';jack(630,352);jack(695,352);knob(695,430,10,'#fff','o2');h+='</g>';$('oFace').innerHTML=h;
+ h='';for(let n=0;n<4;n++)knob(61+n*67,466,14,'#fff',ROW[n]);jack(317,465);$('pFace').innerHTML=h;
+ h='';const q=130/331;knob(325+199*q,30+84*q,9.5,BL,'wc');knob(325+72*q,30+303*q,9.5,BL,'wr');knob(325+197*q,30+508*q,9.5,BL,'ww');h+=`<circle id="ledW" cx="${325+189*q}" cy="${30+274*q}" r="3" fill="#25d366"/>`;$('wFace').innerHTML=h}
+
+// ---------- scope: pitch over time. Orange = the group of notes, blue = the bursts ----------
+const sc=$('scope'),sx=sc.getContext('2d');
+new ResizeObserver(()=>{const d=devicePixelRatio||1;sc.width=sc.clientWidth*d;sc.height=sc.clientHeight*d;sx.setTransform(d,0,0,d,0,0)}).observe(sc);
+function drawScope(){const w=sc.clientWidth,H=sc.clientHeight;if(!w)return;sx.clearRect(0,0,w,H);
+  const lo=tab===2?300:80,hi=tab===1?3000:10000,top=has2()?36:24,bot=H-22,Y=f=>bot-Math.log(f/lo)/Math.log(hi/lo)*(bot-top),X=t=>(t-simT+WIN)/WIN*w,bw=w/2500*1.8;
+  sx.font='11px Rubik,sans-serif';sx.direction='ltr';sx.textAlign='left';
+  for(const f of[100,300,1000,3000,10000])if(f>=lo&&f<=hi){const y=Y(f);sx.strokeStyle='rgba(124,245,173,.14)';sx.lineWidth=1;sx.beginPath();sx.moveTo(0,y);sx.lineTo(w,y);sx.stroke();sx.fillStyle='rgba(124,245,173,.6)';sx.fillText(f>=1000?f/1000+' kHz':f+' Hz',6,y-3)}
+  let i0=hist.length-1;while(i0>0&&hist[i0].t>simT-WIN)i0--;
+  for(let i=Math.max(0,i0);i<hist.length;i++){const p=hist[i],x=X(p.t);
+    if(p.g){sx.fillStyle='rgba(79,220,127,.55)';sx.fillRect(x,has2()?22:0,bw,4)}
+    if(p.b>.02){sx.fillStyle=`rgba(255,138,110,${.35+.65*p.b})`;const h=1+11*p.b;sx.fillRect(x,Y(p.fb)-h/2,bw,h)}
+    if(p.a>.12){const z=p.a*p.a,h=1+10*z;sx.fillStyle=`rgba(92,200,234,${.1+.9*z})`;sx.fillRect(x,Y(p.fa)-h/2,bw,h)}}
+  if(has2())lab('Burst gate → CH4 Cycle in','#4fdc7f',16);
+  let x=8;if(has1())x=lab('VCO B','#ff8a6e',H-7,x);if(has2())lab('VCO A','#5cc8ea',H-7,x);
+  if(has1()&&!hist.some(p=>p.b>.02)){sx.direction='rtl';sx.textAlign='center';sx.font='15px Rubik,sans-serif';sx.fillStyle='#ff8a6e';sx.fillText('געו באחד הלוחות כדי לנגן',w/2,H*.6)}}
+function lab(t,col,y,x=8){sx.font='12px Rubik,sans-serif';sx.direction='ltr';sx.textAlign='left';const tw=sx.measureText(t).width;sx.fillStyle='rgba(8,17,13,.8)';sx.fillRect(x-4,y-12,tw+8,16);sx.fillStyle=col;sx.fillText(t,x,y);return x+tw+16}
+
+// ---------- loop ----------
+const op=(id,x)=>$(id).setAttribute('stroke-opacity',(.35+.65*clamp(Math.abs(x),0,1)).toFixed(2));
+function tick(now){
+  if(on&&ctx.state==='running')last=null;else simulate(now);
+  drawScope();
+  $('r1').textContent=Math.round(fB())+' Hz';$('r2').textContent=S.g?'10V':'0V';$('r3').textContent=Math.round(fA())+' Hz';$('r4').textContent=(1/per4()).toFixed(1);
+  op('cT',S.g);op('cY',S.g);op('cU1',S.u1/10);op('cBu',W.gate);op('cWo',W.x/10);op('cO3',W.x/10);op('cU4',S.u4/8);op('cOut',Math.max(V.a,V.b));
+  $('lpg1').setAttribute('fill-opacity',.1+.9*V.a);$('lpg2').setAttribute('fill-opacity',.1+.9*V.b);
+  $('led1').setAttribute('fill-opacity',.15+.85*S.u1/10);$('led4').setAttribute('fill-opacity',.15+.85*S.u4/8);$('ledc').setAttribute('fill-opacity',.15);
+  $('ledW').setAttribute('fill-opacity',.15+.85*W.gate);$('ledT').setAttribute('fill-opacity',.2+.8*S.g);
+  if(dirty){dirty=false;for(const k of FK)$('fk_'+k).setAttribute('transform',`rotate(${-150+300*P[k]} ${$('fk_'+k).dataset.c})`);
+    for(let n=0;n<4;n++)$('ph'+n).textContent=Math.round(fN(n))+' Hz';texts()}
+  requestAnimationFrame(tick)}
+
+// ---------- texts that follow the tab and the knobs ----------
+const rows=(id,a)=>$(id).innerHTML=a.map(r=>'<tr>'+[].concat(r).map(c=>`<td>${c}</td>`).join('')+'</tr>').join('');
+const p=k=>pct(P[k]);
+function texts(){const A=has1(),B=has2();
+  rows('cables',[...(A?['Pressure Points Y out → DPO VCO B 1V/Oct in','Brains T-Gate out → Maths ch 1 signal in','Maths ch 1 Unity out → Optomix ch 2 ctrl in','DPO VCO B Square out → Optomix ch 2 in']:[]),
+   ...(B?['Wogglebug Burst out → Maths ch 4 Cycle in','Maths ch 4 Unity out → Optomix ch 1 ctrl in','Wogglebug Woggle CV out → Maths ch 3 in','Maths ch 3 variable out → DPO VCO A 1V/Oct in','DPO VCO A Sine out → Optomix ch 1 in']:[]),'Optomix Sum out → main mixer']);
+  rows('pos',[...(A?[['Pressure Points',`Row Y: ${ROW.map(k=>(YV*P[k]).toFixed(2)+'V').join(', ')}`],['Maths ch 1',`Rise ${p('r1')}, Fall ${p('f1')}, Response ${p('s1')}, Cycle off`],['DPO VCO B',`Freq ${p('fb')}, FM off`],['Optomix ch 2',`Ctrl ${p('o2')}, Damp 0%`]]:[]),
+   ...(B?[['Wogglebug',`Clock Rate ${p('wr')}, Chaos Balance ${p('wc')}, Woggle ${p('ww')}, Smooth Range 12:00 (it also changes the range of the Woggle CV)`],['Maths ch 3',`Attenuverter ${p('a3')} (12:00 = off)`],['Maths ch 4',`Rise ${p('r4')}, Fall ${p('f4')}, Response ${p('s4')}, Cycle off`],['DPO VCO A',`Freq ${p('fa')}, FM off`],['Optomix ch 1',`Ctrl ${p('o1')}, Damp 0%`]]:[])])}
+function go(n){tab=n;held.length=0;lit();hist=[];C1.ph=C4.ph=C4.st=0;V.a=V.b=0;W.ph=.9;document.body.className='t'+tab;for(const b of document.querySelectorAll('#tabs button'))b.setAttribute('aria-pressed',+b.dataset.s===tab);presets();dirty=true}
+for(const b of document.querySelectorAll('#tabs button'))b.onclick=()=>{if(+b.dataset.s!==tab)go(+b.dataset.s)};
+
+// ---------- module pictures ----------
+const PARTS={maths:['Maths',['maths_full.jpg']],dpo:['DPO',['dpo_vcoa_full.jpg','dpo_vcob_full.jpg']],opto:['Optomix · CH1 + CH2',['optomix_ch1.png','optomix_ch2.png']],wog:['Wogglebug',['wogglebug.jpg']],pp:['Pressure Points',['pressure_points.jpg']],brains:['Brains',['brains.png']]};
+function closePop(){$('pop').hidden=true}
+for(const el of document.querySelectorAll('#patch .lk'))el.addEventListener('click',()=>{const[t,im]=PARTS[el.dataset.part];$('popT').textContent=t;$('popI').replaceChildren(...im.map(s=>{const i=new Image();i.src='img/'+s;i.alt=t;return i}));$('pop').hidden=false;$('popX').focus()});
+$('popX').onclick=closePop;$('pop').addEventListener('click',e=>{if(e.target.id==='pop')closePop()});addEventListener('keydown',e=>{if(e.key==='Escape')closePop()});
+
+// ---------- theme: light by default, even when the browser is dark ----------
+function applyTheme(t){document.documentElement.setAttribute('data-theme',t);const b=$('theme');b.setAttribute('aria-pressed',t==='dark');b.textContent=t==='dark'?'מצב בהיר':'מצב כהה';try{localStorage.setItem('theme',t)}catch(e){}}
+{let t='light';try{t=localStorage.getItem('theme')||'light'}catch(e){}applyTheme(t)}
+$('theme').onclick=()=>applyTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark');
+
+for(const k in DEF)knobs[k](DEF[k]);for(const k of ROW)knobs[k](P[k]);
+go({'#bursts':2,'#both':3}[location.hash]||1);requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>
