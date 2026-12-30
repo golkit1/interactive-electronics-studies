@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>RC Filter — Low Pass Filter</title>
+<script src="pause.js"></script>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: system-ui, sans-serif; background: #f5f4f0; color: #2c2c2a; padding: 10px 14px; }
@@ -87,6 +88,7 @@
       <button id="btn-square"   onclick="setWave('square')"   style="font-size:10px;padding:3px 8px;border-radius:5px;border:1.5px solid #7F77DD;background:#EEEDFE;color:#534AB7;cursor:pointer;font-weight:500">■ מרובע</button>
       <button id="btn-triangle" onclick="setWave('triangle')" style="font-size:10px;padding:3px 8px;border-radius:5px;border:0.5px solid #ccc;background:transparent;color:#888;cursor:pointer">▲ משולש</button>
       <button id="btn-sine"     onclick="setWave('sine')"     style="font-size:10px;padding:3px 8px;border-radius:5px;border:0.5px solid #ccc;background:transparent;color:#888;cursor:pointer">∿ סינוס</button>
+<button id="pause" class="pause-own" aria-pressed="false">⏸ פאוזה</button>
     </div>
     <div class="sep"></div>
     <div class="vval" style="gap:5px">
@@ -231,7 +233,7 @@ function drawWave(t) {
   }
 }
 
-function animLoop(){animT+=0.022; drawWave(animT); requestAnimationFrame(animLoop);}
+function animLoop(){if(!window.PAUSED)animT+=0.022; drawWave(animT); requestAnimationFrame(animLoop);}
 
 function fmt(v,u){
   if(v>=1e6) return (v/1e6).toPrecision(3)+' M'+u;

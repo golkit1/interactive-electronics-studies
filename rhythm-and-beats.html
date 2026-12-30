@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>מקצב, גובה ופעימות</title>
+<script src="pause.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -84,6 +85,7 @@ input[type=range]{width:100%;accent-color:var(--env);height:28px}
 </div>
 <div class="btns">
 <button class="go" id="trig">הפעלת אירוע</button>
+<button id="pause" aria-pressed="false">⏸ פאוזה</button>
 <button id="snd" aria-pressed="true">צליל פועל</button>
 </div>
 </div>
@@ -296,7 +298,7 @@ function draw(t){const W=cv.clientWidth,H=cv.clientHeight;if(!W)return;cx.clearR
   cx.globalAlpha=1;if(!fired){cx.fillStyle='rgba(124,245,173,.85)';cx.font='13px Rubik,sans-serif';cx.textAlign='center';cx.fillText('תצוגה מקדימה – לחצו „הפעלת אירוע”',W/2,lh-8)}}
 function tick(){const t=now(),dt=Math.min(.1,t-last);last=t;const S=mode==='a'?SA:mode==='b'?SB:SC,d=t0==null?null:t-t0,E=ad(d,S.A,S.F);
   const st=stepModel(E,dt,{p:ph,q:bp});ph=st._p;bp=st._q;
-  if(fired){hist.push({t,...st});const WN=win();while(hist.length&&t-hist[0].t>WN+.2)hist.shift()}
+  if(fired&&!window.PAUSED){hist.push({t,...st});const WN=win();while(hist.length&&t-hist[0].t>WN+.2)hist.shift()}
   if(ctx){const off=mode==='a'?0:1;
     set(A.v2.gain,mode==='a'?st.v:0);set(A.v1.gain,1-SA.dep/2);set(A.lg.gain,SA.dep/2);set(A.car.frequency,SA.car);
     if(mode==='a')set(A.lfo.frequency,st.rate);
