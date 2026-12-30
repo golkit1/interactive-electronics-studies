@@ -165,7 +165,7 @@ body:not(.m3) .m3-only,body.m3 .no-m3{display:none!important}
 <div class="mod scp"><span class="screw a"></span><span class="screw b"></span>
 <h2>צג – מה כל ערוץ עושה בזמן</h2>
 <div class="scope"><canvas id="scope"></canvas></div>
-<div class="m2-only no-m3"><div class="gv" id="gv"><span>להציג על המעטפת:</span><button data-g="r" aria-pressed="true">EOR</button><a href="maths-eor-eoc.html#eor" target="_blank" rel="noopener">מה זה?</a></div></div>
+<div class="m2-only no-m3"><div class="gv" id="gv"><span>להציג על המעטפת:</span><button data-g="r" aria-pressed="true">EOR</button><a href="peg-eor-eof-halfr.html#eor" target="_blank" rel="noopener">מה זה?</a></div></div>
 <div class="read">
 <div><span>מספר קפיצות</span><b id="rN">0</b></div>
 <div><span><span class="en">Div/Mult</span> הכחול עכשיו</span><b id="rD" dir="ltr">–</b></div>
@@ -196,7 +196,7 @@ body:not(.m3) .m3-only,body.m3 .no-m3{display:none!important}
 <li><b>למה הקפיצות מואצות.</b> ב־<span class="en">PEG</span> מתח חיובי ב־<span class="en">Div CV</span> מאיץ ומתח שלילי מאט. ה־<span class="en">Scale</span> של האדום משמאל לאמצע, אז יציאת ה־<span class="en">ENV</span> שלו שלילית: בתחילת הזריקה היא מאטה את הכחול, וככל שהיא חוזרת ל־<span class="en">0V</span> הכחול חוזר למהירות שהכפתור שלו קובע.</li>
 <li class="m2-only no-m3"><b>מי עוצר את הכדור.</b> כשהאדום מגיע ל־<span class="en">0V</span>, ה־<span class="en">EOR</span> יורד. הכחול מסיים את הקפיצה האחרונה ונעצר, ולכן מספיק ערוץ אחד של <span class="en">Veils</span>. הקפיצות לא נחלשות בדרך, הן רק מתקצרות.</li>
 <li class="m2-only no-m3"><b>מה משתנה בקצב.</b> <span class="en">QNT</span> נועל את הכחול ל־<span class="en">Ping</span> שלו. הקפיצה הראשונה מחכה לפעימה הבאה, עד חצי שנייה, וההאצה נשמעת יותר קצבית מאשר בטאב 1.</li>
-<li class="m2-only no-m3"><b>למה לא <span class="en">EOF</span>.</b> זו המקבילה ב־<span class="en">PEG</span> ל־<span class="en">EOC</span> של <span class="en">Maths</span>. היא גבוהה כשהערוץ נח, אז ב־<span class="en">QNT</span> היא הייתה מפעילה את הקפיצות דווקא כשאין זריקה. <a href="maths-eor-eoc.html" target="_blank" rel="noopener">(הסבר)</a></li>
+<li class="m2-only no-m3"><b>למה לא <span class="en">EOF</span>.</b> זו המקבילה ב־<span class="en">PEG</span> ל־<span class="en">EOC</span> של <span class="en">Maths</span>. היא גבוהה כשהערוץ נח, אז ב־<span class="en">QNT</span> היא הייתה מפעילה את הקפיצות דווקא כשאין זריקה. <a href="peg-eor-eof-halfr.html#eof" target="_blank" rel="noopener">(הסבר)</a></li>
 <li class="m3-only"><b>למה הופכים את הכחול.</b> במנוחה הכחול למעלה, ואנחנו רוצים שקט. לכן <span class="en">Bi-polar</span> דולק ו־<span class="en">Scale</span> עד הסוף שמאלה: בשיא יציאת ה־<span class="en">ENV</span> היא <span class="en">-5V</span> וה־<span class="en">Veils</span> סגור, ובתחתית היא <span class="en">+5V</span> והוא פתוח. ה־<span class="en">Skew</span> כמעט עד הסוף שמאלה, כדי שאחרי ההיפוך כל קפיצה תתחיל חד ותדעך.</li>
 <li class="m3-only"><b>מי עוצר את הכדור.</b> כשהאדום מגיע ל־<span class="en">0V</span>, ה־<span class="en">EOF</span> עולה שוב. הכחול עולה פעם אחרונה, נשאר למעלה, וה־<span class="en">Veils</span> נסגר.</li>
 <li class="m3-only"><b>למה לא <span class="en">EOR</span> ישר ל־<span class="en">Async</span>.</b> ה־<span class="en">EOR</span> גבוה לאורך כל הירידה, ו־<span class="en">Async</span> היה מחזיק מעטפת אחת למעלה כל הזמן הזה. היינו שומעים צליל ארוך אחד במקום קפיצות.</li>
