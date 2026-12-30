@@ -132,6 +132,8 @@ th{font-weight:500;color:var(--mute)}
 </div>
 </div>
 
+<div class="tabs" role="group" aria-label="גרסה של הפאץ'" id="tabs"><button data-m="1" aria-pressed="true">1 · בלי EOR</button><button data-m="2" aria-pressed="false">2 · עם EOR</button></div>
+
 <div class="main">
 <div class="mod dia"><span class="screw a"></span><span class="screw b"></span>
 <svg id="patch" direction="ltr" viewBox="-20 -130 1390 1290" role="img" aria-label="תרשים הפאץ': AEP של הסיקוונסר לשתי כניסות Async, יציאת ENV האדומה ל־Div CV הכחול, יציאות ‎+5V ENV לשני ערוצי Veils">
@@ -144,12 +146,12 @@ th{font-weight:500;color:var(--mute)}
 <!-- audio chain -->
 <g class="lk" data-part="z3000"><title>תמונה מהמודול</title><circle cx="1120" cy="250" r="82" fill="var(--bg)" stroke="var(--mute)" stroke-width="2"/>
 <text x="1120" y="246" text-anchor="middle" class="h">Z3000</text><text x="1120" y="280" text-anchor="middle" class="e" id="zT"></text></g>
-<g fill="none" stroke="var(--mute)" stroke-width="3"><path d="M1120 332V484" marker-end="url(#ar)"/><path d="M1120 634V714" marker-end="url(#ar)"/><path d="M1120 864V940" marker-end="url(#ar)"/></g>
+<g fill="none" stroke="var(--mute)" stroke-width="3"><path d="M1120 332V484" marker-end="url(#ar)"/><g class="m1-only"><path d="M1120 634V714" marker-end="url(#ar)"/><path d="M1120 864V940" marker-end="url(#ar)"/></g><path class="m2-only" d="M1120 634V940" marker-end="url(#ar)"/></g>
 <g class="lk" data-part="veils"><title>תמונה מהמודול</title>
 <polygon points="1040,490 1200,490 1120,630" fill="var(--panel)"/><polygon id="vca1" points="1040,490 1200,490 1120,630" fill="#6c5fd6" stroke="#6c5fd6" stroke-width="3"/>
-<polygon points="1040,720 1200,720 1120,860" fill="var(--panel)"/><polygon id="vca2" points="1040,720 1200,720 1120,860" fill="#ff7a1a" stroke="#ff7a1a" stroke-width="3"/>
 <text x="1210" y="530" class="h">Veils ch1</text><text x="1210" y="562" class="e">הקפיצות</text>
-<text x="1210" y="760" class="h">Veils ch2</text><text x="1210" y="792" class="e">הגובה</text></g>
+<g class="m1-only"><polygon points="1040,720 1200,720 1120,860" fill="var(--panel)"/><polygon id="vca2" points="1040,720 1200,720 1120,860" fill="#ff7a1a" stroke="#ff7a1a" stroke-width="3"/>
+<text x="1210" y="760" class="h">Veils ch2</text><text x="1210" y="792" class="e">הגובה</text></g></g>
 <text x="1120" y="976" text-anchor="middle" class="h">Main mixer</text>
 <g id="cables" fill="none" stroke-linecap="round" pointer-events="none"></g>
 <g font-size="27" font-weight="700" pointer-events="none" style="paint-order:stroke;stroke:#fff;stroke-width:7px;stroke-linejoin:round"><text id="tDiv" x="430" y="1022" text-anchor="middle" fill="#8a6500"></text></g>
@@ -181,9 +183,13 @@ th{font-weight:500;color:var(--mute)}
 <details><summary><h2>איך זה עובד</h2></summary>
 <ol>
 <li><b>הזריקה.</b> טריגר מ־<span class="en">AEP</span> נכנס ל־<span class="en">Async</span> של הערוץ האדום. ה־<span class="en">Skew</span> עד הסוף ימינה, אז המעטפת קופצת מיד למעלה ויורדת לאט. זה הגובה שנשאר לכדור.</li>
-<li><b>הקפיצות.</b> הערוץ הכחול ב־<span class="en">Cycle</span>, וכל מחזור שלו הוא קפיצה אחת. אותו טריגר נכנס גם ל־<span class="en">Async</span> שלו, כדי שהקפיצה הראשונה תתחיל יחד עם הזריקה.</li>
+<li class="m1-only"><b>הקפיצות.</b> הערוץ הכחול ב־<span class="en">Cycle</span>, וכל מחזור שלו הוא קפיצה אחת. אותו טריגר נכנס גם ל־<span class="en">Async</span> שלו, כדי שהקפיצה הראשונה תתחיל יחד עם הזריקה.</li>
+<li class="m2-only"><b>מי מפעיל את הקפיצות.</b> ה־<span class="en">Cycle</span> של הכחול כבוי. יציאת <span class="en">EOR</span> של האדום גבוהה כל זמן שהאדום יורד, והיא נכנסת ל־<span class="en">QNT</span> של הכחול. כל עוד השער ב־<span class="en">QNT</span> גבוה, הכחול חוזר על עצמו, וכל מחזור הוא קפיצה אחת.</li>
 <li><b>למה הקפיצות מואצות.</b> ב־<span class="en">PEG</span> מתח חיובי ב־<span class="en">Div CV</span> מאיץ ומתח שלילי מאט. ה־<span class="en">Scale</span> של האדום משמאל לאמצע, אז יציאת ה־<span class="en">ENV</span> שלו שלילית: בתחילת הזריקה היא מאטה את הכחול, וככל שהיא חוזרת ל־<span class="en">0V</span> הכחול חוזר למהירות שהכפתור שלו קובע.</li>
-<li><b>מי משתיק את הכדור.</b> הכחול לא מפסיק לקפוץ. יציאת <span class="en">+5V ENV</span> של האדום פותחת וסוגרת את <span class="en">Veils ch2</span>, אז הקפיצות נחלשות ובסוף לא שומעים אותן.</li>
+<li class="m2-only"><b>מי עוצר את הכדור.</b> כשהאדום מגיע ל־<span class="en">0V</span>, ה־<span class="en">EOR</span> יורד. הכחול מסיים את הקפיצה האחרונה ונעצר, ולכן מספיק ערוץ אחד של <span class="en">Veils</span>. הקפיצות לא נחלשות בדרך, הן רק מתקצרות.</li>
+<li class="m2-only"><b>מה משתנה בקצב.</b> <span class="en">QNT</span> נועל את הכחול ל־<span class="en">Ping</span> שלו. הקפיצה הראשונה מחכה לפעימה הבאה, עד חצי שנייה, וההאצה נשמעת יותר קצבית מאשר בטאב 1.</li>
+<li class="m2-only"><b>למה לא <span class="en">EOF</span>.</b> זו המקבילה ב־<span class="en">PEG</span> ל־<span class="en">EOC</span> של <span class="en">Maths</span>. היא גבוהה כשהערוץ נח, אז היא הייתה מפעילה את הקפיצות דווקא כשאין זריקה.</li>
+<li class="m1-only"><b>מי משתיק את הכדור.</b> הכחול לא מפסיק לקפוץ. יציאת <span class="en">+5V ENV</span> של האדום פותחת וסוגרת את <span class="en">Veils ch2</span>, אז הקפיצות נחלשות ובסוף לא שומעים אותן.</li>
 </ol>
 </details>
 <details><summary><h2>נסו</h2></summary>
@@ -192,7 +198,7 @@ th{font-weight:500;color:var(--mute)}
 <li>סובבו את <span class="en">Scale</span> האדום ימינה, ואת <span class="en">Div/Mult</span> הכחול ל־<span class="en">=</span>: כדור הפוך, שמתחיל מהר ומאט.</li>
 <li>סובבו את <span class="en">Curve</span> האדום ימינה מהאמצע: המתח נשאר גבוה יותר זמן ואז צונח, וההאצה מתרכזת בסוף, כמו בכדור אמיתי.</li>
 <li>הביטו במדרגות בצג: ה־<span class="en">Div/Mult</span> קופץ רק בין כפולות שלמות, אז ההאצה מדורגת. ב־<span class="en">Maths</span> היא חלקה.</li>
-<li>סובבו את <span class="en">Skew</span> האדום קצת שמאלה: העלייה מתארכת, והקפיצה הראשונה יוצאת קצרה מדי.</li>
+<li class="m1-only">סובבו את <span class="en">Skew</span> האדום קצת שמאלה: העלייה מתארכת, והקפיצה הראשונה יוצאת קצרה מדי.</li>
 <li>הקישו <span class="en">Ping</span> אדום לאט או מהר: הוא קובע כמה זמן הכדור קופץ.</li>
 </ul>
 </details>
@@ -202,17 +208,19 @@ th{font-weight:500;color:var(--mute)}
 <table>
 <tr><th></th><th>מ־</th><th>אל</th></tr>
 <tr><td></td><td class="en">Z3000 out</td><td class="en">Veils ch1 in</td></tr>
-<tr><td></td><td class="en">Veils ch1 out</td><td class="en">Veils ch2 in</td></tr>
-<tr><td></td><td class="en">Veils ch2 out</td><td class="en">Main mixer</td></tr>
-<tr><td><i class="dot" style="background:#1fae4a"></i></td><td class="en">Serge AEP out</td><td class="en">PEG red Async in<br>PEG blue Async in</td></tr>
+<tr class="m2-only"><td></td><td class="en">Veils ch1 out</td><td class="en">Main mixer</td></tr>
+<tr class="m1-only"><td></td><td class="en">Veils ch1 out</td><td class="en">Veils ch2 in</td></tr>
+<tr class="m1-only"><td></td><td class="en">Veils ch2 out</td><td class="en">Main mixer</td></tr>
+<tr><td><i class="dot" style="background:#1fae4a"></i></td><td class="en">Serge AEP out</td><td class="en">PEG red Async in<span class="m1-only"><br>PEG blue Async in</span></td></tr>
+<tr class="m2-only"><td><i class="dot" style="background:#ff4fa0"></i></td><td class="en">PEG red EOR out</td><td class="en">PEG blue QNT in</td></tr>
 <tr><td><i class="dot" style="background:#f2b705"></i></td><td class="en">PEG red ENV out</td><td class="en">PEG blue Div CV in</td></tr>
-<tr><td><i class="dot" style="background:#ff7a1a"></i></td><td class="en">PEG red +5V ENV out</td><td class="en">Veils ch2 CV in</td></tr>
+<tr class="m1-only"><td><i class="dot" style="background:#ff7a1a"></i></td><td class="en">PEG red +5V ENV out</td><td class="en">Veils ch2 CV in</td></tr>
 <tr><td><i class="dot" style="background:#6c5fd6"></i></td><td class="en">PEG blue +5V ENV out</td><td class="en">Veils ch1 CV in</td></tr>
 </table>
 <h3>הגדרות התחלה</h3>
 <table>
 <tr><td class="en">PEG red</td><td><span class="en">Cycle</span> ו־<span class="en">Bi-polar</span> כבויים, <span class="en">Div/Mult</span> על <span class="en">=</span>, <span class="en">Skew</span> עד הסוף ימינה, <span class="en">Scale</span> משמאל לאמצע, <span class="en">Ping</span> של 4 שניות</td></tr>
-<tr><td class="en">PEG blue</td><td><span class="en">Cycle</span> דולק, <span class="en">Div/Mult</span> על <span class="en">x6</span>, <span class="en">Skew</span> כמעט עד הסוף ימינה, <span class="en">Ping</span> של חצי שנייה</td></tr>
+<tr><td class="en">PEG blue</td><td><span class="en">Cycle</span> <span class="m1-only">דולק</span><span class="m2-only">כבוי</span>, <span class="en">Div/Mult</span> על <span class="en">x6</span>, <span class="en">Skew</span> כמעט עד הסוף ימינה, <span class="en">Ping</span> של חצי שנייה</td></tr>
 <tr><td class="en">Serge</td><td>ה־<span class="en">AEP</span> יורה בכל צעד, אז כל צעד זורק כדור חדש. כדי לשמוע את כל הקפיצות, הצעד צריך להיות ארוך מהזריקה.</td></tr>
 </table>
 <p class="note">הפאץ' נבנה לפי המדריכים של <span class="en">PEG</span> (v4.3) ו־<span class="en">Veils</span>, ועוד לא נוסה על המערכת. המדריך לא נותן מספר מדויק ל־<span class="en">Div CV</span>. הסימולציה מניחה ש־<span class="en">5V</span> מזיזים מ־<span class="en">=</span> ל־<span class="en">x8</span>, כמו בדוגמה בעמוד 9, אז על המודול ייתכן שתצטרכו לכוון קצת אחרת את <span class="en">Scale</span>.</p>
@@ -239,6 +247,7 @@ function shape(x,r){if(r===0)return x;const y=r<0?x*x*x*x:1-Math.pow(1-x,4),a=Ma
 function vca(v,g,q){const c=clamp(v*g,0,1);return q*c+(1-q)*(Math.exp(4*c)-1)/(Math.exp(4)-1)}
 
 // ---------- PEG model (both channels in Async mode: slope follows Div at once, no re-sync) ----------
+let MODE=1;                                              // 1 = blue cycles, second VCA fades; 2 = red EOR gates blue QNT
 function chan(){return{st:0,ph:0,lvl:0,rf:[0,0],
   go(c){this.st=1;this.rf=curveRF(c)},
   step(dt,T,skew,cur,cyc){
@@ -246,15 +255,25 @@ function chan(){return{st:0,ph:0,lvl:0,rf:[0,0],
     if(this.st===1){this.ph+=dt/Math.max(1e-5,T*(1-skew));if(this.ph>=1){this.ph=1;this.st=2;this.rf=curveRF(cur)}}
     else if(this.st===2){this.ph-=dt/Math.max(2e-4,T*skew);if(this.ph<=0){this.ph=0;this.st=0;this.lvl=0;return true}}
     this.lvl=this.st===0?0:shape(this.ph,this.rf[this.st-1]);return false}}}
-function makeModel(){return{r:chan(),b:chan(),n:0,env:0,idx:0,T:0,
-  trig(){this.r.go(P.rCu);this.b.ph=0;this.b.go(P.bCu);this.n=1},
+function makeModel(){return{r:chan(),b:chan(),n:0,env:0,idx:0,T:0,eor:0,tp:0,ck:0,u:0,run:false,still:0,
+  trig(){this.r.go(P.rCu);if(MODE===2){this.n=0;return}this.b.ph=0;this.b.go(P.bCu);this.n=1},
+  // Sync mode (manual p.4 + p.8): start on the next divided ping, repeat while QNT is high, slope follows Div at once,
+  // and ~50 ms after the last Div change the envelope slides back onto the ping clock
+  sync(dt,moved){const on=this.eor||P.bCy,b=this.b;this.tp+=dt;const c=(this.tp/this.T)%1,tick=!moved&&c<this.ck;this.ck=c;this.still=moved?0:this.still+dt;
+    if(!this.run){if(on&&tick){this.run=true;this.u=0;b.rf=curveRF(P.bCu);this.n++}else{b.lvl=0;return}}
+    else{let e=0;if(this.still>.05){e=c-this.u;e-=Math.round(e)}this.u+=dt/this.T*clamp(1+e*8,.4,2.5);
+      if(this.u>=1){this.u-=1;if(!on){this.run=false;this.u=0;b.lvl=0;return}b.rf=curveRF(P.bCu);this.n++}}
+    const k=1-P.bSk,up=this.u<k;b.lvl=shape(up?this.u/k:(1-this.u)/Math.max(1e-4,P.bSk),b.rf[up?0:1])},
   step(dt){
     if(this.r.step(dt,P.rP/factor(P.rD),P.rSk,P.rCu,P.rCy)&&P.rCy)this.n=0;
     this.env=(10*this.r.lvl-(P.rBi?5:0))*P.rSc;           // red ENV out, volts
+    this.eor=this.r.st===2?1:0;const old=this.idx;       // EOR gate: high while red is falling
     this.idx=clamp(Math.round(P.bD+this.env*STEPV),-7,7);
     this.T=P.bP/factor(this.idx);
+    if(MODE===2){this.sync(dt,this.idx!==old);return}
     if(this.b.step(dt,this.T,P.bSk,P.bCu,P.bCy)&&P.bCy&&this.r.st)this.n++}}}
-const snap=(m,t)=>({t,r:m.r.lvl,env:m.env,d:(m.idx+7)/14,idx:m.idx,T:m.T,b:m.b.lvl,o:vca(m.b.lvl,P.g1,P.q1)*vca(m.r.lvl,P.g2,P.q2),n:m.n,on:m.r.st});
+const vol2=m=>MODE===2?1:vca(m.r.lvl,P.g2,P.q2);            // Veils ch2 is only in patch 1
+const snap=(m,t)=>({t,r:m.r.lvl,env:m.env,d:(m.idx+7)/14,idx:m.idx,T:m.T,b:m.b.lvl,g:m.eor,o:vca(m.b.lvl,P.g1,P.q1)*vol2(m),n:m.n,on:m.r.st});
 
 // ---------- audio ----------
 let ctx=null,master=null,sound=true,model=makeModel(),pend=false,t0=null,sweepW=4,hist=[];
@@ -266,7 +285,7 @@ function process(e){const o=e.outputBuffer.getChannelData(0),sr=ctx.sampleRate,d
   if(pend){pend=false;model.trig();t0=tb;hist=[];sweepW=winLen()}
   const d=hz(P.pitch)*dt,k=1-Math.exp(-dt/.0008);
   for(let n=0;n<o.length;n++){model.step(dt);
-    oph=(oph+d)%1;amp+=(vca(model.b.lvl,P.g1,P.q1)*vca(model.r.lvl,P.g2,P.q2)-amp)*k;
+    oph=(oph+d)%1;amp+=(vca(model.b.lvl,P.g1,P.q1)*vol2(model)-amp)*k;
     o[n]=voice(oph,d,P.wave)*amp*.45;
     if((n&63)===0)hist.push(snap(model,tb+n*dt))}
   if(hist.length>24000)hist.splice(0,hist.length-24000)}
@@ -298,7 +317,7 @@ function drag(el,k,min,max,set){let y0=null,v0=0;const span=max-min;
   for(const t of['pointerup','pointercancel'])el.addEventListener(t,()=>{y0=null});
   el.addEventListener('dblclick',()=>set(DEF[k]))}
 for(const[box,k,name,min,max,fmt,q,,pos]of KN){
-  const w=document.createElement('div');w.className='kn';const bip=min<0;
+  const w=document.createElement('div');w.className='kn'+(k==='g2'||k==='q2'?' m1-only':'');const bip=min<0;
   w.innerHTML=`<div class="nm">${name}</div><div class="knob" tabindex="0" role="slider" aria-label="${box==='kR'?'PEG red ':box==='kB'?'PEG blue ':''}${name}" aria-valuemin="${min}" aria-valuemax="${max}"><svg viewBox="0 0 58 58"><path class="trk" d="${ARC(-150,150)}"/><path class="arc"/><circle class="face" cx="29" cy="29" r="16"/><line class="ptr" x1="29" y1="29" x2="29" y2="15"/></svg></div><div class="val"></div>`;
   $(box).appendChild(w);
   const el=w.querySelector('.knob'),arc=w.querySelector('.arc'),ptr=w.querySelector('.ptr'),val=w.querySelector('.val');
@@ -342,8 +361,9 @@ $('reset').onclick=reset;
 const CB={gr:['M412 -46C340 30 150 40 195 215S290 300 352 320','#1fae4a'],gb:['M448 -46C520 30 710 40 665 215S570 300 508 320','#1fae4a'],
  div:['M141 745C141 860 143 900 143 960S180 1036 300 1036L640 1036C740 1036 781 1010 781 950','#f2b705'],
  r5:['M81 842C20 870 0 960 10 1050S60 1135 200 1135L800 1135C960 1135 900 765 1062 765','#ff7a1a'],
- b5:['M781 842C880 820 890 535 1062 535','#6c5fd6']},cab={};
-for(const k in CB){const g=svgEl('g',{},$('cables'));svgEl('path',{d:CB[k][0],stroke:'#1b1b1b','stroke-width':15,'stroke-opacity':.55},g);cab[k]=svgEl('path',{d:CB[k][0],stroke:CB[k][1],'stroke-width':10},g)}
+ b5:['M781 842C880 820 890 535 1062 535','#6c5fd6'],
+ eor:['M205 842C300 800 440 760 440 600S600 420 625 320S600 235 570 220','#ff4fa0']},cab={},ONLY={gb:'m1-only',r5:'m1-only',eor:'m2-only'};
+for(const k in CB){const g=svgEl('g',ONLY[k]?{class:ONLY[k]}:{},$('cables'));svgEl('path',{d:CB[k][0],stroke:'#1b1b1b','stroke-width':15,'stroke-opacity':.55},g);cab[k]=svgEl('path',{d:CB[k][0],stroke:CB[k][1],'stroke-width':10},g)}
 
 // ---------- scope ----------
 let dirty=true,preview=null;
@@ -352,7 +372,8 @@ function fit(){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;cv.width
 new ResizeObserver(fit).observe(cv);
 function winLen(){return clamp(P.rP/factor(P.rD)*1.06,1,16)}
 function makePreview(){const m=makeModel(),W=winLen(),dt=1/6000,out=[];m.trig();for(let i=0,N=Math.ceil(W/dt);i<N;i++){m.step(dt);if(i%8===0)out.push(snap(m,i*dt))}return{W,pts:out}}
-const LANES=[['PEG red · גובה הכדור','r','#ff7a5c',1],['Div/Mult של הכחול','d','#f2c53d',0],['PEG blue · הקפיצות','b','#6fc3f5',1],['מה ששומעים','o','#7cf5ad',1]];
+const LANES1=[['PEG red · גובה הכדור','r','#ff7a5c',1],['Div/Mult של הכחול','d','#f2c53d',0],['PEG blue · הקפיצות','b','#6fc3f5',1],['מה ששומעים','o','#7cf5ad',1]];
+const LANES2=[LANES1[0],['PEG red · EOR','g','#ff8cc4',1],LANES1[1],LANES1[2]];let LANES=LANES1;
 function draw(pts,W,ghost,now){const w=cv.clientWidth,H=cv.clientHeight;if(!w)return;cx.clearRect(0,0,w,H);const lh=H/LANES.length;
   cx.lineWidth=1;cx.font='11px Rubik,sans-serif';cx.textAlign='left';const step=W>8?2:W>3?1:W>1.5?.5:.25;
   for(let s=step;s<W;s+=step){const x=s/W*w;cx.strokeStyle='rgba(124,245,173,.1)';cx.beginPath();cx.moveTo(x,0);cx.lineTo(x,H);cx.stroke();cx.fillStyle='rgba(124,245,173,.5)';cx.fillText(+s.toFixed(2)+'s',x+3,H-3)}
@@ -379,7 +400,7 @@ function tick(){
   const on=c&&c.on,s=c||{r:0,b:0,env:P.rBi?-5*P.rSc:0,idx:0,T:0,n:0},lit=v=>.5+.5*v;
   const age=c?ctx.currentTime-t0:9;
   for(const k of['gr','gb'])cab[k].setAttribute('stroke-opacity',age>=0&&age<.15?1:.6);
-  cab.div.setAttribute('stroke-opacity',lit(Math.min(1,Math.abs(s.env)/4)));cab.r5.setAttribute('stroke-opacity',lit(s.r));cab.b5.setAttribute('stroke-opacity',lit(s.b));
+  cab.div.setAttribute('stroke-opacity',lit(Math.min(1,Math.abs(s.env)/4)));cab.r5.setAttribute('stroke-opacity',lit(s.r));cab.eor.setAttribute('stroke-opacity',lit(s.g||0));cab.b5.setAttribute('stroke-opacity',lit(s.b));
   $('vca1').setAttribute('fill-opacity',.12+.88*vca(s.b,P.g1,P.q1));$('vca2').setAttribute('fill-opacity',.12+.88*vca(s.r,P.g2,P.q2));
   ledR.setAttribute('fill',`rgb(${80+175*s.r},${20+60*s.r},${20+50*s.r})`);ledB.setAttribute('fill',`rgb(${20+90*s.b},${50+150*s.b},${90+165*s.b})`);
   const tn=performance.now()/1000;
@@ -399,6 +420,12 @@ $('popX').onclick=closePop;$('pop').addEventListener('click',e=>{if(e.target.id=
 function applyTheme(t){document.documentElement.setAttribute('data-theme',t);const b=$('theme');b.setAttribute('aria-pressed',t==='dark');b.textContent=t==='dark'?'מצב בהיר':'מצב כהה';try{localStorage.setItem('theme',t)}catch(e){}}
 {let t='light';try{t=localStorage.getItem('theme')||'light'}catch(e){}applyTheme(t)}
 $('theme').onclick=()=>applyTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark');
+
+// ---------- tabs: without / with EOR ----------
+function setMode(m){MODE=m;LANES=m===2?LANES2:LANES1;document.body.classList.toggle('m2',m===2);
+  for(const b of document.querySelectorAll('#tabs button'))b.setAttribute('aria-pressed',+b.dataset.m===m);
+  DEF.bCy=P.bCy=m===2?0:1;model=makeModel();pend=false;t0=null;hist=[];dirty=true;labels()}
+for(const b of document.querySelectorAll('#tabs button'))b.onclick=()=>setMode(+b.dataset.m);
 
 reset();requestAnimationFrame(()=>{fit();tick()});
 }

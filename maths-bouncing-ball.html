@@ -82,7 +82,7 @@ button.nm.info:hover{border-style:solid}
 .m2-only{display:none}body.m2 .m2-only{display:revert}body.m2 .m1-only{display:none}
 svg .m2-only{display:none}body.m2 svg .m2-only{display:inline}body.m2 svg .m1-only{display:none}
 .doclink{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:15px;background:var(--bg)}.doclink:hover{border-color:var(--ink)}
-body.m2 .doclink.m2-only{display:inline-flex}
+body.m2 .doclink.m2-only{display:inline-flex}body:not(.m2) .doclink.m2-only{display:none}
 .hint{font-size:13px;color:var(--mute);margin:0 0 12px}
 .txt{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:12px}
 .txt h2{color:var(--ink);font-size:18px;font-weight:700;margin:2px 0 8px}
@@ -117,10 +117,11 @@ th{font-weight:500;color:var(--mute)}
 <button id="snd" aria-pressed="true">צליל פועל</button>
 <button id="theme" aria-pressed="false">מצב כהה</button>
 <a class="doclink m2-only" href="https://docs.google.com/document/d/1NIW_3ko1ejw_5_iE9SkNpBrt8R4KlyZVSZran-HVP5Y/edit" target="_blank" rel="noopener">מסמך הפאץ'</a>
+<a class="doclink m1-only" href="https://docs.google.com/document/d/1ctIEjRBfLbz6MPDDWrGMLFQKNaWUM6_zPBm9_kd8JFI/edit" target="_blank" rel="noopener">מסמך הפאץ'</a>
 </div>
 </div>
 
-<div class="tabs" role="group" aria-label="גרסה של הפאץ'" id="tabs"><button data-m="2" aria-pressed="true">1 · בלי EOR</button><button data-m="1" aria-pressed="false" hidden>2 · עם EOR (מהמדריך)</button></div>
+<div class="tabs" role="group" aria-label="גרסה של הפאץ'" id="tabs"><button data-m="2" aria-pressed="true">1 · בלי EOR</button><button data-m="1" aria-pressed="false">2 · עם EOR</button></div>
 
 <div class="main">
 <div class="mod dia"><span class="screw a"></span><span class="screw b"></span>
@@ -214,10 +215,12 @@ th{font-weight:500;color:var(--mute)}
 <div class="mod"><span class="screw a"></span><span class="screw b"></span>
 <details><summary><h2>איך זה עובד</h2></summary>
 <ol>
-<li><b>גובה הקפיצה.</b> הטריגר מפעיל את <span class="en">Maths CH1</span>. ה־<span class="en">Rise</span> סגור לגמרי וה־<span class="en">Fall</span> על <span class="en">3:00</span>, אז היציאה קופצת מיד ל־<span class="en">8V</span> ויורדת לאט עד <span class="en">0V</span>. זה הגובה שהכדור עוד יכול להגיע אליו (האנרגיה שלו), וכל קפיצה נמוכה מהקודמת.</li>
+<li><b>גובה הקפיצה.</b> הטריגר מפעיל את <span class="en">Maths CH1</span>. ה־<span class="en">Rise</span> סגור לגמרי וה־<span class="en">Fall</span> על <span class="en">3:00</span>, אז היציאה קופצת מיד ל־<span class="en">8V</span> ויורדת לאט עד <span class="en">0V</span>. זה הגובה שהכדור עוד יכול להגיע אליו (האנרגיה שלו)<span class="m2-only">, וכל קפיצה נמוכה מהקודמת</span>.</li>
 <li class="m1-only"><b>מי מפעיל את הקפיצות.</b> יציאת <span class="en">EOR</span> (End of Rise) של <span class="en">CH1</span> עולה ל־<span class="en">10V</span> בסוף העלייה ונשארת גבוהה לאורך כל הירידה. היא מחוברת ל־<span class="en">Cycle in</span> של <span class="en">CH4</span>, ולכן <span class="en">CH4</span> חוזר על עצמו כל עוד <span class="en">CH1</span> יורד. כל מחזור של <span class="en">CH4</span> הוא קפיצה אחת.</li>
 <li class="m2-only"><b>מי מפעיל את הקפיצות.</b> כפתור ה־<span class="en">Cycle</span> של <span class="en">CH4</span> לחוץ, אז <span class="en">CH4</span> קופץ כל הזמן, גם לפני הטריגר וגם אחרי ש־<span class="en">CH1</span> נגמר. אין צורך בכבל מה־<span class="en">EOR</span>.</li>
 <li><b>למה הקפיצות מואצות.</b> ה־<span class="en">Variable out</span> של <span class="en">CH1</span> נכנס ל־<span class="en">Fall CV in</span> של <span class="en">CH4</span>. לפי המדריך של <span class="en">Maths</span>, מתח חיובי בכניסה הזו מאריך את זמן הירידה, ומתח שלילי מקצר אותו. בהתחלה <span class="en">CH1</span> גבוה, אז הירידה של <span class="en">CH4</span> ארוכה. ככל ש־<span class="en">CH1</span> יורד, הירידה של <span class="en">CH4</span> מתקצרת, והקפיצות נהיות מהירות יותר.</li>
+<li class="m1-only"><b>מי עוצר את הכדור.</b> כש־<span class="en">CH1</span> מגיע ל־<span class="en">0V</span>, ה־<span class="en">EOR</span> יורד ל־<span class="en">0V</span>. <span class="en">CH4</span> מסיים את הקפיצה האחרונה ונעצר, ולכן מספיק <span class="en">VCA</span> אחד. הקפיצות לא נחלשות בדרך, הן רק מתקצרות.</li>
+<li class="m1-only"><b>למה לא <span class="en">EOC</span>.</b> יציאת <span class="en">EOC</span> של <span class="en">CH4</span> גבוהה דווקא כשהערוץ נח, אז ב־<span class="en">Cycle in</span> היא הייתה מפעילה את הקפיצות כשאין זריקה. ה־<span class="en">EOR</span> נמוך במנוחה וגבוה בזמן הירידה, וזה מה שצריך כאן.</li>
 <li class="m2-only"><b>מי משתיק את הכדור.</b> בלי <span class="en">EOR</span> שום דבר לא עוצר את <span class="en">CH4</span>, ובסוף הוא ממשיך לקפוץ בקצב הכי מהיר. לכן ה־<span class="en">Unity out</span> של <span class="en">CH1</span> נכנס גם ל־<span class="en">Control in</span> של <span class="en">Optomix CH2</span>, שמחובר בטור אחרי <span class="en">CH1</span> ועובד כ־<span class="en">VCA</span>. ככל ש־<span class="en">CH1</span> יורד, הקפיצות נהיות שקטות, ובסוף לא שומעים אותן.</li>
 </ol>
 </details>
@@ -439,7 +442,7 @@ function setMode(m){MODE=m;LANES=m===2?LANES2:LANES1;document.body.classList.tog
   for(const b of document.querySelectorAll('#tabs button'))b.setAttribute('aria-pressed',+b.dataset.m===m);
   model=makeModel();t0=null;hist=[];A.vac2=m===2?0:1;onChange()}
 for(const b of document.querySelectorAll('#tabs button'))b.onclick=()=>setMode(+b.dataset.m);
-setMode(2);   // the no-EOR version is the default; the EOR tab is hidden for now
+setMode(2);   // the no-EOR version is the default
 
 // ---------- theme: light by default, even when the browser is dark ----------
 function applyTheme(t){document.documentElement.setAttribute('data-theme',t);const b=$('theme');b.setAttribute('aria-pressed',t==='dark');b.textContent=t==='dark'?'מצב בהיר':'מצב כהה';try{localStorage.setItem('theme',t)}catch(e){}}
