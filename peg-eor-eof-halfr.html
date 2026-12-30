@@ -117,6 +117,7 @@ body.t1 .x23{display:none}
 .red .knob .face{fill:#d8232f;stroke:#222}.blue .knob .face{fill:#5bbbe8;stroke:#222}.red .knob .ptr{stroke:#fff}.blue .knob .ptr{stroke:#111}
 #kick{touch-action:none;user-select:none;-webkit-user-select:none}.vars .grp+span{margin-inline-start:10px}
 .scope{height:420px}
+.tabs[hidden]{display:none}
 </style>
 </head>
 <body class="t1">
@@ -134,7 +135,8 @@ body.t1 .x23{display:none}
 <button id="theme" aria-pressed="false">מצב כהה</button>
 </div>
 </div>
-<div class="tabs" role="group" aria-label="חלקי הדף" id="tabs"><button data-s="1" aria-pressed="true">1 · שלוש היציאות</button><button data-s="2" aria-pressed="false">2 · מה <span class="en">EOR</span> מפעיל</button><button data-s="3" aria-pressed="false">3 · מה <span class="en">EOF</span> מפעיל</button><button data-s="4" aria-pressed="false">4 · מה <span class="en">Half-R</span> מפעיל</button></div>
+<!-- tabs 2-4 are hidden for now: remove "hidden" to bring them (and #eor / #eof / #halfr) back -->
+<div class="tabs" role="group" aria-label="חלקי הדף" id="tabs" hidden><button data-s="1" aria-pressed="true">1 · שלוש היציאות</button><button data-s="2" aria-pressed="false">2 · מה <span class="en">EOR</span> מפעיל</button><button data-s="3" aria-pressed="false">3 · מה <span class="en">EOF</span> מפעיל</button><button data-s="4" aria-pressed="false">4 · מה <span class="en">Half-R</span> מפעיל</button></div>
 <div class="vars"><span class="x23">הכבל נכנס אל:</span><span class="x23 grp" id="dests"><button data-go data-d="async">Async in</button><button data-go data-d="qnt">QNT in</button></span><span>היציאות מוציאות:</span><span class="grp" id="kinds"><button data-go data-k="gate">Gate</button><button data-go data-k="trig">Trigger</button></span></div>
 <p class="say" id="say" aria-live="polite"></p>
 <div class="main">
@@ -151,6 +153,7 @@ body.t1 .x23{display:none}
 <div class="mod"><span class="screw a"></span><span class="screw b"></span>
 <h2>צג: שמונה השניות האחרונות</h2>
 <div class="scope"><canvas id="scope"></canvas></div>
+<div class="gv" id="chans"><span>ערוץ:</span><button data-c="2">שניהם</button><button data-c="0">אדום</button><button data-c="1">כחול</button></div>
 <div class="gv" id="gv"><span>להציג על המעטפת:</span><button data-g="0" aria-pressed="true">EOR</button><button data-g="1" aria-pressed="true">EOF</button><button data-g="2" aria-pressed="true">Half-R</button></div>
 <table class="vt" id="states"></table>
 <p class="note">המסגרת מסמנת איפה הערוץ נמצא עכשיו. ההחזקה קיימת רק כשב־<span class="en">Async</span> נכנס שער ארוך.</p>
@@ -218,11 +221,11 @@ body.t1 .x23{display:none}
 </details>
 <details><summary><h2>נסו</h2></summary>
 <ul>
-<li><b>ניחוש:</b> כבו את שלוש היציאות מתחת לצג, שלחו טריגר, ונסו לומר מתי כל אחת גבוהה. אחר כך הציגו אותן ובדקו.</li>
+<li><b>ניחוש:</b> כבו את כל היציאות מתחת לצג, שלחו טריגר, ונסו לומר מתי כל אחת גבוהה. אחר כך הציגו אותן ובדקו.</li>
 <li><b>החזקה:</b> החזיקו את כפתור הטריגר לחוץ שתי שניות. איזו יציאה גבוהה בזמן שהמעטפת מחכה למעלה?</li>
 <li><b>רוחב או זמן:</b> הדליקו <span class="en">Cycle</span> בשני הערוצים וסובבו את ה־<span class="en">Skew</span>. ה־<span class="en">EOR</span> מתרחב, וה־<span class="en">Half-R</span> רק זז.</li>
-<li><b>כמה חזרות:</b> בטאב 2, <span class="en">QNT in</span>, סובבו את ה־<span class="en">Skew</span> האדום וספרו כמה פעמים הכחול חוזר.</li>
-<li><b>מי מתחיל אחרי מי:</b> בטאב 3, <span class="en">Async in</span>, החליפו בין <span class="en">Gate</span> ל־<span class="en">Trigger</span>. למה עם <span class="en">Gate</span> הכחול פתוח עוד לפני הטריגר?</li>
+<li class="x23"><b>כמה חזרות:</b> בטאב 2, <span class="en">QNT in</span>, סובבו את ה־<span class="en">Skew</span> האדום וספרו כמה פעמים הכחול חוזר.</li>
+<li class="x23"><b>מי מתחיל אחרי מי:</b> בטאב 3, <span class="en">Async in</span>, החליפו בין <span class="en">Gate</span> ל־<span class="en">Trigger</span>. למה עם <span class="en">Gate</span> הכחול פתוח עוד לפני הטריגר?</li>
 </ul>
 </details>
 </div><div class="mod"><span class="screw a"></span><span class="screw b"></span>
@@ -246,7 +249,8 @@ body.t1 .x23{display:none}
 {
 const $=id=>document.getElementById(id),clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
 const WIN=8,PULSE=.004;                                  // trigger mode: 4 ms (manual p.8)
-let tab=1,dest='async',kind='gate';
+let tab=1,dest='async',kind='gate',chan=2;               // chan (tab 1): 0 = red, 1 = blue, 2 = both
+const sees=c=>tab>1||chan===2||chan===c;
 const factor=i=>i>=0?i+1:1/(1-i),divName=i=>i===0?'=':i>0?'x'+(i+1):'/'+(1-i);
 // Curve: 17 positions (-8..8), same model as peg-bouncing-ball.html
 function curveRF(c){if(Math.abs(c)<=4)return[c/4,c/4];return c<0?[-1,-1+(-4-c)/2]:[1,1-(c-4)/2]}
@@ -267,24 +271,24 @@ const mk=()=>({p:{ping:3,div:0,skew:.5,curve:0},cyc:false,
       if(this.cyc||((this.q||this.pend)&&(this.ck<.03||this.ck>.97)))this.go()}}},
   lvl(){return shape(this.ph,curveRF(this.p.curve)[this.st===3?1:0])}});
 const CH=[mk(),mk()],R=CH[0],B=CH[1];
-// the three outputs, manual p.7: 0 = red EOR, 1 = red EOF, 2 = blue Half-R. Half-R goes by time (ph), not by voltage
-const OUT=[()=>R.st===3,()=>R.st<2,()=>(B.st===1&&B.ph>=.5)||B.st===2||(B.st===3&&B.ph>.5)];
-const NAME=['EOR','EOF','Half-R'],SRC=[0,0,1];
-let raw=[false,true,false],tm=[0,0,0],out=[0,1,0],shown=[0,1,0],latch=[null,null,null],hand=false;
+// the outputs, manual p.7: 0 = red EOR, 1 = red EOF, 2 = blue Half-R, 3 = blue EOF. Half-R goes by time (ph), not by voltage
+const OUT=[()=>R.st===3,()=>R.st<2,()=>(B.st===1&&B.ph>=.5)||B.st===2||(B.st===3&&B.ph>.5),()=>B.st<2];
+const NAME=['EOR','EOF','Half-R','EOF'],SRC=[0,0,1,1];
+let raw=[false,true,false,true],tm=[0,0,0,0],out=[0,1,0,1],shown=[0,1,0,1],latch=[null,null,null,null],hand=false;
 function control(dt){
   if(tab>1){const i=tab-2,t=CH[1-SRC[i]],v=!!out[i];if(dest==='async')t.async(v);else t.qnt(v)}
   R.step(dt);B.step(dt);
-  for(let i=0;i<3;i++){const v=OUT[i]();if(v&&!raw[i])tm[i]=PULSE;raw[i]=v;out[i]=(kind==='gate'?v:tm[i]>0)?1:0;tm[i]-=dt;
+  for(let i=0;i<4;i++){const v=OUT[i]();if(v&&!raw[i])tm[i]=PULSE;raw[i]=v;out[i]=(kind==='gate'?v:tm[i]>0)?1:0;tm[i]-=dt;
     if(out[i]!==shown[i])latch[i]=out[i]}}                 // so that a short pulse is not lost between two samples
 const srcs=()=>tab===1?[R,B]:[CH[SRC[tab-2]]];
 function press(v){if(v&&window.PAUSED)$('pause').click();hand=v;for(const c of srcs())c.async(v)}
 
 // ---------- sound: red = low note, blue = high note ----------
 let ctx=null,on=false,master,hist=[],simT=0,cnt=0,last=null;const a=[0,0],ph=[0,0],TAU=2*Math.PI;
-function push(){for(let i=0;i<3;i++){shown[i]=latch[i]===null?out[i]:latch[i];latch[i]=null}
-  hist.push({t:simT,e0:R.lvl(),e1:B.lvl(),s0:R.st,s1:B.st,k0:R.tk,k1:B.tk,g0:shown[0],g1:shown[1],g2:shown[2]});if(hist.length>9000)hist.splice(0,3000)}
+function push(){for(let i=0;i<4;i++){shown[i]=latch[i]===null?out[i]:latch[i];latch[i]=null}
+  hist.push({t:simT,e0:R.lvl(),e1:B.lvl(),s0:R.st,s1:B.st,k0:R.tk,k1:B.tk,g0:shown[0],g1:shown[1],g2:shown[2],g3:shown[3]});if(hist.length>9000)hist.splice(0,3000)}
 function process(e){const L=e.outputBuffer.getChannelData(0),dt=1/ctx.sampleRate,k=1-Math.exp(-dt/.003);let l0=R.lvl(),l1=B.lvl();
-  for(let n=0;n<L.length;n++){if((n&7)===0){control(dt*8);l0=R.lvl();l1=B.lvl()}
+  for(let n=0;n<L.length;n++){if((n&7)===0){control(dt*8);l0=sees(0)?R.lvl():0;l1=sees(1)?B.lvl():0}
     a[0]+=(l0-a[0])*k;a[1]+=(l1-a[1])*k;let y=0;
     for(let i=0;i<2;i++){ph[i]=(ph[i]+(i?330:220)*dt)%1;y+=(i?.16:.2)*a[i]*a[i]*(Math.sin(TAU*ph[i])+.3*Math.sin(TAU*2*ph[i]))}
     L[n]=y;simT+=dt;if(++cnt>=ctx.sampleRate/400){cnt=0;push()}}}
@@ -338,7 +342,7 @@ const canCycle=c=>srcs().includes(CH[c]);                 // the triggered chann
 function btn(x,y,r,t,fn){const c=svgEl('circle',{cx:x,cy:y,r,stroke:'#fff','stroke-width':3,class:'pk'},face);svgEl('title',{},c).textContent=t;c.addEventListener('click',fn);return c}
 const lit=[0,1].map(c=>{$('p'+c).onclick=()=>tap(c);$('y'+c).onclick=()=>flip(c);
   return{ping:btn(c?660:202,134,28,'Ping',()=>tap(c)),cyc:btn(c?500:360,124,27,'Cycle',()=>{if(canCycle(c))flip(c)}),env:svgEl('circle',{cx:c?717:141,cy:640,r:12},face)}});
-const LED=[[214,773],[330,773],[649,773]].map(([cx,cy])=>svgEl('circle',{cx,cy,r:15,stroke:'#fff','stroke-width':3},face)),LED4=svgEl('circle',{cx:530,cy:773,r:15,stroke:'#fff','stroke-width':3},face);
+const LED=[[214,773],[330,773],[649,773],[530,773]].map(([cx,cy])=>svgEl('circle',{cx,cy,r:15,stroke:'#fff','stroke-width':3},face));
 
 // ---------- cables ----------
 const COL=['#1fae4a','#f0a020','#ff4fa0'],UP='S600 420 625 320S600 235 571 221';
@@ -351,26 +355,33 @@ for(const k in CB){const g=svgEl('g',{},$('cables'));svgEl('path',{d:CB[k][0],st
 // ---------- scope: every lane is an envelope with its output drawn on top ----------
 const sc=$('scope'),sx=sc.getContext('2d');
 new ResizeObserver(()=>{const d=devicePixelRatio||1;sc.width=sc.clientWidth*d;sc.height=sc.clientHeight*d;sx.setTransform(d,0,0,d,0,0)}).observe(sc);
-const ENV=[['PEG red','#ff8a6e'],['PEG blue','#6fc3f5']],GC=['#4fdc7f','#ffc55c','#ff8cc8'],vis=[true,true,true];
+const ENV=[['PEG red','#ff8a6e'],['PEG blue','#6fc3f5']],GC=['#4fdc7f','#ffc55c','#ff8cc8','#ffc55c'],vis=[true,true,true],VI=[0,1,2,1];
+const rows=()=>chan===0?[0,1]:chan===1?[3,2]:[0,1,2];      // outputs shown in tab 1
+// a hidden output takes its lane with it; when all are hidden the bare envelopes stay
+function lanes(){const r=rows(),v=r.filter(g=>vis[VI[g]]);return v.length?v.map(g=>[SRC[g],g]):[...new Set(r.map(g=>SRC[g]))].map(c=>[c,-1])}
 const PH=[['מנוחה','rgba(255,255,255,.05)','#b9c4be'],['עלייה','rgba(95,170,240,.20)','#9fd0ff'],['החזקה','rgba(200,170,60,.20)','#f0dc92'],['ירידה','rgba(226,85,58,.20)','#ffab98']];
 function bands(pts,X,k,y,h){let j=0;while(j<pts.length){const c=pts[j][k],s=j;while(j<pts.length&&pts[j][k]===c)j++;const x0=Math.max(0,X(pts[s].t)),x1=X(pts[Math.min(j,pts.length-1)].t),n=PH[c];
   sx.fillStyle=n[1];sx.fillRect(x0,y,x1-x0,h);const m=Math.min((x0+x1)/2,X(simT)-80);if(x1-x0>44&&m-x0>20&&m>95){sx.fillStyle=n[2];sx.font='500 13px Rubik,sans-serif';sx.textAlign='center';sx.direction='rtl';sx.fillText(n[0],m,y+15)}}}
 function lab(t,col,y,right){sx.font='500 13px Rubik,sans-serif';sx.direction='ltr';sx.textAlign='left';const tw=sx.measureText(t).width,x=right?right-tw-8:8;sx.fillStyle='rgba(8,17,13,.85)';sx.fillRect(x-4,y-12,tw+8,17);sx.fillStyle=col;sx.fillText(t,x,y)}
 function drawScope(){const w=sc.clientWidth,H=sc.clientHeight;if(!w)return;sx.clearRect(0,0,w,H);if(hist.length<2)return;
-  const L=tab===1?[[0,0],[0,1],[1,2]]:[[SRC[tab-2],tab-2],[1-SRC[tab-2],-1]],t0=simT-WIN,X=t=>(t-t0)/WIN*w,h=H/L.length;
+  const L=tab===1?lanes():[[SRC[tab-2],tab-2],[1-SRC[tab-2],-1]],t0=simT-WIN,X=t=>(t-t0)/WIN*w,h=H/L.length;
   let i0=hist.length-1;while(i0>0&&hist[i0].t>t0)i0--;const pts=hist.slice(i0);
   L.forEach(([c,g],i)=>{const y=i*h,bot=y+h-9,hh=h-44;
     bands(pts,X,'s'+(tab===1?c:L[0][0]),y,h);
     sx.strokeStyle='rgba(160,200,180,.22)';sx.lineWidth=1;sx.beginPath();sx.moveTo(0,y+h-.5);sx.lineTo(w,y+h-.5);sx.stroke();
-    if(g<0&&dest==='qnt'){sx.strokeStyle='rgba(220,230,240,.35)';sx.setLineDash([3,5]);sx.beginPath();for(let j=1;j<pts.length;j++)if(pts[j]['k'+c]!==pts[j-1]['k'+c]){sx.moveTo(X(pts[j].t),y+22);sx.lineTo(X(pts[j].t),y+h)}sx.stroke();sx.setLineDash([])}
+    if(tab>1&&g<0&&dest==='qnt'){sx.strokeStyle='rgba(220,230,240,.35)';sx.setLineDash([3,5]);sx.beginPath();for(let j=1;j<pts.length;j++)if(pts[j]['k'+c]!==pts[j-1]['k'+c]){sx.moveTo(X(pts[j].t),y+22);sx.lineTo(X(pts[j].t),y+h)}sx.stroke();sx.setLineDash([])}
     const line=(k,col,am,lw,sq)=>{sx.strokeStyle=col;sx.lineWidth=lw;sx.beginPath();pts.forEach((p,n)=>{const x=X(p.t),v=bot-p[k]*am;if(!n)return sx.moveTo(x,v);if(sq&&p[k]!==pts[n-1][k])sx.lineTo(x,bot-pts[n-1][k]*am);sx.lineTo(x,v)});sx.stroke()};
     line('e'+c,ENV[c][1],hh,2.6);lab(ENV[c][0],ENV[c][1],y+16);
-    if(g<0&&dest==='qnt')lab('- - Ping','#c9d3dc',y+16,w);
-    if(g>=0&&vis[g]){line('g'+g,GC[g],hh+10,2,true);lab(NAME[g],GC[g],y+16,w)}})}
+    if(tab>1&&g<0&&dest==='qnt')lab('- - Ping','#c9d3dc',y+16,w);
+    if(g>=0&&vis[VI[g]]){line('g'+g,GC[g],hh+10,2,true);lab(NAME[g],GC[g],y+16,w)}})}
 
 // ---------- texts ----------
 const E=s=>`<span class="en">${s}</span>`;
 const SAY={gate1:`לחצו על הטריגר. בשני הערוצים אותה מעטפת: ${E('EOR')} גבוהה בירידה, ${E('EOF')} גבוהה בעלייה ובמנוחה, ו־${E('Half-R')} גבוהה מאמצע העלייה עד אמצע הירידה.`,
+ gate10:`לחצו על הטריגר. ${E('EOR')} גבוהה בירידה, ו־${E('EOF')} גבוהה בעלייה ובמנוחה.`,
+ gate11:`לחצו על הטריגר. ${E('EOF')} גבוהה בעלייה ובמנוחה, ו־${E('Half-R')} גבוהה מאמצע העלייה עד אמצע הירידה.`,
+ trig10:`כל יציאה שולחת רק פולס קצר ברגע שהיא עולה: ${E('EOR')} בתחילת הירידה, ו־${E('EOF')} בסוף הירידה.`,
+ trig11:`כל יציאה שולחת רק פולס קצר ברגע שהיא עולה: ${E('Half-R')} באמצע העלייה, ו־${E('EOF')} בסוף הירידה.`,
  trig1:`כל יציאה שולחת רק פולס קצר ברגע שהיא עולה: ${E('EOR')} בתחילת הירידה, ${E('EOF')} בסוף הירידה, ו־${E('Half-R')} באמצע העלייה.`,
  gate2async:`בשיא של האדום ה־${E('EOR')} עולה והכחול מתחיל מיד. השער נשאר גבוה לאורך כל הירידה, אז הכחול מחכה למעלה ויורד רק כשהאדום סיים.`,
  gate2qnt:`הכחול חוזר על עצמו כל עוד ה־${E('EOR')} גבוהה, כלומר לאורך הירידה של האדום. במנוחה הוא שותק. הקווים המקווקווים הם ה־${E('Ping')} של הכחול.`,
@@ -392,15 +403,18 @@ function ui(){document.body.className='t'+tab;const i=tab-2;
   for(const b of document.querySelectorAll('#tabs button'))b.setAttribute('aria-pressed',+b.dataset.s===tab);
   for(const b of document.querySelectorAll('#dests button'))b.setAttribute('aria-pressed',b.dataset.d===dest);
   for(const b of document.querySelectorAll('#kinds button'))b.setAttribute('aria-pressed',b.dataset.k===kind);
-  for(const b of document.querySelectorAll('#gv button'))show(b,tab===1||+b.dataset.g===i);
-  $('say').innerHTML=SAY[kind+tab+(tab===1?'':dest)];
+  for(const b of document.querySelectorAll('#gv button'))show(b,tab===1?rows().some(g=>VI[g]===+b.dataset.g):+b.dataset.g===i);
+  show($('chans'),tab===1);for(const b of document.querySelectorAll('#chans button'))b.setAttribute('aria-pressed',+b.dataset.c===chan);
+  for(const c of[0,1])show($('k'+c).parentNode,sees(c));
+  $('say').innerHTML=SAY[kind+tab+(tab===1?(chan===2?'':chan):dest)];
   for(const c of[0,1])show($('y'+c),canCycle(c));
-  for(const k in cab)show(cab[k].g,k==='in0'?canCycle(0):k==='in1'?canCycle(1):k==='o'+i+dest);
-  $('states').innerHTML='<tr><th></th><th>מנוחה</th><th>עלייה</th><th>החזקה</th><th>ירידה</th></tr>'+ST[kind].map((r,g)=>tab===1||g===i?`<tr data-g="${g}"><td>${E(NAME[g])} · ${SRC[g]?'כחול':'אדום'}</td>${r.map(x=>`<td${x===hi||x.startsWith('פולס')?' class="hi"':''}>${x}</td>`).join('')}</tr>`:'').join('');
-  const n=['red','blue'],l=tab===1?['Serge AEP out → PEG red Async in','Serge AEP out (mult) → PEG blue Async in']:[`Serge AEP out → PEG ${n[SRC[i]]} Async in`,`PEG ${n[SRC[i]]} ${NAME[i]} out → PEG ${n[1-SRC[i]]} ${dest==='async'?'Async':'QNT'} in`];
+  for(const k in cab)show(cab[k].g,k==='in0'?canCycle(0)&&sees(0):k==='in1'?canCycle(1)&&sees(1):k==='o'+i+dest);
+  $('states').innerHTML='<tr><th></th><th>מנוחה</th><th>עלייה</th><th>החזקה</th><th>ירידה</th></tr>'+(tab===1?rows():[i]).map(g=>[ST[kind][VI[g]],g]).map(([r,g])=>`<tr data-g="${g}"><td>${E(NAME[g])} · ${SRC[g]?'כחול':'אדום'}</td>${r.map(x=>`<td${x===hi||x.startsWith('פולס')?' class="hi"':''}>${x}</td>`).join('')}</tr>`).join('');
+  const n=['red','blue'],l=tab===1?(chan===2?['Serge AEP out → PEG red Async in','Serge AEP out (mult) → PEG blue Async in']:[`Serge AEP out → PEG ${n[chan]} Async in`]):[`Serge AEP out → PEG ${n[SRC[i]]} Async in`,`PEG ${n[SRC[i]]} ${NAME[i]} out → PEG ${n[1-SRC[i]]} ${dest==='async'?'Async':'QNT'} in`];
   $('cables2').innerHTML=l.map(c=>`<tr><td>${c}</td></tr>`).join('')}
+for(const b of document.querySelectorAll('#chans button'))b.onclick=()=>{chan=+b.dataset.c;ui()};
 function clear(){for(const c of[0,1]){CH[c].zero();CH[c].cyc=false;$('y'+c).setAttribute('aria-pressed',false)}
-  hand=false;raw=[false,true,false];tm=[0,0,0];out=[0,kind==='gate'?1:0,0];shown=[...out];latch=[null,null,null];hist=[]}
+  hand=false;raw=[false,true,false,true];tm=[0,0,0,0];out=kind==='gate'?[0,1,0,1]:[0,0,0,0];shown=[...out];latch=[null,null,null,null];hist=[]}
 function load(s){for(const c of[0,1]){CH[c].p.ping=s[c].ping;for(const k in setters[c])setters[c][k](s[c][k])}}
 let first=true;
 function setTab(n){if(!first)store[tab]=[{...R.p},{...B.p}];first=false;tab=n;load(store[n]);clear();ui()}
@@ -416,8 +430,7 @@ function tick(now){
   drawScope();
   for(const r of document.querySelectorAll('#states tr[data-g]'))[...r.children].forEach((c,i)=>c.classList.toggle('now',i===CH[SRC[+r.dataset.g]].st+1));
   const off=[[70,12,12],[14,40,70]],full=[[255,150,130],[150,225,255]];
-  [0,1,2].forEach(i=>LED[i].setAttribute('fill',mix(off[SRC[i]],full[SRC[i]],shown[i])));
-  LED4.setAttribute('fill',mix(off[1],full[1],kind==='gate'&&B.st<2?1:0));
+  LED.forEach((_,i)=>LED[i].setAttribute('fill',mix(off[SRC[i]],full[SRC[i]],shown[i])));
   for(const c of[0,1]){lit[c].env.setAttribute('fill',mix(off[c],full[c],CH[c].lvl()));lit[c].cyc.setAttribute('fill',CH[c].cyc?'#3fe03a':'#2c5a2a');lit[c].ping.setAttribute('fill',CH[c].ck*CH[c].T()<Math.min(.12,CH[c].T()/2)?'#fff':'#9fb3d0');cab['in'+c].setAttribute('stroke-opacity',hand?1:.5)}
   if(tab>1)cab['o'+(tab-2)+dest].setAttribute('stroke-opacity',shown[tab-2]?1:.45);
   requestAnimationFrame(tick)}
@@ -432,7 +445,7 @@ function applyTheme(t){document.documentElement.setAttribute('data-theme',t);con
 {let t='light';try{t=localStorage.getItem('theme')||'light'}catch(e){}applyTheme(t)}
 $('theme').onclick=()=>applyTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark');
 
-setTab({'#eor':2,'#eof':3,'#halfr':4}[location.hash]||1);requestAnimationFrame(tick);
+setTab(!$('tabs').hidden&&{'#eor':2,'#eof':3,'#halfr':4}[location.hash]||1);requestAnimationFrame(tick);
 }
 </script>
 </body>
