@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bouncing Balls · Maths</title>
+<script src="maths-panel.js"></script>
 <script src="pause.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
@@ -217,6 +218,30 @@ th{font-weight:500;color:var(--mute)}
 
 <div class="txt">
 <div class="mod"><span class="screw a"></span><span class="screw b"></span>
+<details class="m2-only"><summary><h2>מה פעיל בפאנל של <span class="en">Maths</span></h2></summary>
+<div class="mp" data-set="a1:100 a4:100 r1:0 r4:0" data-cable="out1 f4cv">
+<p data-at="trig1">הטריגר זורק את הכדור</p>
+<p data-at="f1"><span class="en">Fall</span> של ערוץ 1: כמה זמן הכדור קופץ</p>
+<p data-at="a1 out1">כמה ערוץ 1 משפיע על אורך הקפיצות. יוצא מ־<span class="en">1</span> אל <span class="en">Fall CV</span></p>
+<p data-at="u1">אל <span class="en">Optomix</span> ערוץ 2: מחליש את הקפיצות עד שקט</p>
+<p data-at="cyc4"><span class="en">Cycle</span> לחוץ: ערוץ 4 קופץ כל הזמן</p>
+<p data-at="f4"><span class="en">Fall</span> של ערוץ 4: אורך הקפיצה הקצרה ביותר</p>
+<p data-at="f4cv">מתח גבוה מאריך את הקפיצה, ומתח נמוך מקצר אותה</p>
+<p data-at="a4 out4">כמה כל קפיצה פותחת את <span class="en">Optomix</span> ערוץ 1</p>
+</div>
+</details>
+<details class="m1-only"><summary><h2>מה פעיל בפאנל של <span class="en">Maths</span></h2></summary>
+<div class="mp" data-set="a1:100 a4:100 r1:0 r4:0" data-cable="out1 f4cv;eor c4in">
+<p data-at="trig1">הטריגר זורק את הכדור</p>
+<p data-at="f1"><span class="en">Fall</span> של ערוץ 1: כמה זמן הכדור קופץ</p>
+<p data-at="a1 out1">כמה ערוץ 1 משפיע על אורך הקפיצות. יוצא מ־<span class="en">1</span> אל <span class="en">Fall CV</span></p>
+<p data-at="eor"><span class="en">10V</span> כל עוד ערוץ 1 יורד</p>
+<p data-at="f4"><span class="en">Fall</span> של ערוץ 4: אורך הקפיצה הקצרה ביותר</p>
+<p data-at="f4cv">מתח גבוה מאריך את הקפיצה, ומתח נמוך מקצר אותה</p>
+<p data-at="c4in">כל עוד ה־<span class="en">EOR</span> גבוה, ערוץ 4 חוזר על עצמו</p>
+<p data-at="a4 out4">כמה כל קפיצה פותחת את <span class="en">Optomix</span></p>
+</div>
+</details>
 <details><summary><h2>איך זה עובד</h2></summary>
 <ol>
 <li><b>גובה הקפיצה.</b> הטריגר מפעיל את <span class="en">Maths CH1</span>. ה־<span class="en">Rise</span> סגור לגמרי וה־<span class="en">Fall</span> על <span class="en">3:00</span>, אז היציאה קופצת מיד ל־<span class="en">8V</span> ויורדת לאט עד <span class="en">0V</span>. זה הגובה שהכדור עוד יכול להגיע אליו (האנרגיה שלו)<span class="m2-only">, וכל קפיצה נמוכה מהקודמת</span>.</li>

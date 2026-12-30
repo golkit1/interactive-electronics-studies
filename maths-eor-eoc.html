@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>EOR ו־EOC · Maths</title>
+<script src="maths-panel.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -189,6 +190,18 @@ body.t1 .x23{display:none}
 </div>
 <p class="hint">גוררים כפתור למעלה או למטה (או גלגלת, או חיצים במקלדת). לחיצה כפולה מחזירה לערך ההתחלה. מקש רווח שולח טריגר. לחיצה על <span class="en">Maths</span> בתרשים פותחת תמונה שלו. בצליל, ערוץ 1 הוא התו הנמוך וערוץ 4 הגבוה.</p>
 <div class="txt"><div class="mod"><span class="screw a"></span><span class="screw b"></span>
+<details><summary><h2>מה פעיל בפאנל של <span class="en">Maths</span></h2></summary>
+<div class="mp" >
+<p data-at="trig1">טריגר מפעיל מעטפת בערוץ 1</p>
+<p data-at="r1">כמה זמן עד שה־<span class="en">EOR</span> עולה</p>
+<p data-at="f1">כמה זמן ה־<span class="en">EOR</span> נשאר גבוה</p>
+<p data-at="eor"><span class="en">End of Rise</span>, רק בערוץ 1. במנוחה <span class="en">0V</span>, ובזמן הירידה <span class="en">10V</span></p>
+<p data-at="trig4">טריגר מפעיל מעטפת בערוץ 4</p>
+<p data-at="r4">כמה זמן עד שה־<span class="en">EOC</span> יורד</p>
+<p data-at="f4">כמה זמן ה־<span class="en">EOC</span> נשאר נמוך</p>
+<p data-at="eoc"><span class="en">End of Cycle</span>, רק בערוץ 4. במנוחה <span class="en">10V</span>, ובזמן הירידה <span class="en">0V</span></p>
+</div>
+</details>
 <details><summary><h2>איך זה עובד</h2></summary>
 <ol>
 <li><b><span class="en">EOR</span>, End of Rise, בערוץ 1.</b> במנוחה היציאה על <span class="en">0V</span>. כשהעלייה מגיעה לשיא היא קופצת ל־<span class="en">10V</span>, ונשארת שם לאורך כל הירידה.</li>
