@@ -134,7 +134,7 @@ body:not(.m3) .m3-only,body.m3 .no-m3{display:none!important}
 </div>
 </div>
 
-<div class="tabs" role="group" aria-label="גרסה של הפאץ'" id="tabs"><button data-m="1" aria-pressed="true">1 · בלי EOR</button><button data-m="2" aria-pressed="false">2 · עם EOR</button><button data-m="3" aria-pressed="false">3 · עם EOF ו־Async</button></div>
+<div class="tabs" role="group" aria-label="גרסה של הפאץ'" id="tabs"><button data-m="1" aria-pressed="true">1 · בלי EOR</button><button data-m="2" aria-pressed="false">2 · עם EOR</button><button data-m="3" aria-pressed="false" hidden>3 · עם EOF ו־Async</button></div>
 
 <div class="main">
 <div class="mod dia"><span class="screw a"></span><span class="screw b"></span>
@@ -440,7 +440,7 @@ function applyTheme(t){document.documentElement.setAttribute('data-theme',t);con
 {let t='light';try{t=localStorage.getItem('theme')||'light'}catch(e){}applyTheme(t)}
 $('theme').onclick=()=>applyTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark');
 
-// ---------- tabs: 1 two VCAs, 2 EOR -> QNT, 3 EOF -> Async ----------
+// ---------- tabs: 1 two VCAs, 2 EOR -> QNT, 3 EOF -> Async (hidden for now: remove "hidden" from its button) ----------
 const TAB={1:{bCy:1,bSk:.97,bSc:1,bBi:0},2:{bCy:0,bSk:.97,bSc:1,bBi:0},3:{bCy:1,bSk:.03,bSc:-1,bBi:1}};
 function setMode(m){MODE=m;LANES=[,LANES1,LANES2,LANES3][m];document.body.classList.toggle('m2',m>1);document.body.classList.toggle('m3',m===3);
   for(const b of document.querySelectorAll('#tabs button'))b.setAttribute('aria-pressed',+b.dataset.m===m);
