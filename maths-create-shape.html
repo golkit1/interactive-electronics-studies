@@ -111,6 +111,7 @@ body.t1 .d-ix,body.t1 .d-sh,body.t1 .d-an,body.t1 .d-fo{opacity:.4}
 body.x-ix .d-ix,body.x-sh .d-sh,body.x-an .d-an,body.x-fo .d-fo{opacity:1}
 .vars button:disabled{text-decoration:line-through}
 .gv{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px;font-size:14px}.gv span{color:var(--mute)}.gv button{min-height:36px;padding:0 12px;font-size:14px;direction:ltr}
+body:not(.w-or) .wo,body.w-or .we,body.t1:not(.w-or) .t2wo{display:none}
 </style>
 </head>
 <body class="t1">
@@ -118,7 +119,8 @@ body.x-ix .d-ix,body.x-sh .d-sh,body.x-an .d-an,body.x-fo .d-fo{opacity:1}
 <div class="top">
 <div>
 <h1>תרגיל 6 · צור צורה</h1>
-<p class="lede o1">צליל אחד רציף. בהתחלה שום דבר לא זז, ואז מעטפת איטית משנה את הגוון. בוחרים לאן המעטפת הולכת ובאיזה מצב נמצא מעגל ה־<span class="en">Fold</span></p>
+<p class="lede wo">צליל אחד רציף, ופאצ' עם שני כבלים: <span class="en">LFO</span> איטי מה־<span class="en">DPO</span> עובר דרך ה־<span class="en">OR</span> של <span class="en">Maths</span>. חצי מהזמן הגוון עומד, וחצי מהזמן הוא משתנה</p>
+<p class="lede o1 we">צליל אחד רציף. בהתחלה שום דבר לא זז, ואז מעטפת איטית משנה את הגוון. בוחרים לאן המעטפת הולכת ובאיזה מצב נמצא מעגל ה־<span class="en">Fold</span></p>
 <p class="lede t2">צליל, ומיד אחריו אותו צליל הפוך, כמו סרט שמתנגן לאחור. שני הערוצים של <span class="en">Maths</span> מציירים יחד מעטפת אחת סימטרית</p>
 </div>
 <div class="btns">
@@ -130,6 +132,7 @@ body.x-ix .d-ix,body.x-sh .d-sh,body.x-an .d-an,body.x-fo .d-fo{opacity:1}
 </div>
 </div>
 <div class="tabs" role="group" aria-label="חלקי התרגיל" id="tabs"><button data-s="1" aria-pressed="true">א' · גוון שמשתנה בהדרגה</button><button data-s="2" aria-pressed="false">ב' · טייפ־ריוורס</button></div>
+<div class="vars o1" id="ways"><span>הפאצ':</span></div>
 <div class="vars o1" id="dests"><span>המעטפת הולכת אל:</span></div>
 <div class="vars o1" id="states"><span>מצב מעגל ה־Fold:</span></div>
 <div class="vars t2" id="modes"><span>הפעלה:</span></div>
@@ -159,7 +162,7 @@ body.x-ix .d-ix,body.x-sh .d-sh,body.x-an .d-an,body.x-fo .d-fo{opacity:1}
 <rect x="330" y="30" width="410" height="270" rx="4" fill="#dcdcd8" stroke="#9a9a95"/>
 <text x="365" y="280" text-anchor="middle" font-size="20" font-weight="700" fill="#2a2a2a" letter-spacing="2">DPO</text>
 <g font-size="8.5" font-weight="700" fill="#333" text-anchor="middle"><text x="365" y="50">VCO A</text><text x="430" y="50">FM BUS</text><text x="500" y="50">VCO B</text><text x="570" y="50">SHAPE</text><text x="630" y="50">ANGLE</text><text x="690" y="50">FOLD</text></g>
-<g font-size="7.5" fill="#333" text-anchor="middle"><text x="365" y="108">FREQ</text><text x="430" y="108">INDEX</text><text x="500" y="108">FREQ</text><text x="500" y="166">LIN</text><text x="430" y="236">INDEX CV</text><text x="570" y="236">SHAPE CV</text><text x="630" y="236">ANGLE CV</text><text x="690" y="236">FOLD CV</text><text x="664" y="271">FINAL</text></g>
+<g font-size="7.5" fill="#333" text-anchor="middle"><text x="365" y="108">FREQ</text><text class="wo" x="365" y="186">TRIANGLE</text><text class="wo" x="365" y="140" font-weight="700">LFO</text><text x="430" y="108">INDEX</text><text x="500" y="108">FREQ</text><text x="500" y="166">LIN</text><text x="430" y="236">INDEX CV</text><text x="570" y="236">SHAPE CV</text><text x="630" y="236">ANGLE CV</text><text x="690" y="236">FOLD CV</text><text x="664" y="271">FINAL</text></g>
 <g id="dFace"></g>
 </g>
 <!-- Optomix CH1 (part B) -->
@@ -180,8 +183,10 @@ body.x-ix .d-ix,body.x-sh .d-sh,body.x-an .d-an,body.x-fo .d-fo{opacity:1}
 <circle cx="125" cy="448" r="8" fill="#bdbdb8" stroke="#555"/><circle cx="125" cy="448" r="4" fill="#111"/>
 </g>
 <g fill="none" stroke-linecap="round" stroke-width="5" pointer-events="none">
-<path id="cEoc" d="M281 350C278 415 8 430 8 230S20 40 71 75" stroke="#e0a43c"/>
-<path class="o1" id="cU" stroke="#e2553a"/>
+<path class="we" id="cEoc" d="M281 350C278 415 8 430 8 230S20 40 71 75" stroke="#e0a43c"/>
+<path class="o1 we" id="cU" stroke="#e2553a"/>
+<path class="wo" id="cL" d="M365 165C325 200 320 70 290 46S215 30 198 74" stroke="#6c5fd6"/>
+<path class="wo" id="cOd" stroke="#e2553a"/>
 <path class="t2" id="cEor" d="M38 350C44 430 316 430 316 250S290 90 249 75" stroke="#1fae4a"/>
 <path class="t2" id="cT" d="M125 448C330 480 330 110 249 75" stroke="#2fa6c9"/>
 <path class="t2" id="cOo" d="M127 350C135 470 390 440 440 330S560 310 590 378" stroke="#e86fb0"/>
@@ -206,17 +211,17 @@ body.x-ix .d-ix,body.x-sh .d-sh,body.x-an .d-an,body.x-fo .d-fo{opacity:1}
 <div><span id="l3"></span><b id="r3"></b></div>
 <div><span id="l4"></span><b id="r4"></b></div>
 </div>
-<div class="gv" id="gv"><span>להציג על המעטפת:</span><button data-g="c" aria-pressed="true">EOC</button><button data-g="r" aria-pressed="true">EOR</button><a href="maths-eor-eoc.html#eoc" target="_blank" rel="noopener">מה זה?</a></div>
+<div class="gv we" id="gv"><span>להציג על המעטפת:</span><button data-g="c" aria-pressed="true">EOC</button><button data-g="r" aria-pressed="true">EOR</button><a href="maths-eor-eoc.html#eoc" target="_blank" rel="noopener">מה זה?</a></div>
 <div class="seg t2"><button id="mirror">לשקף את ערוץ 4 בערוץ 1</button></div>
 </div>
 </div>
 </div>
 
 <div class="rack">
-<div class="mod"><span class="screw a"></span><span class="screw b"></span><h2>Maths CH1 <small class="o1">· the change</small><small class="t2">· the reverse</small></h2><div class="knobs" id="kCH1"></div></div>
-<div class="mod"><span class="screw a"></span><span class="screw b"></span><h2>Maths CH4 <small class="o1">· clock, Cycle on</small><small class="t2">· the sound</small></h2><div class="knobs" id="kCH4"></div></div>
-<div class="mod t2"><span class="screw a"></span><span class="screw b"></span><h2>Maths attenuverters <small>· 50% = off</small></h2><div class="knobs" id="kATT"></div></div>
-<div class="mod o1"><span class="screw a"></span><span class="screw b"></span><h2>DPO VCO A <small>· FM Bus</small></h2><div class="knobs" id="kA"></div></div>
+<div class="mod we"><span class="screw a"></span><span class="screw b"></span><h2>Maths CH1 <small class="o1">· the change</small><small class="t2">· the reverse</small></h2><div class="knobs" id="kCH1"></div></div>
+<div class="mod we"><span class="screw a"></span><span class="screw b"></span><h2>Maths CH4 <small class="o1">· clock, Cycle on</small><small class="t2">· the sound</small></h2><div class="knobs" id="kCH4"></div></div>
+<div class="mod t2wo"><span class="screw a"></span><span class="screw b"></span><h2>Maths attenuverters <small>· 50% = off</small></h2><div class="knobs" id="kATT"></div></div>
+<div class="mod o1"><span class="screw a"></span><span class="screw b"></span><h2>DPO VCO A <small class="we">· FM Bus</small><small class="wo">· LFO</small></h2><div class="knobs" id="kA"></div></div>
 <div class="mod"><span class="screw a"></span><span class="screw b"></span><h2>DPO VCO B</h2><div class="knobs" id="kB"></div></div>
 <div class="mod"><span class="screw a"></span><span class="screw b"></span><h2>DPO Final <small>· Shape, Angle, Fold</small></h2><div class="knobs" id="kF"></div></div>
 <div class="mod t2"><span class="screw a"></span><span class="screw b"></span><h2>Optomix CH1</h2><div class="knobs" id="kO"></div></div>
@@ -231,7 +236,8 @@ body.x-ix .d-ix,body.x-sh .d-sh,body.x-an .d-an,body.x-fo .d-fo{opacity:1}
 </details>
 <details><summary><h2>הפאץ'</h2></summary>
 <table class="patchlist" dir="ltr" id="cables"></table>
-<p class="note o1"><span class="en">Cycle</span> דולק בערוץ 4 וכבוי בערוץ 1. ה־<span class="en">Final</span> הולך ישר למיקסר, בלי <span class="en">VCA</span>, ולכן הצליל לא נפסק.</p>
+<p class="note wo"><span class="en">VCO A</span> במצב <span class="en">LFO</span>: לוחצים על כפתור המצב שלו עד שהנורית כתומה. ה־<span class="en">Final</span> הולך ישר למיקסר.</p>
+<p class="note o1 we"><span class="en">Cycle</span> דולק בערוץ 4 וכבוי בערוץ 1. ה־<span class="en">Final</span> הולך ישר למיקסר, בלי <span class="en">VCA</span>, ולכן הצליל לא נפסק.</p>
 <p class="note t2" id="howStart"></p>
 </details>
 <details><summary><h2>מיקום הכפתורים</h2></summary>
@@ -239,13 +245,21 @@ body.x-ix .d-ix,body.x-sh .d-sh,body.x-an .d-an,body.x-fo .d-fo{opacity:1}
 <p class="note">המספרים הם נקודת התחלה מהסימולציה. על המערכת מכוונים לפי האוזן.</p>
 </details>
 <details><summary><h2>איך זה עובד</h2></summary>
-<ol class="o1">
+<ol class="wo">
+<li><b>LFO משני צידי האפס.</b> ה־<span class="en">Triangle</span> של <span class="en">VCO A</span> נע לאט בין ‎−5V ל־‎+5V.</li>
+<li><b>ה־OR מוחק את החצי השלילי.</b> הוא מוציא את המתח הגבוה מבין הערוצים, ולא מוציא מתח שלילי. כשה־<span class="en">LFO</span> מתחת לאפס יוצא ממנו 0V ישר, והגוון עומד.</li>
+<li><b>החצי החיובי עובר כמו שהוא</b> ומשנה את הגוון בהדרגה, הלוך וחזור.</li>
+<li><b>למה אין כאן FM.</b> <span class="en">VCO A</span> עסוק בתור <span class="en">LFO</span>. אם נפתח את ה־<span class="en">FM Index</span> נשמע ויברטו איטי ולא גוון חדש, ולכן המעטפת הולכת למעגל ה־<span class="en">Final</span>.</li>
+</ol>
+<div class="eq wo">OR = max(LFO, 0V)</div>
+<p class="note wo">ה־<span class="en">Attenuverters</span> של 1, 2 ו־4 נשארים באמצע. הכי חשוב ב־2: בלי כבל בכניסה הוא מוסיף מתח קבוע.</p>
+<ol class="o1 we">
 <li><b>החלק שלא זז.</b> <span class="en">CH4</span> רץ בלולאה ומשמש שעון איטי. בסוף כל מחזור ה־<span class="en">EOC</span> שלו מפעיל את <span class="en">CH1</span>. עד שזה קורה <span class="en">CH1</span> עומד על אפס, והגוון קבוע.</li>
 <li><b>השינוי.</b> <span class="en">CH1</span> עולה לאט ויורד. ה־<span class="en">Rise</span> קובע כמה זמן לוקח לגוון להשתנות, וה־<span class="en">Fall</span> כמה זמן לוקח לו לחזור.</li>
 <li><b>אותה מעטפת, ארבעה יעדים.</b> ב־<span class="en">FM</span> המעטפת פותחת את ה־<span class="en">Index</span>, כלומר כמה <span class="en">VCO A</span> מאפנן את <span class="en">VCO B</span>. ב־<span class="en">Shape</span>, ב־<span class="en">Angle</span> וב־<span class="en">Fold</span> היא מזיזה את מעגל ה־<span class="en">Final</span> עצמו.</li>
 <li><b>הכפתור הלבן</b> קובע כמה מהמעטפת מגיע ליעד. הכפתור הכחול קובע מאיפה מתחילים.</li>
 </ol>
-<div class="eq o1">steady time = CH4 (Rise + Fall) − CH1 (Rise + Fall)</div>
+<div class="eq o1 we">steady time = CH4 (Rise + Fall) − CH1 (Rise + Fall)</div>
 <ol class="t2">
 <li><b>המעטפת.</b> צליל פרקסיבי מתחיל בבת אחת ודועך לאט. אם מנגנים אותו לאחור הוא גדל לאט ונחתך בבת אחת. ביחד יוצאת צורה של עמק: נפילה, ואז עלייה.</li>
 <li><b>ערוץ 4 מנגן את הצליל:</b> <span class="en">Rise</span> אפס ו־<span class="en">Fall</span> ארוך.</li>
@@ -261,14 +275,20 @@ body.x-ix .d-ix,body.x-sh .d-sh,body.x-an .d-an,body.x-fo .d-fo{opacity:1}
 <details class="o1"><summary><h2>מה קורה בכל מצב</h2></summary>
 <table>
 <tr><th>יעד</th><th>סינוס</th><th>Spike / Glitched Triangle</th></tr>
-<tr><td class="en">FM Index</td><td>בלי קיפול: הסינוס הנקי מתמלא בצלילי צד. עם קיפול יש כבר הרבה הרמוניות, וכל אחת מהן מקבלת צלילי צד, אז אותה מעטפת נשמעת הרבה יותר צפופה.</td><td>הצליל כבר בהיר, וה־<span class="en">FM</span> הופך אותו מהר למחוספס ורועש.</td></tr>
+<tr class="we"><td class="en">FM Index</td><td>בלי קיפול: הסינוס הנקי מתמלא בצלילי צד. עם קיפול יש כבר הרבה הרמוניות, וכל אחת מהן מקבלת צלילי צד, אז אותה מעטפת נשמעת הרבה יותר צפופה.</td><td>הצליל כבר בהיר, וה־<span class="en">FM</span> הופך אותו מהר למחוספס ורועש.</td></tr>
 <tr><td class="en">Fold</td><td>השינוי הכי ברור: הגל מתקפל שוב ושוב, והרמוניות נמוכות נוספות בזו אחר זו, כמו פילטר שנפתח.</td><td>הקיפול פחות מסודר. נשמעות פחות הרמוניות נמוכות, ויותר רעש עדין למעלה.</td></tr>
 <tr><td class="en">Shape</td><td>הגל עובר מסינוס ל־<span class="en">Spike</span> ומשם ל־<span class="en">Glitched Triangle</span>. באמצע הדרך הצליל נעשה דק והפאזה מתהפכת. כשיש קיפול, הקיפולים נעלמים וחוזרים.</td><td>זה כבר היעד של התנועה, לכן מתחילים מסינוס.</td></tr>
 <tr><td class="en">Angle</td><td>בלי קיפול כמעט לא שומעים שינוי. עם קיפול הגל מתקפל רק לצד אחד.</td><td>כאן ה־<span class="en">Angle</span> הכי מעניין: החוד נע לאורך הגל, ונשמע כמו <span class="en">phaser</span> או <span class="en">PWM</span>.</td></tr>
 </table>
 </details>
 <details><summary><h2>נסו</h2></summary>
-<ul class="o1">
+<ul class="wo">
+<li><b>חלק קבוע ארוך יותר:</b> סובבו מעט ימינה את ה־<span class="en">Attenuverter</span> של 2. ה־<span class="en">OR</span> נשאר על המתח הקבוע עד שה־<span class="en">LFO</span> עובר אותו.</li>
+<li><b>מהירות:</b> האיצו את <span class="en">Freq A</span>. מתי מפסיקים לשמוע "קבוע ואז משתנה" ומתחילים לשמוע קצב?</li>
+<li><b>עומק:</b> סובבו את ה־<span class="en">Attenuverter</span> של 3 לכיוון האמצע. החלק הקבוע לא משתנה, והתנועה קטנה.</li>
+<li><b>צורה אחרת:</b> על המערכת, קחו את ה־<span class="en">Sine</span> של <span class="en">VCO A</span> במקום ה־<span class="en">Triangle</span>. השינוי מתעכב בשיא.</li>
+</ul>
+<ul class="o1 we">
 <li><b>אותה מעטפת, מצב אחר:</b> בחרו יעד אחד ועברו בין כל המצבים של מעגל ה־<span class="en">Fold</span>.</li>
 <li><b>יחס התדרים:</b> כשהיעד הוא <span class="en">FM</span>, סובבו לאט את <span class="en">Freq A</span>. ביחסים פשוטים הגוון נשאר מכוון, וביניהם הוא נעשה מתכתי.</li>
 <li><b>סדר הפוך:</b> <span class="en">Rise</span> אפס ו־<span class="en">Fall</span> ארוך ב־<span class="en">CH1</span>. הגוון קופץ בבת אחת וחוזר לאט.</li>
@@ -292,7 +312,8 @@ body.x-ix .d-ix,body.x-sh .d-sh,body.x-an .d-an,body.x-fo .d-fo{opacity:1}
 {
 const $=id=>document.getElementById(id),clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
 // ---------- parameters: every knob is 0..1 = its position on the panel ----------
-const P={};let tab=1,dest='ix',state=0,loop=false;
+const P={};let tab=1,dest='ix',state=0,loop=false,way='eoc';
+const isOr=()=>tab===1&&way==='or',key=()=>isOr()?3:tab;    // key: which set of knob positions is in use
 // Knob scales shared with maths-lesson9-or.html (measured there from a recording)
 const T=p=>.001*Math.pow(10,1.83*p+3.96*p*p);            // Rise / Fall knob -> seconds, linear response
 const iT=s=>(-1.83+Math.sqrt(3.3489+15.84*Math.log10(s/.001)))/7.92;
@@ -317,12 +338,15 @@ let S={u1:0,u4:0,or:0};
 const V={ix:0,sh:0,an:.5,fo:.3,a:0,l:0,m:0,pa:0,pb:0,x:0,y:0};
 const vk=(c,x,dt)=>1-Math.exp(-dt/(c>x?.006:.07));       // vactrol: fast on, slow off
 const xf=v=>Math.sin(Math.PI/2*clamp(v/8,0,1));
-function control(dt){M1.step(dt);M4.step(dt);if(M1.st===2)seen.r=1;if(M4.st===2)seen.c=0;
+// part A, OR version: VCO A Triangle (+-5V, DPO manual) as LFO. The LFO range of the Freq knob is not in the manual: assumed 0.03..22 Hz
+const lfr=()=>.03*Math.pow(2,9.5*P.lf),L={ph:.3},floor=()=>Math.max(0,bi(P.a2)*10);
+function control(dt){if(isOr())L.ph=(L.ph+lfr()*dt)%1;else{M1.step(dt);M4.step(dt)}if(M1.st===2)seen.r=1;if(M4.st===2)seen.c=0;
   const u1=FULL*curve(M1.ph,P.s1),u4=FULL*curve(M4.ph,P.s4);
-  S={u1,u4,or:clamp(Math.max(0,bi(P.a1)*u1,bi(P.a2)*10,bi(P.a3)*5,bi(P.a4)*u4),0,10),q:tab===1?(M1.st?1:0):M4.st?1:M1.st?2:0};
+  S={u1,u4,or:clamp(Math.max(0,bi(P.a1)*u1,bi(P.a2)*10,bi(P.a3)*(isOr()?5*tri(L.ph):5),bi(P.a4)*u4),0,10),lf:5*tri(L.ph),q:isOr()?0:tab===1?(M1.st?1:0):M4.st?1:M1.st?2:0};
+  if(isOr())S.q=S.or>floor()+.02?1:0;
   // CV ranges from the DPO manual: Index +-4V, Shape 0..5V, Angle 8V, Fold 0..8V
-  const cv=k=>tab===1?(dest===k?u1:0):k==='fo'?S.or:0,one=tab===1;
-  const g={ix:one?clamp(P.ix+bi(P.ixw)*cv('ix')/4,0,1):0,sh:clamp(P.sh+P.shw*cv('sh')/5,0,1),an:clamp(P.an+P.anw*cv('an')/8,0,1),fo:clamp(P.fo+P.fow*cv('fo')/8,0,1),a:one?1:xf(P.o1*S.or)};
+  const cv=k=>tab===1?(dest===k?(isOr()?S.or:u1):0):k==='fo'?S.or:0,one=tab===1;
+  const g={ix:one&&!isOr()?clamp(P.ix+bi(P.ixw)*cv('ix')/4,0,1):0,sh:clamp(P.sh+P.shw*cv('sh')/5,0,1),an:clamp(P.an+P.anw*cv('an')/8,0,1),fo:clamp(P.fo+P.fow*cv('fo')/8,0,1),a:one?1:xf(P.o1*S.or)};
   for(const k in g)V[k]+=(g[k]-V[k])*vk(g[k],V[k],dt);
   for(const k in F)F[k]*=Math.exp(-dt/.15)}
 const fB=()=>clamp(hz(P.fb),5,9000),fA=()=>clamp(hz(P.fa),5,9000);
@@ -341,7 +365,7 @@ function voice(dt,sr){V.pa=(V.pa+fA()*dt)%1;V.pb=(V.pb+inst(V.pa)*dt)%1;
 // ---------- audio ----------
 let ctx=null,master=null,on=false,hist=[],simT=0,last=null,cnt=0;
 const per=()=>R4()+F4(),tot=()=>R1()+F1();
-const WIN=()=>tab===1?clamp(1.6*Math.max(per(),tot()),2,90):clamp(1.7*(per()+tot()),1.5,60);
+const WIN=()=>isOr()?clamp(2.2/lfr(),.3,90):tab===1?clamp(1.6*Math.max(per(),tot()),2,90):clamp(1.7*(per()+tot()),1.5,60);
 const seen={r:0,c:1};                                    // EOR (CH1): high during the fall. EOC (CH4): low during the fall. Latched between samples, so that a 1 ms pulse is not lost
 function push(){hist.push({t:simT,...S,...seen,a:V.a});seen.r=M1.st===2?1:0;seen.c=M4.st===2?0:1;if(hist.length>14000)hist.splice(0,4000)}
 function process(e){const L=e.outputBuffer.getChannelData(0),sr=ctx.sampleRate,dt=1/sr;
@@ -355,7 +379,7 @@ $('snd').onclick=()=>{setSound(!on);if(on&&tab===1)start()};
 function simulate(now){if(last===null){last=now;return}const d=Math.min(.1,(now-last)/1000);last=now;
   const N=Math.ceil(d/.0005);for(let i=0;i<N;i++){control(d/N);simT+=d/N;if(++cnt>=2000*WIN()/5000){cnt=0;push()}}}
 // part A: start with a short steady stretch (CH4 is near the end of its cycle)
-function start(){M1.st=0;M1.ph=0;M4.st=2;M4.ph=Math.min(1,2.5/F4())}
+function start(){if(isOr()){L.ph=.3;return}M1.st=0;M1.ph=0;M4.st=2;M4.ph=Math.min(1,2.5/F4())}
 function tgate(){F.tg=1;M4.trig()}                       // part B: by hand only
 $('kick').onclick=()=>{if(tab===1)return start();if(!on)setSound(true);tgate()};
 $('brains').onclick=()=>$('kick').onclick();$('brains').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('kick').onclick()}};
@@ -367,17 +391,20 @@ const rs=v=>pct(v)+' · '+(Math.abs(v-LIN)<.01?'Lin':v<LIN?'Log':'Exp'),fq=v=>pc
 const tm=k=>v=>pct(v)+' · '+sec(T(v)*slow(P[k]??LIN));
 const av=f=>v=>pct(v)+' · '+(Math.abs(v-.5)<.005?'off':sg(bi(v)*f));
 const iH=f=>.4+Math.log2(f/84.1)/12.2,EX=.65,iTe=s=>iT(s/slow(EX));
+const LF0=Math.log2(.1/.03)/9.5;                         // one cycle = 10 s
 // [box, key, name, part A default, part B default, format, colour, bipolar, class]
 const KN=[['kCH1','r1','Rise',iT(4),iTe(1.3),tm('s1'),'blue'],['kCH1','f1','Fall',iT(2.5),0,tm('s1'),'blue'],['kCH1','s1','Response',LIN,EX,rs,'blue'],
  ['kCH4','r4','Rise',iT(5),0,tm('s4'),'blue'],['kCH4','f4','Fall',iT(5),iTe(1.3),tm('s4'),'blue'],['kCH4','s4','Response',LIN,EX,rs,'blue'],
  ['kATT','a1','1',.5,1,av(8),'white',1],['kATT','a2','2',.5,.5,av(10),'white',1],['kATT','a3','3',.5,.5,av(5),'white',1],['kATT','a4','4',.5,1,av(8),'white',1],
- ['kA','fa','Freq A',iH(55),iH(55),fq,'blue'],['kA','ix','Index',0,0,pct,'blue'],['kA','ixw','Index CV',.7,.5,pct,'white',1,'d-ix'],
- ['kB','fb','Freq B',iH(110),iH(165),fq,'blue'],['kB','lin','LIN',.8,0,pct,'white',0,'o1'],
+ ['kA','fa','Freq A',iH(55),iH(55),fq,'blue',0,'we'],['kA','ix','Index',0,0,pct,'blue',0,'we'],['kA','ixw','Index CV',.7,.5,pct,'white',1,'d-ix we'],
+ ['kA','lf','Freq A',LF0,LF0,v=>pct(v)+' · '+sec(1/(.03*Math.pow(2,9.5*v))),'blue',0,'wo'],
+ ['kB','fb','Freq B',iH(110),iH(165),fq,'blue'],['kB','lin','LIN',.8,0,pct,'white',0,'o1 we'],
  ['kF','sh','Shape',0,0,pct,'blue'],['kF','an','Angle',.5,.5,pct,'blue'],['kF','fo','Fold',.3,.3,pct,'blue'],
  ['kF','shw','Shape CV',.625,0,pct,'white',0,'o1 d-sh'],['kF','anw','Angle CV',.8,0,pct,'white',0,'o1 d-an'],['kF','fow','Fold CV',.7,.5,pct,'white',0,'d-fo'],
  ['kO','o1','Ctrl',1,1,pct,'white']];
 const DEFS={1:{},2:{}};for(const k of KN){DEFS[1][k[1]]=k[3];DEFS[2][k[1]]=k[4]}
-const store={1:{...DEFS[1]},2:{...DEFS[2]}};
+DEFS[3]={...DEFS[1],a3:1,shw:1,anw:1,fow:1};               // the LFO peaks at 5V, so the white knobs are fully open
+const store={1:{...DEFS[1]},2:{...DEFS[2]},3:{...DEFS[3]}},picks={1:['ix',0],3:['fo',0]};
 const ARC=(a0,a1)=>{const p=a=>[29+22*Math.sin(a*Math.PI/180),29-22*Math.cos(a*Math.PI/180)],[x0,y0]=p(a0),[x1,y1]=p(a1);return`M${x0} ${y0}A22 22 0 ${Math.abs(a1-a0)>180?1:0} 1 ${x1} ${y1}`};
 const knobs={};let dirty=true;
 for(const[box,k,name,,,fmt,col,bp,cls]of KN){
@@ -393,7 +420,7 @@ for(const[box,k,name,,,fmt,col,bp,cls]of KN){
   el.addEventListener('pointermove',e=>{if(y0!==null)set(v0+(y0-e.clientY)/(e.shiftKey?1200:180))});
   el.addEventListener('pointerup',()=>y0=null);el.addEventListener('pointercancel',()=>y0=null);
   el.addEventListener('wheel',e=>{e.preventDefault();set(P[k]-Math.sign(e.deltaY)*(e.shiftKey?.002:.01))},{passive:false});
-  el.addEventListener('dblclick',()=>set(DEFS[tab][k]));
+  el.addEventListener('dblclick',()=>set(DEFS[key()][k]));
   el.addEventListener('keydown',e=>{const s={ArrowUp:.01,ArrowRight:.01,ArrowDown:-.01,ArrowLeft:-.01,PageUp:.1,PageDown:-.1,Home:-1,End:1}[e.key];if(s){e.preventDefault();set(P[k]+s)}});
 }
 
@@ -402,8 +429,9 @@ const DS=[['ix','FM Index','CH1 → FM Bus Index CV',430],['fo','Fold','CH1 → 
 const ST=[['סינוס, בלי קיפול',0,.5,.3,''],['סינוס מקופל',0,.5,.6,'fo'],['סינוס מקופל ומוטה',0,.8,.6,'an'],['Spike',.5,.5,.5,'sh'],['Glitched Triangle',1,.5,.5,'sh']];
 const dOf=k=>DS.find(d=>d[0]===k);
 function place(){const s=ST[state];
-  knobs.sh(s[1]);knobs.an(dest==='an'?.1:s[2]);knobs.fo(dest==='fo'?.3:s[3]);knobs[dest+'w'](DEFS[1][dest+'w'])}
+  knobs.sh(s[1]);knobs.an(dest==='an'?.1:s[2]);knobs.fo(dest==='fo'?.3:s[3]);knobs[dest+'w'](DEFS[key()][dest+'w'])}
 function pick(d,s){dest=d;state=ST[s][4]===d?0:s;place();ui()}
+for(const[n,v]of[['EOC · שני ערוצים של Maths','eoc'],['OR · LFO מה־DPO','or']]){const b=document.createElement('button');b.textContent=n;b.dataset.w=v;b.onclick=()=>{if(way!==v)go(1,v)};$('ways').appendChild(b)}
 for(const d of DS){const b=document.createElement('button');b.textContent=d[1];b.dataset.d=d[0];b.onclick=()=>pick(d[0],state);$('dests').appendChild(b)}
 ST.forEach((s,i)=>{const b=document.createElement('button');b.textContent=s[0];b.dataset.i=i;b.onclick=()=>pick(dest,i);$('states').appendChild(b)});
 
@@ -412,7 +440,7 @@ for(const[n,v]of[['לחיצה על T-Gate',false],['לולאה',true]]){const b=
 const VARS=[['תוף',0,1.3,1.3,0,EX],['קצר מאוד',0,.35,.35,0,EX],['גונג ארוך',0,5,5,0,.75],['כינור',.4,1.2,1.2,.4,LIN],['לא הפוך: פשוט פעמיים',0,1.3,0,1.3,EX]];
 for(const v of VARS){const b=document.createElement('button');b.textContent=v[0];b.onclick=()=>{const q=t=>t?clamp(iT(t/slow(v[5])),0,1):0;knobs.s1(v[5]);knobs.s4(v[5]);knobs.r4(q(v[1]));knobs.f4(q(v[2]));knobs.r1(q(v[3]));knobs.f1(q(v[4]));$('kick').onclick()};$('vars').appendChild(b)}
 $('mirror').onclick=()=>{knobs.s1(P.s4);knobs.r1(P.f4);knobs.f1(P.r4)};
-$('reset').onclick=()=>{for(const k in DEFS[tab])knobs[k](DEFS[tab][k]);if(tab===1){dest='ix';state=0;start()}else{loop=false;M1.st=M4.st=0;M1.ph=M4.ph=0}ui()};
+$('reset').onclick=()=>{const D=DEFS[key()];for(const k in D)knobs[k](D[k]);if(tab===1){dest=isOr()?'fo':'ix';state=0;start()}else{loop=false;M1.st=M4.st=0;M1.ph=M4.ph=0}ui()};
 
 // ---------- faceplates (Maths coordinates as in maths-bouncing-ball.html) ----------
 const FK=[];
@@ -424,7 +452,7 @@ const FK=[];
  knob(159,91,12,'#fff','a1');knob(159,149,12,'#fff','a2');knob(159,204,12,'#fff','a3');knob(159,259,12,'#fff','a4');$('mFace').innerHTML=h;
  h='';for(const x of[430,570,630,690])jack(x,215);jack(690,268);
  knob(365,82,14,'#333','fa');knob(430,82,14,BL,'ix');knob(500,82,14,'#333','fb');knob(570,82,14,BL,'sh');knob(630,82,14,BL,'an');knob(690,82,14,BL,'fo');
- knob(430,165,10,'#fff','ixw');knob(500,145,10,'#fff','lin');knob(570,165,10,'#fff','shw');knob(630,165,10,'#fff','anw');knob(690,165,10,'#fff','fow');$('dFace').innerHTML=h;
+ knob(430,165,10,'#fff','ixw');knob(500,145,10,'#fff','lin');knob(570,165,10,'#fff','shw');knob(630,165,10,'#fff','anw');knob(690,165,10,'#fff','fow');$('dFace').innerHTML=h+'<g class="wo"><circle cx="365" cy="127" r="4" fill="#ffb020" stroke="#7a5a1e"/><circle cx="365" cy="165" r="8" fill="#bdbdb8" stroke="#555"/><circle cx="365" cy="165" r="4" fill="#111"/></g>';
  h='';jack(475,378);jack(590,378);jack(560,468);knob(590,426,10,'#fff','o1');$('oFace').innerHTML=h}
 
 // ---------- scope ----------
@@ -440,11 +468,14 @@ function drawScope(){const w=sc.clientWidth,H=sc.clientHeight;if(!w)return;sx.cl
       if(x1-x0>54){sx.fillStyle=n[2];sx.font='500 13px Rubik,sans-serif';sx.textAlign='center';sx.direction='rtl';sx.fillText(n[0],(x0+x1)/2,hh-6)}}
     const Y=v=>mid-24-clamp(v/8,0,1.2)*(mid-62),line=(k,col,lw)=>{sx.strokeStyle=col;sx.lineWidth=lw;sx.beginPath();pts.forEach((p,i)=>sx[i?'lineTo':'moveTo'](X(p.t),Y(p[k])));sx.stroke()};
     const gate=(k,col,bot,top)=>{if(!vis[k])return;sx.strokeStyle=col;sx.lineWidth=2;sx.beginPath();pts.forEach((p,i)=>{const x=X(p.t),y=p[k]?top:bot;if(!i)return sx.moveTo(x,y);if(p[k]!==pts[i-1][k])sx.lineTo(x,p[k]?bot:top);sx.lineTo(x,y)});sx.stroke()};
-    if(tab===1){sx.setLineDash([4,4]);line('u4','rgba(164,155,255,.6)',1.3);sx.setLineDash([]);line('u1','#ff8a6e',2.4);lab('CH4 Cycle','#a49bff',33)}
+    if(isOr()){const Z=v=>mid-26-(clamp(v,-5,10)+5)/(floor()>5?15:10.5)*(mid-66),ln=(k,col,lw)=>{sx.strokeStyle=col;sx.lineWidth=lw;sx.beginPath();pts.forEach((p,i)=>sx[i?'lineTo':'moveTo'](X(p.t),Z(p[k])));sx.stroke()};
+      sx.strokeStyle='rgba(255,255,255,.25)';sx.lineWidth=1;sx.beginPath();sx.moveTo(0,Z(0));sx.lineTo(w,Z(0));sx.stroke();
+      sx.setLineDash([4,4]);ln('lf','#a49bff',1.6);sx.setLineDash([]);ln('or','#ff8a6e',2.6);lab('VCO A LFO','#a49bff',33);lab('0V','#cfd6d2',Z(0)-3,w)}
+    else if(tab===1){sx.setLineDash([4,4]);line('u4','rgba(164,155,255,.6)',1.3);sx.setLineDash([]);line('u1','#ff8a6e',2.4);lab('CH4 Cycle','#a49bff',33)}
     else{line('or','#f08cc4',2.4);const m=(mid+H-20)/2,A=(H-20-mid)/2-8;sx.fillStyle='#7cf5ad';sx.beginPath();pts.forEach((p,i)=>sx[i?'lineTo':'moveTo'](X(p.t),m-p.a*A-.5));for(let i=pts.length-1;i>=0;i--)sx.lineTo(X(pts[i].t),m+pts[i].a*A+.5);sx.fill()}
-    gate('c','#ffc55c',mid-20,26);if(tab===2&&loop)gate('r','#4fdc7f',mid-17,29)}   // on top of the envelope
-  if(vis.c)lab('EOC → CH1 Trig','#ffc55c',16,w);if(vis.r&&tab===2&&loop)lab('EOR → CH4 Trig','#4fdc7f',33,w);
-  lab(tab===1?dOf(dest)[2]:'OR → Optomix Ctrl + Fold CV',tab===1?'#ff8a6e':'#f08cc4',16);
+    if(!isOr())gate('c','#ffc55c',mid-20,26);if(tab===2&&loop)gate('r','#4fdc7f',mid-17,29)}   // on top of the envelope
+  if(vis.c&&!isOr())lab('EOC → CH1 Trig','#ffc55c',16,w);if(vis.r&&tab===2&&loop)lab('EOR → CH4 Trig','#4fdc7f',33,w);
+  lab(isOr()?dOf(dest)[2].replace('CH1','OR'):tab===1?dOf(dest)[2]:'OR → Optomix Ctrl + Fold CV',tab===1?'#ff8a6e':'#f08cc4',16);
   sx.strokeStyle='rgba(124,245,173,.25)';sx.lineWidth=1;sx.beginPath();sx.moveTo(0,mid);sx.lineTo(w,mid);sx.stroke();
   if(tab===1){ // the Final waveform right now: four cycles of VCO B
     const n=Math.max(200,Math.round(w)),sub=4,dt=4/fB()/n/sub,m=(mid+H)/2,A=(H-mid)/2-16;let pa=0,pb=0;sx.strokeStyle='#7cf5ad';sx.lineWidth=1.8;sx.beginPath();
@@ -460,40 +491,47 @@ function tick(now){
   if(on&&ctx.state==='running')last=null;else simulate(now);
   drawScope();
   const s=t=>t<.01?'0':t<.1?Math.round(t*1000)+' ms':t.toFixed(1)+' s';
-  if(tab===1){$('r1').textContent=s(steady());$('r2').textContent=s(R1());$('r3').textContent=s(F1());
-    $('r4').textContent=dest==='ix'?pct(V.ix):dest==='an'?pct(V.an):dest==='sh'?pct(V.sh):pct(V.fo)}
+  const cur=()=>dest==='ix'?pct(V.ix):dest==='an'?pct(V.an):dest==='sh'?pct(V.sh):pct(V.fo);
+  if(isOr()){const c=floor(),A=Math.abs(5*bi(P.a3)),m=A>c?(1-c/A)/2:0,t=1/lfr();$('r1').textContent=s(t*(1-m));$('r2').textContent=$('r3').textContent=s(t*m/2);$('r4').textContent=cur()}
+  else if(tab===1){$('r1').textContent=s(steady());$('r2').textContent=s(R1());$('r3').textContent=s(F1());
+    $('r4').textContent=cur()}
   else{$('r1').textContent=s(R4())+' / '+s(F4());$('r2').textContent=s(R1())+' / '+s(F1());$('r3').textContent=s(per()+tot());
     const near=(a,b)=>Math.abs(a-b)<.03+.08*Math.max(a,b);$('r4').textContent=near(R1(),F4())&&near(F1(),R4())&&Math.abs(P.s1-P.s4)<.04?'כן':'לא'}
   const nm=NAMES[tab][S.q||0];$('vP').textContent=nm?nm[0]:'שקט';$('vP').setAttribute('fill',tab===1?(S.q?'#d5492f':'var(--vol)'):S.q===1?'#d5492f':S.q===2?'var(--trem)':'var(--mute)');
-  $('vA').textContent='CH1 '+sg(S.u1);$('vB').textContent='CH4 '+sg(S.u4)+(tab===2?' · OR '+sg(S.or):'');
-  op('cEoc',F.eoc);op('cU',S.u1/8);op('cEor',F.eor);op('cT',F.tg);op('cOo',S.or/8);op('cOf',S.or/8);op('cOut',V.a);
+  $('vA').textContent=isOr()?'OR '+sg(S.or):'CH1 '+sg(S.u1);$('vB').textContent=isOr()?'VCO A '+sg(S.lf):'CH4 '+sg(S.u4)+(tab===2?' · OR '+sg(S.or):'');
+  op('cEoc',F.eoc);op('cU',S.u1/8);op('cL',S.lf/5);op('cOd',S.or/5);op('cEor',F.eor);op('cT',F.tg);op('cOo',S.or/8);op('cOf',S.or/8);op('cOut',V.a);
   $('lpg1').setAttribute('fill-opacity',.1+.9*V.a);$('tg').setAttribute('fill',F.tg>.2?'#fff2c4':'#e0a43c');
   $('led1').setAttribute('fill-opacity',.15+.85*S.u1/8);$('led4').setAttribute('fill-opacity',.15+.85*S.u4/8);
-  if(dirty){dirty=false;for(const k of FK)for(const e of document.querySelectorAll('#fk_'+k))e.setAttribute('transform',`rotate(${-150+300*P[k]} ${e.dataset.c})`)}
+  if(dirty){dirty=false;for(const k of FK)for(const e of document.querySelectorAll('#fk_'+k))e.setAttribute('transform',`rotate(${-150+300*P[k==='fa'&&isOr()?'lf':k==='lin'&&isOr()?'ix':k]} ${e.dataset.c})`)}
   requestAnimationFrame(tick)}
 
 // ---------- tabs and texts ----------
 const rows=(id,a)=>$(id).innerHTML=a.map(r=>'<tr>'+[].concat(r).map(c=>`<td>${c}</td>`).join('')+'</tr>').join('');
 function ui(){
-  document.body.className='t'+tab+' '+(tab===1?'x-'+dest:'x-fo');dirty=true;const p=k=>pct(DEFS[tab][k]),x=dOf(dest)[3];
-  for(const[q,f]of[['#tabs button',b=>+b.dataset.s===tab],['#dests button',b=>b.dataset.d===dest],['#states button',b=>+b.dataset.i===state],['#modes button',b=>(b.dataset.l==='true')===loop]])for(const b of document.querySelectorAll(q))b.setAttribute('aria-pressed',f(b));
+  document.body.className='t'+tab+(isOr()?' w-or ':' ')+(tab===1?'x-'+dest:'x-fo');dirty=true;const p=k=>pct(DEFS[key()][k]),x=dOf(dest)[3];
+  for(const[q,f]of[['#tabs button',b=>+b.dataset.s===tab],['#ways button',b=>b.dataset.w===way],['#dests button',b=>b.dataset.d===dest],['#states button',b=>+b.dataset.i===state],['#modes button',b=>(b.dataset.l==='true')===loop]])for(const b of document.querySelectorAll(q))b.setAttribute('aria-pressed',f(b));
   ST.forEach((s,i)=>$('states').children[i+1].disabled=s[4]===dest);
   document.querySelector('#gv [data-g=r]').style.display=tab===2&&loop?'':'none';
+  $('dests').children[1].style.display=isOr()?'none':'';     // no FM here: VCO A is the LFO
+  $('cOd').setAttribute('d',`M127 350C135 440 300 440 350 335S${x-15} 330 ${x} 215`);
   $('cU').setAttribute('d',`M72 350C80 450 300 440 350 335S${x-15} 330 ${x} 215`);
   $('cEor').style.display=tab===2&&loop?'':'none';$('cT').style.display=tab===2&&!loop?'':'none';$('brains').style.display=tab===2&&!loop?'':'none';
   $('kick').textContent=tab===1?'התחלה מהחלק הקבוע':loop?'התחלת הלולאה':'T-Gate';$('kick').classList.toggle('go',tab===2);
   $('howStart').innerHTML=loop?'כדי להתחיל את הלולאה: לוחצים על <span class="en">Cycle</span> של ערוץ 4 ומשחררים אותו מיד. מכאן כל ערוץ מפעיל את השני. ה־<span class="en">EOR</span> עולה בדיוק כשההיפוך מגיע לשיא, ושם מתחיל הצליל הבא. שימו לב: בלולאה אין שקט בין ההיפוך לצליל שאחריו, ולכן החיתוך נעלם ושומעים גל שעולה ויורד. את אפקט הסרט שומעים הכי טוב בלחיצה בודדת.':'לחיצה אחת על <span class="en">T-Gate</span> מנגנת את שני החלקים. <span class="en">Cycle</span> כבוי בשני הערוצים.';
   ['l1','l2','l3','l4'].forEach((l,i)=>$(l).textContent=(tab===1?['זמן בלי שינוי','זמן השינוי','זמן החזרה',dOf(dest)[1]+' עכשיו']:['CH4 עלייה / ירידה','CH1 עלייה / ירידה','משך הכול','סימטרי?'])[i]);
-  rows('cables',tab===1?['Maths ch 4 EOC out → Maths ch 1 Trig in','Maths ch 1 Unity out → DPO '+{ix:'FM Bus Index CV',fo:'Fold CV',sh:'Shape CV',an:'Angle CV'}[dest]+' in','DPO Final out → main mixer']
+  rows('cables',isOr()?['DPO VCO A Triangle out → Maths ch 3 in','Maths OR out → DPO '+{fo:'Fold CV',sh:'Shape CV',an:'Angle CV'}[dest]+' in','DPO Final out → main mixer']:tab===1?['Maths ch 4 EOC out → Maths ch 1 Trig in','Maths ch 1 Unity out → DPO '+{ix:'FM Bus Index CV',fo:'Fold CV',sh:'Shape CV',an:'Angle CV'}[dest]+' in','DPO Final out → main mixer']
    :[loop?'Maths ch 1 EOR out → Maths ch 4 Trig in':'Brains T-Gate out → Maths ch 4 Trig in','Maths ch 4 EOC out → Maths ch 1 Trig in','Maths OR out → Optomix ch 1 ctrl in','Maths OR out (mult) → DPO Fold CV in','DPO Final out → Optomix ch 1 in','Optomix ch 1 out → main mixer']);
   const s=ST[state];
-  rows('pos',tab===1?[['Maths ch 1',`Rise ${p('r1')}, Fall ${p('f1')}, Response Lin, Cycle off`],['Maths ch 4',`Rise ${p('r4')}, Fall ${p('f4')}, Response Lin, Cycle on`],
+  rows('pos',isOr()?[['DPO VCO A','LFO mode (amber LED), Freq low: about 10 s per cycle'],['Maths ch 3','attenuverter 100% (fully CW)'],['Maths ch 1, ch 2, ch 4','attenuverter 50% (12:00), Cycle off'],['DPO VCO B',`Freq ${p('fb')}, FM Bus Index 0%`],
+    ['DPO Final',`Shape ${pct(s[1])}, Angle ${dest==='an'?'10%':pct(s[2])}, Fold ${dest==='fo'?'30%':pct(s[3])}, ${dOf(dest)[1]} CV (white) 100%, Mod Bus Index 0%`]]:tab===1?[['Maths ch 1',`Rise ${p('r1')}, Fall ${p('f1')}, Response Lin, Cycle off`],['Maths ch 4',`Rise ${p('r4')}, Fall ${p('f4')}, Response Lin, Cycle on`],
     ['DPO VCO A',`Freq ${p('fa')} (one octave below VCO B), LIN and EXPO 0%`],['DPO FM Bus','Index 0%'+(dest==='ix'?`, Index CV (attenuverter) ${p('ixw')}`:'')],['DPO VCO B',`Freq ${p('fb')}, LIN ${p('lin')}, EXPO 0%`],
     ['DPO Final',`Shape ${pct(s[1])}, Angle ${dest==='an'?'10%':pct(s[2])}, Fold ${dest==='fo'?'30%':pct(s[3])}`+(dest==='ix'?'':`, ${dOf(dest)[1]} CV (white) ${p(dest+'w')}`)+', Mod Bus Index 0%']]
    :[['Maths ch 1',`Rise ${p('r1')}, Fall 0%, Response ${p('s1')} (Exp), attenuverter 100%, Cycle off`],['Maths ch 4',`Rise 0%, Fall ${p('f4')}, Response ${p('s4')} (Exp), attenuverter 100%, Cycle off`],['Maths ch 2, ch 3','attenuverter 50% (off)'],
     ['DPO VCO B',`Freq ${p('fb')}, FM Bus Index 0%`],['DPO Final',`Shape 0%, Angle 50%, Fold 30%, Fold CV (white) ${p('fow')}, Mod Bus Index 0%`],['Optomix ch 1','Ctrl 100%, Damp 0%']])}
-function setTab(n){if(P.r1!==undefined)store[tab]={...P};tab=n;for(const k of['s1','s4'])P[k]=store[n][k];for(const k in store[n])knobs[k](store[n][k]);hist=[];M1.st=M4.st=0;M1.ph=M4.ph=0;if(n===1)start();ui()}
-for(const b of document.querySelectorAll('#tabs button'))b.onclick=()=>{if(+b.dataset.s!==tab)setTab(+b.dataset.s)};
+function go(n,w){if(P.r1!==undefined){store[key()]={...P};if(tab===1)picks[key()]=[dest,state]}
+  tab=n;way=w;const K=store[key()];if(n===1)[dest,state]=picks[key()];
+  for(const k of['s1','s4'])P[k]=K[k];for(const k in K)knobs[k](K[k]);hist=[];M1.st=M4.st=0;M1.ph=M4.ph=0;if(n===1)start();ui()}
+for(const b of document.querySelectorAll('#tabs button'))b.onclick=()=>{if(+b.dataset.s!==tab)go(+b.dataset.s,way)};
 
 // ---------- module pictures ----------
 const PARTS={maths:['Maths',['maths_full.jpg']],dpo:['DPO',['dpo_vcoa_full.jpg','dpo_vcob_full.jpg','dpo_shape.png','dpo_angle.png','dpo_fold.png']],opto:['Optomix · CH1',['optomix_ch1.png']]};
@@ -506,7 +544,7 @@ function applyTheme(t){document.documentElement.setAttribute('data-theme',t);con
 {let t='light';try{t=localStorage.getItem('theme')||'light'}catch(e){}applyTheme(t)}
 $('theme').onclick=()=>applyTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark');
 
-setTab(1);requestAnimationFrame(tick);
+go(1,location.hash==='#or'?'or':'eoc');requestAnimationFrame(tick);      // #or opens the OR version directly
 }
 </script>
 </body>
