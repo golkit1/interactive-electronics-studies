@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>תרגיל 6 · צור צורה</title>
+<script src="maths-panel.js"></script>
 <script src="pause.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
@@ -229,6 +230,39 @@ body:not(.w-or) .wo,body.w-or .we,body.t1:not(.w-or) .t2wo{display:none}
 <p class="hint">גוררים כפתור למעלה או למטה (או גלגלת, או חיצים במקלדת). גרירה עם <span class="en">Shift</span> מדויקת יותר. לחיצה כפולה מחזירה לערך ההתחלה. לחיצה על מודול בתרשים פותחת תמונה שלו.<span class="o1"> כפתור לבן מעומעם לא מחובר לכבל כרגע.</span></p>
 
 <div class="txt"><div class="mod"><span class="screw a"></span><span class="screw b"></span>
+<details class="wo"><summary><h2>מה פעיל בפאנל של <span class="en">Maths</span></h2></summary>
+<div class="mp" data-set="a1:50 a2:50 a3:100 a4:50" data-on="a1 a4">
+<p data-at="in3"><span class="en">LFO</span> איטי מ־<span class="en">VCO A</span> נכנס לערוץ 3</p>
+<p data-at="a3">העומק של השינוי</p>
+<p data-at="a2">חייב להיות באמצע: בלי כבל בכניסה הוא מוסיף מתח קבוע</p>
+<p data-at="or">רק החצי החיובי יוצא. אל מעגל ה־<span class="en">Final</span></p>
+</div>
+</details>
+<details class="o1 we"><summary><h2>מה פעיל בפאנל של <span class="en">Maths</span></h2></summary>
+<div class="mp" data-cable="eoc trig1">
+<p data-at="trig1">סוף המחזור של ערוץ 4 מפעיל את ערוץ 1</p>
+<p data-at="r1">כמה זמן לוקח לגוון להשתנות</p>
+<p data-at="f1">כמה זמן לוקח לו לחזור</p>
+<p data-at="u1">המעטפת שמשנה את הגוון. אל ה־<span class="en">DPO</span></p>
+<p data-at="cyc4"><span class="en">Cycle</span> לחוץ: ערוץ 4 הוא שעון איטי</p>
+<p data-at="r4 f4">כל כמה זמן הגוון משתנה</p>
+<p data-at="eoc">קופץ ל־<span class="en">10V</span> כשהירידה נגמרת</p>
+</div>
+</details>
+<details class="t2"><summary><h2>מה פעיל בפאנל של <span class="en">Maths</span></h2></summary>
+<div class="mp" data-set="a1:100 a2:50 a3:50 a4:100 f1:0 r4:0" data-cable="eoc trig1">
+<p data-at="trig1">סוף הצליל מפעיל את ההיפוך</p>
+<p data-at="r1">ארוך: ההיפוך גדל לאט</p>
+<p data-at="f1">אפס: ההיפוך נחתך בבת אחת</p>
+<p data-at="a1 a4">שתי המעטפות נכנסות ל־<span class="en">OR</span> באותו גובה</p>
+<p data-at="a2 a3">באמצע. אחרת הם מוסיפים מתח קבוע ל־<span class="en">OR</span></p>
+<p data-at="or">שתי המעטפות יחד. אל <span class="en">Optomix</span> ואל ה־<span class="en">Fold</span></p>
+<p data-at="trig4">הטריגר מתחיל את הצליל</p>
+<p data-at="r4">אפס: הצליל מתחיל בבת אחת</p>
+<p data-at="f4">ארוך: הצליל דועך</p>
+<p data-at="eoc">קופץ ל־<span class="en">10V</span> כשהצליל נגמר</p>
+</div>
+</details>
 <details><summary><h2>התרגיל</h2></summary>
 <p class="o1">בנו פאצ' שמשמיע גוון כלשהו בצורה רציפה וללא שינוי, ואז בהדרגה משנה את הגוון (נניח באפנון תדר). מה קורה כשמבצעים את המהלך הזה על מעגל הפולד במצביו השונים?</p>
 <p class="t2">אתגר: בנו פאצ' שמשמיע סאונד כלשהו ולאחר מכן חוזר עליו עם אפקט של טייפ־ריוורס.</p>

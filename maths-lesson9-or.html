@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>שיעור 9 · OR</title>
+<script src="maths-panel.js"></script>
 <script src="pause.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
@@ -211,6 +212,37 @@ body.noinv #cIn,body.noinv #vI,body.noinv .inv,body.t1 .t2,body.t1 .t3,body.t2 .
 <p class="hint">גוררים כפתור למעלה או למטה (או גלגלת, או חיצים במקלדת). לחיצה כפולה מחזירה לערך ההתחלה. האחוזים הם מיקום הכפתור. לחיצה על מודול בתרשים פותחת תמונה שלו.</p>
 
 <div class="txt"><div class="mod"><span class="screw a"></span><span class="screw b"></span>
+<details class="o1"><summary><h2>מה פעיל בפאנל של <span class="en">Maths</span></h2></summary>
+<div class="mp" data-cable="u1 in2;out2 b4cv" data-set="a1:100 a2:60 a3:50 a4:80" data-on="in2 a3">
+<p data-at="cyc1 cyc4"><span class="en">Cycle</span> לחוץ בערוצים 1 ו־4</p>
+<p data-at="u1">ערוץ 1 יוצא מכאן ולא מ־<span class="en">1</span>, כדי להישאר ב־<span class="en">OR</span>. אל <span class="en">FM Index</span> ואל <span class="en">IN 2</span></p>
+<p data-at="a2 out2">מחליש את ערוץ 1 בדרך אל <span class="en">Both</span> של ערוץ 4</p>
+<p data-at="b4cv">מתח חיובי מקצר גם <span class="en">Rise</span> וגם <span class="en">Fall</span>: ערוץ 4 מאיץ</p>
+<p data-at="a1">ערוץ 1: ציור איטי, עד <span class="en">8V</span></p>
+<p data-at="a4">ערוץ 4: ציור מהיר, מוחלש קצת</p>
+<p data-at="or">המתח הגבוה מבין הערוצים. אל <span class="en">Optomix</span> ואל <span class="en">Shape</span></p>
+</div>
+</details>
+<details class="o2 t2"><summary><h2>מה פעיל בפאנל של <span class="en">Maths</span></h2></summary>
+<div class="mp" data-cable="u1 in2;out2 b4cv" data-set="a1:100 a2:60 a3:50 a4:80" data-on="in2 or cyc1 cyc4">
+<p data-at="u1">ערוץ 1 יוצא מכאן ולא מ־<span class="en">1</span>, כדי להישאר ב־<span class="en">OR</span>. אל <span class="en">FM Index</span> ואל <span class="en">IN 2</span></p>
+<p data-at="a2 out2">מחליש את ערוץ 1 בדרך אל <span class="en">Both</span> של ערוץ 4</p>
+<p data-at="b4cv">מתח חיובי מקצר גם <span class="en">Rise</span> וגם <span class="en">Fall</span>: ערוץ 4 מאיץ</p>
+<p data-at="a1 a4">שני הציורים נכנסים ל־<span class="en">OR</span> וגם ל־<span class="en">INV</span></p>
+<p data-at="a3">באמצע. אם מזיזים אותו, כל התדר של <span class="en">VCO A</span> עולה או יורד</p>
+<p data-at="inv">הסכום ההפוך: כשהציורים עולים, התדר של <span class="en">VCO A</span> יורד. אל <span class="en">Expo A</span></p>
+</div>
+</details>
+<details class="t3"><summary><h2>מה פעיל בפאנל של <span class="en">Maths</span></h2></summary>
+<div class="mp" data-cable="u1 in2;out2 b4cv" data-set="a1:100 a2:60 a3:0 a4:80" data-on="in2 or cyc1 cyc4">
+<p data-at="u1">ערוץ 1 יוצא מכאן ולא מ־<span class="en">1</span>, כדי להישאר ב־<span class="en">OR</span>. אל <span class="en">FM Index</span> ואל <span class="en">IN 2</span></p>
+<p data-at="a2 out2">מחליש את ערוץ 1 בדרך אל <span class="en">Both</span> של ערוץ 4</p>
+<p data-at="b4cv">מתח חיובי מקצר גם <span class="en">Rise</span> וגם <span class="en">Fall</span>: ערוץ 4 מאיץ</p>
+<p data-at="a1 a4">שני הציורים מתחברים ב־<span class="en">SUM</span></p>
+<p data-at="a3">עד הסוף שמאלה, בלי כבל בכניסה: מוריד <span class="en">5V</span> מהסכום</p>
+<p data-at="sum">חיובי רק כששני הציורים יחד עוברים <span class="en">5V</span>. אל <span class="en">Optomix</span> ערוץ 2</p>
+</div>
+</details>
 <details><summary><h2>הפאץ'</h2></summary>
 <table class="patchlist" dir="ltr">
 <tr><td>DPO Final out → Optomix ch 1 in</td></tr>

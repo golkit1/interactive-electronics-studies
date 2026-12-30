@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ארבע רמות ואינטגרציה · Maths</title>
+<script src="maths-panel.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -223,6 +224,38 @@ body.t1 .t2,body.t1 .t3,body.t1 .o2,body.t2 .t1,body.t2 .t3,body.t2 .n2,body.t3 
 <p class="hint">גוררים כפתור למעלה או למטה (או גלגלת, או חיצים במקלדת). לחיצה כפולה מחזירה לערך ההתחלה. לחיצה על מודול בתרשים פותחת תמונה שלו. כפתור <span class="en">Frequency</span> פרוש כאן רק על <span class="en">0.7–20 Hz</span>. במודול עצמו הטווח מגיע ל־<span class="en">30 kHz</span>, אז הקצבים האלה נמצאים ממש בתחילת הסיבוב.</p>
 
 <div class="txt"><div class="mod"><span class="screw a"></span><span class="screw b"></span>
+<details class="t1"><summary><h2>מה פעיל בפאנל של <span class="en">Maths</span></h2></summary>
+<div class="mp" data-set="a1:50 a2:100 a3:75 a4:50" data-on="a1 a4">
+<p data-at="in2">גל <span class="en">A</span> נכנס לערוץ 2</p>
+<p data-at="in3">גל <span class="en">B</span> נכנס לערוץ 3</p>
+<p data-at="a2"><span class="en">100%</span>: גל <span class="en">A</span> עובר במלואו, <span class="en">±5V</span></p>
+<p data-at="a3"><span class="en">75%</span>: גל <span class="en">B</span> מוחלש לחצי, <span class="en">±2.5V</span></p>
+<p data-at="sum">סכום שני הגלים: ארבע רמות. אל <span class="en">Expo</span> של <span class="en">VCO A</span></p>
+<p data-at="out2 out3">בלי כבל! כבל כאן מוציא את הערוץ מה־<span class="en">SUM</span></p>
+</div>
+</details>
+<details class="o2 t2"><summary><h2>מה פעיל בפאנל של <span class="en">Maths</span></h2></summary>
+<div class="mp" data-set="a1:50 a2:100 a3:75 a4:50" data-cable="sum in1" data-on="a2 a3 a4 in2 in3">
+<p data-at="in1">ה־<span class="en">SUM</span> נכנס לערוץ 1</p>
+<p data-at="r1">כמה מהר היציאה עולה לרמה חדשה</p>
+<p data-at="f1">כמה מהר היא יורדת</p>
+<p data-at="a1">באמצע. אחרת ערוץ 1 חוזר אל ה־<span class="en">SUM</span> ונוצר פידבק</p>
+<p data-at="u1">המדרגות אחרי ההחלקה. אל <span class="en">Expo</span> של <span class="en">VCO B</span></p>
+<p data-at="sum">ארבע הרמות, לפני ההחלקה</p>
+</div>
+</details>
+<details class="t3"><summary><h2>מה פעיל בפאנל של <span class="en">Maths</span></h2></summary>
+<div class="mp" data-set="a1:50 a2:100 a3:75 a4:58 r4:0 f4:0" data-on="a1">
+<p data-at="in2">גל <span class="en">A</span></p>
+<p data-at="in3">גל <span class="en">B</span></p>
+<p data-at="in4">גל <span class="en">C</span>, מה־<span class="en">Benjolin</span></p>
+<p data-at="a2"><span class="en">±5V</span></p>
+<p data-at="a3"><span class="en">±2.5V</span></p>
+<p data-at="a4"><span class="en">±1.25V</span>. כמעט באמצע, כי הגל של <span class="en">Benjolin</span> חזק יותר</p>
+<p data-at="r4 f4">על אפס, כדי שהגל יעבור בלי החלקה</p>
+<p data-at="sum">סכום שלושת הגלים: שמונה רמות</p>
+</div>
+</details>
 <details><summary><h2>הפאץ'</h2></summary>
 <table class="patchlist" dir="ltr">
 <tr><td>Z3000 A Pulse out → Maths ch 2 in</td></tr>
