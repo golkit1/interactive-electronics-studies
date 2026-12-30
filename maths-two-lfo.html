@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>שני LFO · SUM ו־OR</title>
+<script src="maths-panel.js?v=2"></script>
 <script src="pause.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
@@ -196,6 +197,43 @@ body:not(.t1) .o1,body:not(.t2) .o2,body:not(.t3) .o3,body:not(.t4) .o4,body.t1 
 <p class="hint">גוררים כפתור למעלה או למטה (או גלגלת, או חיצים במקלדת). לחיצה כפולה מחזירה לערך ההתחלה. לחיצה על מודול בתרשים פותחת תמונה שלו.</p>
 
 <div class="txt"><div class="mod"><span class="screw a"></span><span class="screw b"></span>
+<details class="o1"><summary><h2>מה פעיל בפאנל של <span class="en">Maths</span></h2></summary>
+<div class="mp" >
+<p data-at="cyc1"><span class="en">Cycle</span> לחוץ בערוץ 1</p>
+<p data-at="cyc4"><span class="en">Cycle</span> לחוץ בערוץ 4</p>
+<p data-at="r1 f1">המהירות של ה־<span class="en">LFO</span> האיטי</p>
+<p data-at="r4 f4">המהירות של ה־<span class="en">LFO</span> המהיר</p>
+<p data-at="u1">ה־<span class="en">LFO</span> האיטי לבד</p>
+<p data-at="u4">ה־<span class="en">LFO</span> המהיר לבד</p>
+</div>
+</details>
+<details class="o2"><summary><h2>מה פעיל בפאנל של <span class="en">Maths</span></h2></summary>
+<div class="mp" data-set="a1:75 a2:50 a3:50 a4:65" >
+<p data-at="cyc1 cyc4"><span class="en">Cycle</span> לחוץ בערוצים 1 ו־4</p>
+<p data-at="a1">כמה מה־<span class="en">LFO</span> האיטי נכנס</p>
+<p data-at="a4">כמה מה־<span class="en">LFO</span> המהיר נכנס</p>
+<p data-at="a2 a3">באמצע. בלי כבל בכניסה הם מוסיפים מתח קבוע</p>
+<p data-at="sum">מחבר: המהיר רוכב על האיטי</p>
+</div>
+</details>
+<details class="o3"><summary><h2>מה פעיל בפאנל של <span class="en">Maths</span></h2></summary>
+<div class="mp" data-set="a1:75 a2:50 a3:50 a4:65" >
+<p data-at="cyc1 cyc4"><span class="en">Cycle</span> לחוץ בערוצים 1 ו־4</p>
+<p data-at="a1">כמה מה־<span class="en">LFO</span> האיטי נכנס</p>
+<p data-at="a4">כמה מה־<span class="en">LFO</span> המהיר נכנס</p>
+<p data-at="a2 a3">באמצע. בלי כבל בכניסה הם מוסיפים מתח קבוע</p>
+<p data-at="or">בוחר: יוצא רק הגבוה מביניהם</p>
+</div>
+</details>
+<details class="o4"><summary><h2>מה פעיל בפאנל של <span class="en">Maths</span></h2></summary>
+<div class="mp" data-set="a1:75 a2:50 a3:50 a4:65" >
+<p data-at="cyc1 cyc4"><span class="en">Cycle</span> לחוץ בערוצים 1 ו־4</p>
+<p data-at="a1">כמה מה־<span class="en">LFO</span> האיטי נכנס</p>
+<p data-at="a4">כמה מה־<span class="en">LFO</span> המהיר נכנס</p>
+<p data-at="a2 a3">באמצע. בלי כבל בכניסה הם מוסיפים מתח קבוע</p>
+<p data-at="inv">הסכום ההפוך: כשהוא עולה, זה יורד</p>
+</div>
+</details>
 <details><summary><h2>הפאץ'</h2></summary>
 <table class="patchlist" dir="ltr">
 <tr><td>Maths ch 1 Unity out → scope</td></tr>
