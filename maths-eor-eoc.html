@@ -122,6 +122,7 @@ body.t1 .x23{display:none}
 </div>
 <div class="btns">
 <button class="go" id="kick">T-Gate</button>
+<button id="pause" aria-pressed="false">⏸ פאוזה</button>
 <button id="snd" aria-pressed="false">▸ הפעלת צליל</button>
 <button id="reset">↺ חזרה לערכי ההתחלה</button>
 <button id="theme" aria-pressed="false">מצב כהה</button>
@@ -255,7 +256,11 @@ function control(dt){
   if(r&&!eor){ping(0);if(tab===2&&dest==='trig')M4.trig()}
   if(c&&!eoc){ping(1);if(tab===3&&dest==='trig')M1.trig()}
   eor=r;eoc=c;if(r)seen.r=1;if(!c)seen.c=0;tgl*=Math.exp(-dt/.15)}
-function tgate(){tgl=1;if(tab!==3)M1.trig();if(tab!==2)M4.trig()}
+// pause freezes both channels, the scope and the sound; resuming carries on from the same point
+let paused=false,pz=1;
+function setPause(v){paused=v;last=null;$('pause').setAttribute('aria-pressed',v);$('pause').textContent=v?'▸ המשך':'⏸ פאוזה'}
+$('pause').onclick=()=>setPause(!paused);
+function tgate(){setPause(false);tgl=1;if(tab!==3)M1.trig();if(tab!==2)M4.trig()}
 
 // ---------- sound: CH1 = low note, CH4 = high note ----------
 let ctx=null,on=false,master,hist=[],simT=0,cnt=0,last=null,a1=0,a4=0,p1=0,p4=0;const pg=[0,0],pp=[0,0];
@@ -264,18 +269,18 @@ const TAU=2*Math.PI;
 const seen={r:0,c:1};                                    // latched between samples, so that a 1 ms pulse is not lost
 function push(){hist.push({t:simT,e1:M1.ph,e4:M4.ph,s1:M1.st,s4:M4.st,...seen});seen.r=eor?1:0;seen.c=eoc?1:0;if(hist.length>9000)hist.splice(0,3000)}
 function process(e){const L=e.outputBuffer.getChannelData(0),dt=1/ctx.sampleRate,k=1-Math.exp(-dt/.003);
-  for(let n=0;n<L.length;n++){if((n&7)===0)control(dt*8);
+  for(let n=0;n<L.length;n++){if((n&7)===0&&!paused)control(dt*8);pz+=((paused?0:1)-pz)*k;
     a1+=(M1.ph-a1)*k;a4+=(M4.ph-a4)*k;p1=(p1+220*dt)%1;p4=(p4+330*dt)%1;
     let y=.2*a1*a1*(Math.sin(TAU*p1)+.3*Math.sin(TAU*2*p1))+.16*a4*a4*(Math.sin(TAU*p4)+.3*Math.sin(TAU*2*p4));
     for(let i=0;i<2;i++)if(pg[i]>.001){pp[i]=(pp[i]+(i?1320:1760)*dt)%1;y+=.12*pg[i]*Math.sin(TAU*pp[i]);pg[i]*=Math.exp(-dt/.03)}
-    L[n]=y;simT+=dt;if(++cnt>=ctx.sampleRate/400){cnt=0;push()}}}
+    L[n]=y*pz;if(paused)continue;simT+=dt;if(++cnt>=ctx.sampleRate/400){cnt=0;push()}}}
 function init(){if(ctx)return true;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;
   ctx=new AC();const node=ctx.createScriptProcessor(1024,0,1);node.onaudioprocess=process;window._keep=node;
   master=ctx.createGain();master.gain.value=0;node.connect(master);master.connect(ctx.destination);return true}
 function setSound(v){if(!init())return;on=v;if(on)ctx.resume().catch(()=>{});else setTimeout(()=>{if(!on)ctx.suspend()},200);master.gain.setTargetAtTime(on?1:0,ctx.currentTime,.03);
   $('snd').setAttribute('aria-pressed',on);$('snd').textContent=on?'■ כיבוי צליל':'▸ הפעלת צליל'}
 $('snd').onclick=()=>setSound(!on);
-function simulate(now){if(last===null){last=now;return}const d=Math.min(.1,(now-last)/1000);last=now;
+function simulate(now){if(paused)return;if(last===null){last=now;return}const d=Math.min(.1,(now-last)/1000);last=now;
   const N=Math.ceil(d/.0005);for(let i=0;i<N;i++){control(d/N);simT+=d/N;if(++cnt>=5){cnt=0;push()}}}
 $('kick').onclick=$('brains').onclick=tgate;
 $('brains').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();tgate()}};
@@ -350,7 +355,7 @@ function ui(){document.body.className='t'+tab;const cy=dest==='cyc';
   show('cT1',tab!==3);show('cT4',tab!==2);show('cR',tab===2);show('cC',tab===3);$('cR').setAttribute('d',cy?CR:TR);$('cC').setAttribute('d',cy?CC:TC);
   const j=cy?'Cycle in':'Trig in';
   $('cables').innerHTML=(tab===1?['Brains T-Gate out → Maths ch 1 Trig in','Brains T-Gate out (mult) → Maths ch 4 Trig in']:tab===2?['Brains T-Gate out → Maths ch 1 Trig in','Maths ch 1 EOR out → Maths ch 4 '+j]:['Brains T-Gate out → Maths ch 4 Trig in','Maths ch 4 EOC out → Maths ch 1 '+j]).map(c=>`<tr><td>${c}</td></tr>`).join('')}
-function clear(){for(const m of[M1,M4]){m.st=0;m.ph=0;m.btn=m.gate=false}eor=false;eoc=true;seen.r=0;seen.c=1;hist=[];for(const y of['y1','y4'])$(y).setAttribute('aria-pressed',false)}
+function clear(){setPause(false);for(const m of[M1,M4]){m.st=0;m.ph=0;m.btn=m.gate=false}eor=false;eoc=true;seen.r=0;seen.c=1;hist=[];for(const y of['y1','y4'])$(y).setAttribute('aria-pressed',false)}
 function setTab(n){if(P.r1!==undefined)store[tab]={...P};tab=n;for(const k in store[n])knobs[k](store[n][k]);clear();ui()}
 for(const b of document.querySelectorAll('#tabs button'))b.onclick=()=>{if(+b.dataset.s!==tab)setTab(+b.dataset.s)};
 for(const b of document.querySelectorAll('#dests button'))b.onclick=()=>{dest=b.dataset.d;clear();ui()};
